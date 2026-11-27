@@ -19,8 +19,9 @@ real_world:
   - "Google stores most of its code in one Piper-backed repository that engineers call google3."
   - "Meta, Microsoft, and Uber also run large monorepos, each with custom source control or Git scale-out tooling."
   - "Smaller teams use Git plus Bazel, Nx, Turborepo, or package workspaces to get a slice of the same benefits."
-related_terms: ["diamond-dependency", "modular-monolith", "microservices", "content-addressable-storage", "paxos", "consensus"]
+related_terms: ["diamond-dependency", "modular-monolith", "microservices", "content-addressable-storage", "software-factory", "internal-developer-platform", "paxos", "consensus"]
 related_posts:
+  - "/software-factories/"
   - "/how-google-manages-its-monorepo/"
   - "/how-github-stores-and-serves-git-repositories/"
   - "/how-git-stores-data-internally/"

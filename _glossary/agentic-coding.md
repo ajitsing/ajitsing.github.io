@@ -19,8 +19,9 @@ real_world:
   - "Cursor Agent, Claude Code, GitHub Copilot's coding agent, and similar tools are the everyday form. They differ in models and permissions. The loop is the same shape."
   - "Teams that get value write the constraints down: which directories the agent may touch, which commands it may run, and which changes need a person."
   - "Amazon's 2026 SDE role guideline treats this as normal engineering practice and still scores people on customer and business outcomes, not on how many tokens the loop burned."
-related_terms: ["agent-skills", "prompt-caching", "least-privilege", "progressive-disclosure"]
+related_terms: ["agent-skills", "software-factory", "internal-developer-platform", "prompt-caching", "least-privilege", "progressive-disclosure"]
 related_posts:
+  - "/software-factories/"
   - "/sde-role-in-the-age-of-ai/"
   - "/building-ai-agents/"
   - "/ai-coding-assistants-guide/"

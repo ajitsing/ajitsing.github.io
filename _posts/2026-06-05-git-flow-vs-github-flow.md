@@ -394,7 +394,7 @@ These habits pay off under every workflow:
 
 ## <i class="fas fa-toolbox"></i> The Tooling Behind These Workflows
 
-A branching strategy is only as good as the machinery underneath it. The lighter the workflow, the more it leans on automation.
+A branching strategy is only as good as the [software delivery machinery underneath it](/software-factories/){:target="_blank" rel="noopener"}. The lighter the workflow, the more it leans on automation.
 
 CI/CD is the first piece. GitHub Flow and trunk-based development both bet that `main` is always shippable, and that bet only pays off if every push runs your tests and deploys cleanly. A [CI/CD pipeline](/github-actions-basics-cicd-automation/){:target="_blank" rel="noopener"} on [GitHub Actions](https://docs.github.com/en/actions){:target="_blank" rel="noopener"}, GitLab CI/CD, CircleCI, or Jenkins is what turns "merge to main" into "live in production" without a human babysitting it.
 

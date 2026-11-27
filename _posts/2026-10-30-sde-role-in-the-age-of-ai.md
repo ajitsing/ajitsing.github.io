@@ -189,7 +189,7 @@ The [2025 DORA report](https://dora.dev/research/2025/dora-report/){:target="_bl
 - About 30% had little or no trust in the code AI generated. Trust and use are living in the same people.
 - Adoption lined up with higher software delivery throughput and better product performance. It still lined up with worse delivery stability.
 
-The stability finding is the one to take to a staff meeting. AI lets a team produce more change. If the path from commit to production is a slow CI/CD pipeline, a brittle test suite, or a review culture that skims, the extra change shows up as incidents. DORA's own theory is that AI amplifies the system you already have. Strong internal platforms, clear workflow, fast feedback, and a user in mind make the tools pay off. A tangled codebase and a monthly deploy make them a faster way to create repair work.
+The stability finding is the one to take to a staff meeting. AI lets a team produce more change. If the path from commit to production is a slow CI/CD pipeline, a brittle test suite, or a review culture that skims, the extra change shows up as incidents. DORA's own theory is that AI amplifies the system you already have. Strong [internal platforms and software factories](/software-factories/){:target="_blank" rel="noopener"}, clear workflow, fast feedback, and a user in mind make the tools pay off. A tangled codebase and a monthly deploy make them a faster way to create repair work.
 
 User focus shows up in the same data as a measured condition. Pointed at a clear user problem, the tools help team performance. Pointed at "be more productive," they help you generate diffs. Amazon's insistence on customer proximity is the same finding in a role guideline.
 

@@ -52,6 +52,44 @@
   var blocks = document.querySelectorAll('pre code.language-mermaid');
   if (!blocks.length) return;
 
+  function fitForeignObjects() {
+    var fos = document.querySelectorAll('.mermaid svg foreignObject');
+    for (var i = 0; i < fos.length; i++) {
+      var fo = fos[i];
+      var div = fo.firstElementChild;
+      if (!div) continue;
+      var curW = parseFloat(fo.getAttribute('width') || '0');
+      var curH = parseFloat(fo.getAttribute('height') || '0');
+      var needW = Math.ceil(div.scrollWidth) + 4;
+      var needH = Math.ceil(div.scrollHeight) + 2;
+      if (needW > curW) {
+        var diffW = needW - curW;
+        fo.setAttribute('width', String(needW));
+        var labelG = fo.closest('g.label');
+        if (labelG) {
+          var m = (labelG.getAttribute('transform') || '').match(/translate\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/);
+          if (m) {
+            labelG.setAttribute('transform', 'translate(' + (parseFloat(m[1]) - diffW / 2) + ', ' + m[2] + ')');
+          }
+        }
+        var nodeG = fo.closest('g.node');
+        var rect = nodeG && nodeG.querySelector(':scope > rect');
+        if (rect) {
+          var rw = parseFloat(rect.getAttribute('width') || '0');
+          var rx = parseFloat(rect.getAttribute('x') || '0');
+          if (needW + 16 > rw) {
+            var add = (needW + 16) - rw;
+            rect.setAttribute('width', String(rw + add));
+            rect.setAttribute('x', String(rx - add / 2));
+          }
+        }
+      }
+      if (needH > curH) {
+        fo.setAttribute('height', String(needH));
+      }
+    }
+  }
+
   function renderAll() {
     mermaid.initialize({
       startOnLoad: false,
@@ -67,9 +105,17 @@
       div.textContent = code.textContent;
       div.style.textAlign = 'center';
       div.style.backgroundColor = 'transparent';
+      div.style.fontFamily = "'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif";
       pre.parentNode.replaceChild(div, pre);
     }
-    mermaid.run();
+    var run = function() {
+      Promise.resolve(mermaid.run()).then(fitForeignObjects);
+    };
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(run);
+    } else {
+      run();
+    }
   }
 
   function loadMermaid() {

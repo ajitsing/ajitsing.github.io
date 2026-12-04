@@ -204,7 +204,7 @@ sequenceDiagram
 
 3. **Certificate Verification** - The browser checks the server's certificate against its list of trusted Certificate Authorities (CAs). It verifies the certificate is not expired, not revoked, and actually issued for this domain. If verification fails, you get the "Your connection is not private" warning.
 
-4. **Key Exchange** - Both sides use the exchanged information to derive a shared session key. This key is used for symmetric encryption for the rest of the connection. Symmetric encryption is much faster than asymmetric (public/private key) encryption, which is why TLS only uses asymmetric crypto for the handshake.
+4. **Key Exchange** - Both sides use the exchanged information to derive a shared session key. This key is used for symmetric encryption for the rest of the connection. Symmetric encryption is much faster than asymmetric (public/private key) encryption, which is why TLS only uses asymmetric crypto for the handshake. That asymmetric exchange is the piece a future quantum computer can unwind, which is what [post-quantum cryptography](/post-quantum-cryptography/){:target="_blank" rel="noopener"} replaces.
 
 5. **Finished** - Both sides send a "Finished" message encrypted with the new session key, proving the handshake succeeded.
 

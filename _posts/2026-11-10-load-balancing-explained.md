@@ -127,7 +127,7 @@ Use L4 when you do not need the contents: packet rate, a static IP, TCP, UDP, QU
 
 L4 cannot send one request to the API and the next to checkout. L7 can, which is why HTTP/2 still gets per-request routing. A WebSocket is the other way around: one long connection stays where it was accepted, and that socket should count as load.
 
-To route on a path, someone must terminate TLS. ALB does. NLB can terminate TLS and still will not route on HTTP fields. Pass TCP through untouched when the backend must see the client certificate, and you do not need content rules.
+To route on a path, someone must terminate TLS. ALB does. That terminator is where the key exchange runs, so [post-quantum cryptography](/post-quantum-cryptography/){:target="_blank" rel="noopener"} has to be enabled there or the hop stays classical. NLB can terminate TLS and still will not route on HTTP fields. Pass TCP through untouched when the backend must see the client certificate, and you do not need content rules.
 
 Cross-zone is off by default on NLB. Each node sends traffic only to targets in its own Availability Zone, so a zone with more targets does not automatically get more traffic. If a zone has no healthy target, AWS removes that subnet's IP from DNS. Clients that ignore the TTL and keep the old IP fail. That leak shows up again with anycast.
 

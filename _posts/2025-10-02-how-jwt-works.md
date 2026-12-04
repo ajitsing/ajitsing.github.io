@@ -254,6 +254,8 @@ app.get('/api/profile', authenticateJWT, (req, res) => {
 - Even if a service is compromised, can't create tokens
 - Best for microservices
 
+RSA and elliptic curve signatures are the public key algorithms a large quantum computer breaks. A 15 minute access token is a smaller concern than a signing key baked into every service. That longer lived case is the signature half of [post-quantum cryptography](/post-quantum-cryptography/){:target="_blank" rel="noopener"}.
+
 ```mermaid
 graph TB
     subgraph "Asymmetric (RS256)"

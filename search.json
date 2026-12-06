@@ -22,6 +22,23 @@ layout: null
       "excerpt": "{{ explainer.excerpt | strip_html | strip_newlines | escape }}",
       "tags": "explainer",
       "image": "{{ explainer.thumbnail-img | default: explainer.image | relative_url }}"
+    }{% if forloop.last == false or site.glossary.size > 0 %},{% endif %}
+  {% endfor %}
+  {% for term in site.glossary %}
+    {% assign glossary_aliases = term.also-known-as | join: ", " %}
+    {% assign glossary_excerpt = term.definition | markdownify | strip_html | strip_newlines %}
+    {% assign glossary_tags = "glossary" %}
+    {% if term.category %}
+      {% assign glossary_tags = glossary_tags | append: ", " | append: term.category %}
+    {% endif %}
+    {
+      "title": {{ term.title | jsonify }},
+      "subtitle": {{ glossary_aliases | jsonify }},
+      "url": "{{ term.url | relative_url }}",
+      "date": "{{ term.date | date: '%B %-d, %Y' }}",
+      "excerpt": {{ glossary_excerpt | jsonify }},
+      "tags": {{ glossary_tags | jsonify }},
+      "image": ""
     }{% unless forloop.last %},{% endunless %}
   {% endfor %}
 ]

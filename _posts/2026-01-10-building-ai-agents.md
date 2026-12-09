@@ -50,7 +50,7 @@ An AI agent is a system that uses a large language model to:
 3. **Observe** the results
 4. **Repeat** until the task is complete
 
-The key difference from a regular chatbot is autonomy. A chatbot responds to messages. An agent works toward a goal, deciding on its own what steps to take.
+The key difference from a regular chatbot is the [agent harness](/agent-harness/){:target="_blank" rel="noopener"} around the model: it can call tools and keep going until the task looks done. A chatbot responds to messages. An agent works toward a goal, deciding on its own what steps to take.
 
 Here is the simplest way to think about it:
 

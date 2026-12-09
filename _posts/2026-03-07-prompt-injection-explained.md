@@ -270,7 +270,7 @@ A 2023 demonstration against Llama 3 showed that poisoned documents in a retriev
 
 ### Agentic Prompt Injection
 
-This is the most dangerous variant in 2025 and 2026. When your LLM has tool access, a successful injection does not just produce a bad response. It takes real actions.
+This is the most dangerous variant in 2025 and 2026. When your LLM has tool access, a successful injection does not just produce a bad response. It takes real actions, and the [agent harness](/agent-harness/){:target="_blank" rel="noopener"} is what decides which of those actions can run.
 
 If you are building AI agents (see [How to Build AI Agents That Actually Work](/building-ai-agents/) for architecture patterns), your agent might have access to:
 

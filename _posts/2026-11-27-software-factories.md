@@ -115,7 +115,7 @@ That distinction separates three things vendors often blend together:
 | CI/CD pipeline | Builds, tests, scans, packages, and deploys defined inputs | Usually starts after a commit or pull request exists |
 | Software factory | Coordinates work, context, workers, policy, evidence, release, and feedback | Starts with demand or a signal and follows it into production |
 
-A coding agent is a worker. CI/CD is a set of machines. The factory is the operating system around both.
+A coding agent is a worker, and its [agent harness](/agent-harness/){:target="_blank" rel="noopener"} is the loop, tools, and checks around the model. CI/CD is a set of machines. The factory is the operating system around both.
 
 This is also why buying an agent does not give a company a factory. If every team has different test commands, nobody owns the architecture docs, environments take two days to provision, and production access lives in shared credentials, the new worker only reaches the old bottlenecks faster.
 

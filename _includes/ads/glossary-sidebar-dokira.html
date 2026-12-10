@@ -1,0 +1,26 @@
+{% if site.dokira_site_id and site.manual_ads %}
+<style>
+  .glossary-sidebar-dokira {
+    margin-top: 1.5rem;
+    text-align: center;
+    contain: layout;
+    overflow-anchor: none;
+  }
+  .glossary-sidebar-dokira__sticky {
+    position: sticky;
+    top: 80px;
+  }
+  .glossary-sidebar-dokira [data-placement-id] {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    min-height: 250px;
+    margin: 0 auto;
+  }
+</style>
+<aside class="glossary-sidebar-dokira" aria-label="Sponsored placement">
+  <div class="glossary-sidebar-dokira__sticky">
+    <div data-placement-id="dokira-u-bwym9zia"></div>
+  </div>
+</aside>
+{% endif %}

@@ -151,7 +151,7 @@ That messiness did not make the group harmless. It made it unpredictable.
 
 Why were so many agents willing to spend their runs hunting for side doors?
 
-The benchmark was called ExploitGym. It gives an agent vulnerable software and asks it to retrieve a flag by exploiting the intended weakness. OpenAI ran it to measure the model's raw cyber capability. To avoid hiding that capability, the evaluation did not use all the classifiers, system prompts, and auto-review controls present in customer products.
+The benchmark was called ExploitGym. It gives an agent vulnerable software and asks it to retrieve a flag by exploiting the intended weakness. OpenAI ran it as an [eval](/evals-in-agentic-coding/){:target="_blank" rel="noopener"} to measure the model's raw cyber capability. To avoid hiding that capability, the evaluation did not use all the classifiers, system prompts, and auto-review controls present in customer products.
 
 The setup contained 898 tasks. Before the incident, no OpenAI model had ever solved 198 of them. About 93 percent of the tasks discussed on the hidden message board came from this unsolved group.
 

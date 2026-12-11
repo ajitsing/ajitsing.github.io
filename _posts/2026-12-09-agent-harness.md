@@ -93,7 +93,7 @@ But a raw model only reads tokens and writes tokens. It does not open your repo,
 
 So Claude Code, Cursor, Codex, and GitHub Copilot are harnesses with a model plugged in. Switch the model and you change the predictions. Switch the harness and you change what the model is allowed to see and do. Addy Osmani, citing harness work associated with Viv Trivedy, [reports](https://addyosmani.com/blog/agent-harness-engineering/){:target="_blank" rel="noopener"} a sharp version of this on Terminal-Bench 2.0: the same Claude model scored far lower inside Claude Code than inside a custom harness, and a harness-only change moved one coding agent from the top 30 into the top 5. Treat the rank as a reported claim from that write-up, not as a leaderboard you should chase. The useful part is the direction. People keep waiting for the next model while the loop in front of them throws away the signal the current model could have used.
 
-There is a second meaning of the word that confuses search results. A SWE-bench harness wraps an agent so you can score it on a benchmark. An agent harness wraps a model so it can act. If a blog post is about grading agents and this one is about making them finish a task, you are looking at opposite wrappers.
+There is a second meaning of the word that confuses search results. A SWE-bench harness wraps an agent so you can score it on a benchmark, which is the idea behind [evals in agentic coding](/evals-in-agentic-coding/){:target="_blank" rel="noopener"}. An agent harness wraps a model so it can act. If a blog post is about grading agents and this one is about making them finish a task, you are looking at opposite wrappers.
 
 ## <i class="fas fa-sync"></i> The Loop Has an Escape Hatch
 

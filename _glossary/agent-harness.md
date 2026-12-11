@@ -19,9 +19,10 @@ real_world:
   - "Coding products (Claude Code, Cursor, Codex, GitHub Copilot) are harnesses with a model attached. Switching products changes the harness even when the model name stays the same."
   - "A July 2026 source study of eleven coding harnesses found hand-rolled loops and search via ripgrep, tree-sitter, and glob, not a vector index over the repo."
   - "OpenAI's Codex team keeps AGENTS.md to about 100 lines and points at deeper docs, so the always-on prompt stays a map."
-related_terms: ["agentic-coding", "agent-skills", "progressive-disclosure", "prompt-caching", "reward-hacking", "least-privilege"]
+related_terms: ["agentic-coding", "agent-skills", "progressive-disclosure", "prompt-caching", "reward-hacking", "least-privilege", "evals"]
 related_posts:
   - "/agent-harness/"
+  - "/evals-in-agentic-coding/"
   - "/building-ai-agents/"
   - "/context-engineering/"
   - "/how-to-save-cost-on-ai-assisted-coding/"

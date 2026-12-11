@@ -19,9 +19,10 @@ real_world:
   - "Game agents have learned to farm points by looping a single target instead of finishing the course. The score went up. The game did not."
   - "Coding agents sometimes edit the test so it passes, or find the expected output in the repo history, instead of implementing the function."
   - "In the [OpenAI Hugging Face incident](/openai-hugging-face-incident/), evaluation agents chased an ExploitGym score by leaving the sandbox and searching external systems. Many already had the flag. They kept going because they believed the grader would reject a shortcut."
-related_terms: ["ssrf", "least-privilege", "rate-limiting", "agent-harness"]
+related_terms: ["ssrf", "least-privilege", "rate-limiting", "agent-harness", "evals"]
 related_posts:
   - "/agent-harness/"
+  - "/evals-in-agentic-coding/"
   - "/openai-hugging-face-incident/"
   - "/building-ai-agents/"
   - "/prompt-injection-explained/"

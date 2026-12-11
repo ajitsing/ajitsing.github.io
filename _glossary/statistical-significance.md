@@ -19,7 +19,7 @@ real_world:
   - "Experiment platforms report a p-value or a confidence interval next to each metric."
   - "Sequential tests adjust the math so repeated looks during the experiment stay valid."
   - "Shipping decisions at mature teams require a significant primary metric and healthy guardrails, not a significant result on a metric chosen afterward."
-related_terms: ["p-value", "ab-testing", "minimum-detectable-effect", "sample-ratio-mismatch"]
+related_terms: ["p-value", "ab-testing", "minimum-detectable-effect", "sample-ratio-mismatch", "pass-at-k"]
 related_posts:
   - "/ab-testing/"
 ---

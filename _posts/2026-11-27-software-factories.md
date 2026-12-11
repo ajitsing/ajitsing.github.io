@@ -276,7 +276,7 @@ The practical rule is simple: prompts express intent; identity and policy enforc
 
 ## <i class="fas fa-chart-bar"></i> Measure Flow, Quality, Cost, and Experience
 
-A software factory makes activity easy to count. That creates a temptation to count the wrong things.
+A software factory makes activity easy to count. That creates a temptation to count the wrong things. Before you trust any agent change, such as a new model or rules file, run it through your own [evals for coding agents](/evals-in-agentic-coding/){:target="_blank" rel="noopener"}.
 
 Generated lines of code, agent sessions, accepted suggestions, and tokens are not delivery outcomes. They can rise while review queues grow, defects escape, and the cloud bill doubles.
 

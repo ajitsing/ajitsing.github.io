@@ -236,7 +236,7 @@ The AI now has a clear target. It will write code until the tests pass. You can 
 
 ### Why This Works
 
-The edit test loop works because it flips the problem. Instead of "write code that does X" (vague), you ask "write code that passes this specific test" (concrete).
+The edit test loop works because it flips the problem. Instead of "write code that does X" (vague), you ask "write code that passes this specific test" (concrete). The same idea, applied to the agent itself, is called [evals in agentic coding](/evals-in-agentic-coding/){:target="_blank" rel="noopener"}.
 
 AI is much better at the second task. Tests are unambiguous. Either they pass or they fail. There is no room for AI to misunderstand your requirements if the requirements are expressed as executable tests.
 

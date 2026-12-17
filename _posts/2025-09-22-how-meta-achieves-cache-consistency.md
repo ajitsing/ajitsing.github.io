@@ -161,7 +161,7 @@ sequenceDiagram
 
 ## The TAO Graph Cache: Where Consistency Matters Most
 
-TAO (The Associations and Objects) is Meta's secret weapon for perfect consistency. It's a **write-through cache** that sits between applications and the graph database.
+TAO (The Associations and Objects) is Meta's secret weapon for perfect consistency. It's a **write-through cache** that sits between applications and the [graph database](/graph-databases-explained/){:target="_blank" rel="noopener"}.
 
 <pre><code class="language-mermaid">
 graph LR

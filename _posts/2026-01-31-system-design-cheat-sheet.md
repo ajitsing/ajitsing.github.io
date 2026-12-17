@@ -356,7 +356,7 @@ Database choice is one of the most important architectural decisions.
 | **Document** | JSON documents | MongoDB, CouchDB | Content management, catalogs |
 | **Key-Value** | Simple key to value | Redis, DynamoDB | Caching, sessions |
 | **[Column-Family](/wide-column-stores-explained/){:target="_blank" rel="noopener"}** | Wide columns | Cassandra, HBase | Time series, analytics |
-| **Graph** | Nodes and edges | Neo4j, Amazon Neptune | Social networks, recommendations |
+| **[Graph](/graph-databases-explained/){:target="_blank" rel="noopener"}** | Nodes and edges | Neo4j, Amazon Neptune | Social networks, recommendations |
 
 ### Database Scaling Patterns
 
@@ -767,7 +767,7 @@ Bandwidth: 10,000 × 10 KB = 100 MB/s = 800 Mbps
 | ACID transactions | PostgreSQL, MySQL |
 | Flexible schema | MongoDB, DynamoDB |
 | [Time series data](/time-series-databases-explained/){:target="_blank" rel="noopener"} | InfluxDB, TimescaleDB |
-| Graph relationships | Neo4j |
+| [Graph relationships](/graph-databases-explained/){:target="_blank" rel="noopener"} | Neo4j |
 | High write throughput | Cassandra |
 | Caching/sessions | Redis |
 

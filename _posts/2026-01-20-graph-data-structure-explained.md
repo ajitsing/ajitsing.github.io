@@ -956,7 +956,7 @@ Consider alternatives when:
 
 ## Graph Databases
 
-For applications where relationships are central, consider a graph database instead of implementing graphs on top of a relational database.
+For applications where relationships are central, consider a [graph database](/graph-databases-explained/){:target="_blank" rel="noopener"} instead of implementing graphs on top of a relational database.
 
 **Popular graph databases**:
 - **Neo4j**: Most popular, ACID compliant, Cypher query language

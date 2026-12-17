@@ -84,7 +84,7 @@ The crucial thing to get straight up front: **a wide column store is not a colum
 
 The [row store versus column store](/how-databases-store-data-internally/){:target="_blank" rel="noopener"} distinction is about physical layout for analytics. The "wide column" label is about a flexible, sparse data model for scale. Keep them separate in your head and half the confusion disappears.
 
-Wide column stores sit in the NoSQL family alongside key-value, document, and graph databases. You can think of them as a key-value store where the value is itself a sorted, structured map of columns. That extra structure is what lets you fetch "user X's last 50 events" in a single cheap read.
+Wide column stores sit in the NoSQL family alongside key-value, document, and [graph databases](/graph-databases-explained/){:target="_blank" rel="noopener"}. You can think of them as a key-value store where the value is itself a sorted, structured map of columns. That extra structure is what lets you fetch "user X's last 50 events" in a single cheap read.
 
 ## <i class="fas fa-sitemap"></i> The Data Model: Partition Key and Clustering Key
 

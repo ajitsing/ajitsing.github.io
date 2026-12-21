@@ -1,0 +1,86 @@
+{% if site.manual_ads %}
+{%- assign slim_slot = include.slot | default: "3853510598" -%}
+<style>
+  .tool-slim-ad {
+    margin: 0 0 14px;
+    contain: layout;
+    overflow-anchor: none;
+  }
+  .tool-slim-ad__card {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    box-sizing: border-box;
+    background: #f5f0e8;
+    border: 1px solid #e7e0d5;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tool-slim-ad__card::before {
+    content: "Advertisement";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #a8a29e;
+    pointer-events: none;
+  }
+  .tool-slim-ad__unit {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    height: 90px;
+  }
+  @media (max-width: 767px) {
+    .tool-slim-ad {
+      margin-bottom: 10px;
+    }
+    .tool-slim-ad__card,
+    .tool-slim-ad__unit {
+      height: 60px;
+    }
+  }
+</style>
+<aside class="tool-slim-ad" aria-label="Sponsored placement">
+  <div class="tool-slim-ad__card">
+    <ins class="adsbygoogle tool-slim-ad__unit"
+         data-ad-client="ca-pub-2886086145980317"
+         data-ad-slot="{{ slim_slot }}"></ins>
+  </div>
+  <script>
+    (function () {
+      var wrap = document.currentScript.closest('.tool-slim-ad');
+      if (!wrap) return;
+      if (!(wrap.offsetWidth > 0)) {
+        var empty = wrap.querySelector('ins.adsbygoogle');
+        if (empty) empty.remove();
+        return;
+      }
+
+      var startY = window.scrollY;
+      var until = Date.now() + 4000;
+
+      wrap.addEventListener('focusin', function (e) {
+        if (Date.now() > until) return;
+        if (e.target && typeof e.target.blur === 'function') e.target.blur();
+        if (startY <= 16 && window.scrollY > 16) window.scrollTo(0, startY);
+      }, true);
+
+      new MutationObserver(function () {
+        var iframe = wrap.querySelector('iframe');
+        if (iframe) iframe.setAttribute('tabindex', '-1');
+      }).observe(wrap, { childList: true, subtree: true });
+
+      try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    })();
+  </script>
+</aside>
+{% endif %}

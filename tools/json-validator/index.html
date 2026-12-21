@@ -3,15 +3,15 @@ layout: default
 title: "JSON Validator & Formatter | Validate JSON Online Free"
 subtitle: "Validate, format, and debug JSON instantly"
 seo: true
-description: "Free online JSON validator and formatter. Validate JSON online with detailed error messages showing line and column numbers. Format and beautify JSON data instantly. 100% client-side. Your data never leaves your browser."
-keywords: "json validator, validate json online, json formatter, json beautifier, json checker, json lint, json parser, json syntax checker, online json validator, free json validator, json format, json pretty print, validate json, json validation tool"
+description: "Free online JSON validator and formatter. Validate JSON online with detailed error messages showing line and column numbers. Format, minify, and beautify large JSON files up to 1 million lines. 100% client-side. Your data never leaves your browser."
+keywords: "json validator, validate json online, json formatter, json beautifier, json checker, json lint, json parser, json syntax checker, online json validator, free json validator, json format, json pretty print, validate json, json validation tool, json minify, large json viewer"
 thumbnail: /assets/img/tools/json-validator-thumbnail.png
 share-img: /assets/img/tools/json-validator-thumbnail.png
 permalink: /tools/json-validator/
 social-share: true
 hide-explore-posts: true
 css:
-  - /assets/css/tools-sidebar.css
+  - /assets/css/tools-header-drawer.css
   - /assets/css/json-validator.css
 ---
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -23,7 +23,7 @@ css:
   "@type": "WebPage",
   "name": "JSON Validator & Formatter",
   "alternateName": ["JSON Validator", "Validate JSON Online", "JSON Formatter", "JSON Beautifier", "JSON Checker", "JSON Lint", "Online JSON Validator", "JSON Parser"],
-  "description": "Free online JSON validator and formatter. Validate JSON online with detailed error messages showing line and column numbers. Format and beautify JSON data instantly.",
+  "description": "Free online JSON validator and formatter. Validate JSON online with detailed error messages showing line and column numbers. Format, minify, and beautify large JSON files up to 1 million lines.",
   "url": "https://singhajit.com/tools/json-validator/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
@@ -39,8 +39,12 @@ css:
   },
   "featureList": [
     "Validate JSON syntax instantly",
-    "Format and beautify JSON with proper indentation",
+    "Format and beautify JSON with 2 or 4 space indentation",
+    "Minify JSON to a single line",
     "Detailed error messages with line and column numbers",
+    "Handles large JSON files up to 1 million lines",
+    "Open, drag and drop, and download .json files",
+    "Collapse and expand objects and arrays",
     "Copy formatted JSON to clipboard",
     "100% client-side. No data sent to servers",
     "Works offline after loading",
@@ -67,19 +71,19 @@ css:
       "@type": "HowToStep",
       "position": 1,
       "name": "Paste your JSON data",
-      "text": "Copy your JSON data and paste it into the input area. The validator accepts any JSON including objects, arrays, and primitive values."
+      "text": "Copy your JSON data and paste it into the input area, or open a .json file. The validator accepts any JSON including objects, arrays, and primitive values."
     },
     {
       "@type": "HowToStep",
       "position": 2,
       "name": "Click Validate or Format",
-      "text": "Click the Validate button to check if your JSON is valid, or click Format to validate and beautify the JSON with proper indentation."
+      "text": "Click the Validate button to check if your JSON is valid, Format to beautify it with proper indentation, or Minify to compress it to one line."
     },
     {
       "@type": "HowToStep",
       "position": 3,
       "name": "Review results",
-      "text": "If valid, you'll see a success message and can copy the formatted JSON. If invalid, you'll see a detailed error message with the exact line and column where the error occurred."
+      "text": "If valid, you'll see a success message and can copy or download the formatted JSON. If invalid, you'll see a detailed error message with the exact line and column where the error occurred."
     }
   ],
   "tool": {
@@ -124,6 +128,14 @@ css:
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, completely safe. This JSON validator runs entirely in your browser using JavaScript. Your data is never sent to any server. All processing happens locally on your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can this tool handle large JSON files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The validator parses and formats JSON in a background Web Worker and only draws the lines you can see, so files up to about 1 million lines stay responsive. The editor also draws only the visible lines, so you can edit any line of a large file directly."
       }
     },
     {
@@ -189,226 +201,231 @@ css:
 }
 </script>
 
-<div class="tools-layout">
-{% include tools-sidebar.html %}
-<div class="tools-main">
-<div class="json-page-wrapper">
-  <div class="json-tool">
-    <header class="tool-header">
-      <h1 class="tool-title">
-        <i class="fas fa-file-code"></i>
-        JSON Validator & Formatter
-      </h1>
-      <p class="tool-subtitle">Validate JSON online. Check syntax, format, and debug with detailed error messages</p>
-    </header>
+<div class="json-page-wrapper" id="json-page" data-worker-src="{{ '/assets/js/json-validator-worker.js' | relative_url }}">
+  <header class="jv-header">
+    <div class="jv-header__text">
+      <div class="jv-header__title-row">
+        <h1 class="jv-title"><i class="fas fa-file-code" aria-hidden="true"></i> JSON Validator &amp; Formatter</h1>
+        <span class="jv-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="jv-subtitle">Validate JSON with line and column errors, then format, minify, or download it. Handles files up to 1 million lines.</p>
+    </div>
+    {% include tools-header-drawer.html chips="yaml-validator:YAML,toml-validator:TOML,csv-to-json:CSV to JSON" %}
+  </header>
 
-    <p class="tool-intro">
-      Use this free <strong>JSON validator</strong> to check your JSON syntax instantly. <strong>Validate JSON online</strong> with detailed error messages showing the exact line and column where problems occur. Format and beautify JSON for better readability. 100% client-side. Your data never leaves your browser.
-    </p>
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
 
-    {% include ads/tool-banner.html %}
-
-    <section class="json-validator-main">
-      <div class="main-controls">
-        <div class="action-buttons">
-          <button id="validate-btn" class="btn-primary">
-            <i class="fas fa-check-circle"></i>
-            Validate
-          </button>
-          <button id="format-btn" class="btn-primary">
-            <i class="fas fa-indent"></i>
-            Format
-          </button>
-          <button id="copy-btn" class="btn-secondary">
-            <i class="fas fa-copy"></i>
-            Copy
-          </button>
-          <button id="clear-btn" class="btn-secondary">
-            <i class="fas fa-trash-alt"></i>
-            Clear
-          </button>
-        </div>
-
-        <div id="result-section" class="result-section hidden">
-          <div id="result-card" class="result-card">
-            <div id="result-icon" class="result-icon"></div>
-            <div id="result-message" class="result-message"></div>
-            <div id="error-details" class="error-details hidden"></div>
-          </div>
-        </div>
+  <section class="jv-workbench" id="jv-workbench" aria-label="JSON validator">
+    <div class="jv-toolbar">
+      <div class="jv-toolbar__group">
+        <button type="button" id="validate-btn" class="jv-btn jv-btn--primary" title="Validate (Ctrl or Cmd + Enter formats)"><i class="fas fa-check-circle" aria-hidden="true"></i><span>Validate</span></button>
+        <button type="button" id="format-btn" class="jv-btn jv-btn--primary"><i class="fas fa-indent" aria-hidden="true"></i><span>Format</span></button>
+        <button type="button" id="minify-btn" class="jv-btn"><i class="fas fa-compress-alt" aria-hidden="true"></i><span>Minify</span></button>
+        <label class="jv-select">
+          <span class="sr-only">Indentation</span>
+          <select id="indent-select" aria-label="Indentation">
+            <option value="2">2 spaces</option>
+            <option value="4">4 spaces</option>
+          </select>
+        </label>
       </div>
 
-      <div class="editor-panels" id="editor-panels">
-        <div class="panel input-panel" id="input-panel">
-          <div class="panel-header">
-            <label>Input JSON:</label>
+      <button type="button" id="result-status" class="jv-status jv-status--idle" aria-live="polite">Paste JSON or open a file</button>
+
+      <div class="jv-toolbar__group jv-toolbar__group--end">
+        <button type="button" id="open-btn" class="jv-btn" title="Open a .json file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
+        <input type="file" id="file-input" accept=".json,.txt,.geojson,application/json,text/plain" hidden>
+        <button type="button" id="sample-btn" class="jv-btn jv-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="jv-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="download-btn" class="jv-btn jv-btn--hide-sm" title="Download .json"><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
+        <button type="button" id="clear-btn" class="jv-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="jv-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="jv-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Input JSON</button>
+      <button type="button" class="jv-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Formatted output</button>
+    </div>
+
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="json-input" id="input-label">Input JSON</label>
+          <div class="panel-header__meta">
+            <span id="input-meta" class="char-count"></span>
           </div>
-          <div class="editor-container">
-            <div class="line-numbers" id="line-numbers"></div>
-            <textarea 
-              id="json-input" 
-              rows="14" 
-              placeholder='{
+        </div>
+        <div class="editor-container" id="editor-container">
+          <div class="jv-cm" id="code-editor" hidden></div>
+          <textarea
+            id="json-input"
+            placeholder='Paste JSON here, drop a .json file, or click Sample.
+{
   "name": "John Doe",
   "email": "john@example.com",
-  "age": 30,
-  "active": true,
   "roles": ["admin", "user"]
 }'
-              spellcheck="false"
-            ></textarea>
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            wrap="off"
+          ></textarea>
+          <div class="drop-overlay" id="drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop your .json file</div>
+          <button type="button" class="input-error-banner" id="input-error-banner" hidden></button>
+        </div>
+      </div>
+
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label" id="output-label">Formatted JSON</span>
+          <div class="output-controls">
+            <span id="char-count" class="char-count"></span>
+            <button type="button" id="wrap-btn" class="btn-mini" title="Wrap long lines" aria-pressed="false"><i class="fas fa-align-left" aria-hidden="true"></i> Wrap</button>
+            <button type="button" id="expand-all-btn" class="btn-mini" title="Expand all" aria-label="Expand all" disabled><i class="fas fa-expand-alt" aria-hidden="true"></i></button>
+            <button type="button" id="collapse-all-btn" class="btn-mini" title="Collapse all" aria-label="Collapse all" disabled><i class="fas fa-compress-alt" aria-hidden="true"></i></button>
           </div>
         </div>
-
-        <div class="panel-resizer" id="panel-resizer">
-          <div class="resizer-handle"></div>
-        </div>
-
-        <div class="panel output-panel" id="output-panel">
-          <div class="panel-header">
-            <label>Formatted JSON:</label>
-            <div class="output-controls">
-              <button id="expand-all-btn" class="btn-mini" title="Expand all">
-                <i class="fas fa-expand-alt"></i>
-              </button>
-              <button id="collapse-all-btn" class="btn-mini" title="Collapse all">
-                <i class="fas fa-compress-alt"></i>
-              </button>
-              <span id="char-count" class="char-count"></span>
-            </div>
-          </div>
-          <div class="output-container" id="output-container">
-            <div class="output-line-numbers" id="output-line-numbers"></div>
-            <pre id="json-output" class="json-output"><span class="output-placeholder">Formatted JSON will appear here</span></pre>
-          </div>
+        <div class="output-container" id="output-container">
+          <p class="output-placeholder" id="output-placeholder">Formatted JSON will appear here</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="reference-section">
-      <h3><i class="fas fa-book"></i> JSON Quick Reference</h3>
-      <div class="reference-grid">
-        <div class="reference-card">
-          <h4>Data Types</h4>
-          <table>
-            <tr><td><code>string</code></td><td>"hello" (double quotes)</td></tr>
-            <tr><td><code>number</code></td><td>42, 3.14, -17</td></tr>
-            <tr><td><code>boolean</code></td><td>true, false</td></tr>
-            <tr><td><code>null</code></td><td>null</td></tr>
-            <tr><td><code>array</code></td><td>[1, 2, 3]</td></tr>
-            <tr><td><code>object</code></td><td>{"key": "value"}</td></tr>
-          </table>
-        </div>
-        <div class="reference-card">
-          <h4>Common Mistakes</h4>
-          <table>
-            <tr><td class="invalid">'text'</td><td>Use "text" instead</td></tr>
-            <tr><td class="invalid">{key: 1}</td><td>Use {"key": 1}</td></tr>
-            <tr><td class="invalid">[1, 2,]</td><td>No trailing commas</td></tr>
-            <tr><td class="invalid">undefined</td><td>Use null instead</td></tr>
-            <tr><td class="invalid">// comment</td><td>No comments allowed</td></tr>
-          </table>
-        </div>
+  <section class="jv-intro">
+    <p>
+      Use this free <strong>JSON validator</strong> to check your JSON syntax instantly. <strong>Validate JSON online</strong> with error messages that point to the exact line and column, then format, minify, or download the result. Large API responses and log exports up to 1 million lines work too. Everything runs in your browser. Your data never leaves your device.
+    </p>
+  </section>
+
+  <section class="reference-section">
+    <h2 class="jv-section-title"><i class="fas fa-book" aria-hidden="true"></i> JSON Quick Reference</h2>
+    <div class="reference-grid">
+      <div class="reference-card">
+        <h3>Data Types</h3>
+        <table>
+          <tr><td><code>string</code></td><td>"hello" (double quotes)</td></tr>
+          <tr><td><code>number</code></td><td>42, 3.14, -17</td></tr>
+          <tr><td><code>boolean</code></td><td>true, false</td></tr>
+          <tr><td><code>null</code></td><td>null</td></tr>
+          <tr><td><code>array</code></td><td>[1, 2, 3]</td></tr>
+          <tr><td><code>object</code></td><td>{"key": "value"}</td></tr>
+        </table>
       </div>
-    </section>
-
-    <section class="syntax-guide-section">
-      <h3><i class="fas fa-graduation-cap"></i> JSON Syntax Guide</h3>
-      <div class="syntax-guide-content">
-
-        <article class="guide-article">
-          <h2>What is JSON?</h2>
-          <p><strong>JSON (JavaScript Object Notation)</strong> is a lightweight data interchange format. It's easy for humans to read and write, and easy for machines to parse and generate. JSON is language-independent but uses conventions familiar to programmers of the C-family of languages.</p>
-          <p>JSON is commonly used for APIs, configuration files, and data storage. It has largely replaced XML as the preferred format for web service data exchange.</p>
-        </article>
-
-        <article class="guide-article">
-          <h2>JSON Structure</h2>
-          <p>JSON is built on two structures:</p>
-          <ul>
-            <li><strong>Objects:</strong> A collection of key/value pairs enclosed in curly braces <code>{}</code>. Keys must be strings in double quotes.</li>
-            <li><strong>Arrays:</strong> An ordered list of values enclosed in square brackets <code>[]</code>. Values are separated by commas.</li>
-          </ul>
-          <p>Values can be strings, numbers, booleans (<code>true</code>/<code>false</code>), <code>null</code>, objects, or arrays. This allows for nested data structures of arbitrary complexity.</p>
-        </article>
-
-        <article class="guide-article">
-          <h2>JSON Validation Rules</h2>
-          <ul>
-            <li><strong>Strings must use double quotes:</strong> <code>"hello"</code> is valid, <code>'hello'</code> is not.</li>
-            <li><strong>Property names must be quoted:</strong> <code>{"name": "value"}</code> not <code>{name: "value"}</code>.</li>
-            <li><strong>No trailing commas:</strong> <code>[1, 2, 3]</code> is valid, <code>[1, 2, 3,]</code> is not.</li>
-            <li><strong>No comments:</strong> JSON does not support <code>//</code> or <code>/* */</code> comments.</li>
-            <li><strong>No undefined:</strong> Use <code>null</code> instead of <code>undefined</code>.</li>
-            <li><strong>Numbers cannot have leading zeros:</strong> <code>0.5</code> is valid, <code>00.5</code> is not.</li>
-          </ul>
-        </article>
-
-        <article class="guide-article">
-          <h2>Using This JSON Validator</h2>
-          <p>This tool helps you <strong>validate JSON online</strong> quickly and accurately:</p>
-          <ul>
-            <li><strong>Validate:</strong> Checks if your JSON is syntactically correct and shows detailed error information if not.</li>
-            <li><strong>Format:</strong> Validates and then pretty-prints your JSON with proper indentation for readability.</li>
-            <li><strong>Copy:</strong> Copies the current JSON content to your clipboard.</li>
-            <li><strong>Clear:</strong> Clears the input area to start fresh.</li>
-          </ul>
-          <p>When an error is found, you'll see the exact line and column number, plus a description of what went wrong. This makes debugging malformed JSON much easier.</p>
-        </article>
-
+      <div class="reference-card">
+        <h3>Common Mistakes</h3>
+        <table>
+          <tr><td class="invalid">'text'</td><td>Use "text" instead</td></tr>
+          <tr><td class="invalid">{key: 1}</td><td>Use {"key": 1}</td></tr>
+          <tr><td class="invalid">[1, 2,]</td><td>No trailing commas</td></tr>
+          <tr><td class="invalid">undefined</td><td>Use null instead</td></tr>
+          <tr><td class="invalid">// comment</td><td>No comments allowed</td></tr>
+        </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    {% include ads/tool-dokira.html %}
+  <section class="syntax-guide-section">
+    <h2 class="jv-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> JSON Syntax Guide</h2>
+    <div class="syntax-guide-content">
+      <article class="guide-article">
+        <h2>What is JSON?</h2>
+        <p><strong>JSON (JavaScript Object Notation)</strong> is a lightweight data interchange format. It's easy for humans to read and write, and easy for machines to parse and generate. JSON is language-independent but uses conventions familiar to programmers of the C-family of languages.</p>
+        <p>JSON is commonly used for APIs, configuration files, and data storage. It has largely replaced XML as the preferred format for web service data exchange.</p>
+      </article>
 
-    <section class="faq-section">
-      <h2><i class="fas fa-question-circle"></i> JSON Validator FAQ</h2>
+      <article class="guide-article">
+        <h2>JSON Structure</h2>
+        <p>JSON is built on two structures:</p>
+        <ul>
+          <li><strong>Objects:</strong> A collection of key/value pairs enclosed in curly braces <code>{}</code>. Keys must be strings in double quotes.</li>
+          <li><strong>Arrays:</strong> An ordered list of values enclosed in square brackets <code>[]</code>. Values are separated by commas.</li>
+        </ul>
+        <p>Values can be strings, numbers, booleans (<code>true</code>/<code>false</code>), <code>null</code>, objects, or arrays. This allows for nested data structures of arbitrary complexity.</p>
+      </article>
 
-      <div class="faq-item">
-        <h3>What is JSON?</h3>
-        <p><strong>JSON (JavaScript Object Notation)</strong> is a lightweight data interchange format. It's easy for humans to read and write, and easy for machines to parse and generate. JSON is the most common format for API responses and configuration files.</p>
-      </div>
+      <article class="guide-article">
+        <h2>JSON Validation Rules</h2>
+        <ul>
+          <li><strong>Strings must use double quotes:</strong> <code>"hello"</code> is valid, <code>'hello'</code> is not.</li>
+          <li><strong>Property names must be quoted:</strong> <code>{"name": "value"}</code> not <code>{name: "value"}</code>.</li>
+          <li><strong>No trailing commas:</strong> <code>[1, 2, 3]</code> is valid, <code>[1, 2, 3,]</code> is not.</li>
+          <li><strong>No comments:</strong> JSON does not support <code>//</code> or <code>/* */</code> comments.</li>
+          <li><strong>No undefined:</strong> Use <code>null</code> instead of <code>undefined</code>.</li>
+          <li><strong>Numbers cannot have leading zeros:</strong> <code>0.5</code> is valid, <code>00.5</code> is not.</li>
+        </ul>
+      </article>
 
-      <div class="faq-item">
-        <h3>How do I validate JSON online?</h3>
-        <p>Paste your JSON data into the input area above and click the <strong>Validate</strong> button. The tool will instantly check your JSON syntax and show either a success message or a detailed error with the exact line and column number where the problem occurred.</p>
-      </div>
+      <article class="guide-article">
+        <h2>Using This JSON Validator</h2>
+        <p>This tool helps you <strong>validate JSON online</strong> quickly and accurately:</p>
+        <ul>
+          <li><strong>Validate:</strong> Checks if your JSON is syntactically correct and shows the line and column of the first error.</li>
+          <li><strong>Format:</strong> Validates and then pretty-prints your JSON with 2 or 4 space indentation.</li>
+          <li><strong>Minify:</strong> Removes all whitespace so the JSON fits on one line.</li>
+          <li><strong>Open and Download:</strong> Load a .json file from disk or drop it on the editor, and save the result as a file.</li>
+          <li><strong>Large files:</strong> Files up to about 1 million lines stay fully editable. Click the error message to jump to the exact spot and fix it in place. Press Ctrl + F (Cmd + F on Mac) to search.</li>
+        </ul>
+        <p>Press <code>Ctrl</code> + <code>Enter</code> (or <code>Cmd</code> + <code>Enter</code> on Mac) to format without reaching for the mouse.</p>
+      </article>
+    </div>
+  </section>
 
-      <div class="faq-item">
-        <h3>What makes JSON invalid?</h3>
-        <p>Common JSON errors include: using single quotes instead of double quotes, trailing commas after the last item, unquoted property names, missing commas between items, and using undefined or NaN values which are not valid in JSON.</p>
-      </div>
+  {% include ads/mid-unit.html slot="7250944179" %}
 
-      <div class="faq-item">
-        <h3>Is my data safe when using this JSON validator?</h3>
-        <p>Yes, completely safe. This JSON validator runs entirely in your browser using JavaScript. Your data is never sent to any server. All processing happens locally on your device.</p>
-      </div>
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> JSON Validator FAQ</h2>
 
-      <div class="faq-item">
-        <h3>Can JSON have comments?</h3>
-        <p>No, standard JSON does not support comments. If you need comments in configuration files, consider using JSON5, JSONC (JSON with Comments), or YAML instead. This validator follows the strict JSON specification.</p>
-      </div>
+    <details class="faq-item" open>
+      <summary><h3>What is JSON?</h3></summary>
+      <p><strong>JSON (JavaScript Object Notation)</strong> is a lightweight data interchange format. It's easy for humans to read and write, and easy for machines to parse and generate. JSON is the most common format for API responses and configuration files.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>What is the difference between validate and format?</h3>
-        <p><strong>Validate</strong> only checks if your JSON is syntactically correct. <strong>Format</strong> validates and then reformats the JSON with proper indentation and line breaks, making it easier to read and debug.</p>
-      </div>
+    <details class="faq-item">
+      <summary><h3>How do I validate JSON online?</h3></summary>
+      <p>Paste your JSON data into the input area above and click the <strong>Validate</strong> button. The tool will instantly check your JSON syntax and show either a success message or a detailed error with the exact line and column number where the problem occurred.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>How do I fix a JSON syntax error?</h3>
-        <p>When this validator detects an error, it shows the line and column number where the problem occurred. Common fixes include: adding missing quotes around strings, removing trailing commas, ensuring all brackets are properly closed, and using double quotes instead of single quotes.</p>
-      </div>
+    <details class="faq-item">
+      <summary><h3>What makes JSON invalid?</h3></summary>
+      <p>Common JSON errors include: using single quotes instead of double quotes, trailing commas after the last item, unquoted property names, missing commas between items, and using undefined or NaN values which are not valid in JSON.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>What is JSON formatting or beautifying?</h3>
-        <p>JSON formatting (also called beautifying or pretty-printing) adds proper indentation and line breaks to make JSON data more readable. Minified JSON is compact but hard to read; formatted JSON is easier to understand and debug.</p>
-      </div>
-    </section>
-  </div>
+    <details class="faq-item">
+      <summary><h3>Is my data safe when using this JSON validator?</h3></summary>
+      <p>Yes, completely safe. This JSON validator runs entirely in your browser using JavaScript. Your data is never sent to any server. All processing happens locally on your device.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can this tool handle large JSON files?</h3></summary>
+      <p>Yes. The validator parses and formats JSON in a background Web Worker and only draws the lines you can see, so files up to about 1 million lines stay responsive. The editor also draws only the visible lines, so you can edit any line of a large file directly.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can JSON have comments?</h3></summary>
+      <p>No, standard JSON does not support comments. If you need comments in configuration files, consider using JSON5, JSONC (JSON with Comments), or YAML instead. This validator follows the strict JSON specification.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What is the difference between validate and format?</h3></summary>
+      <p><strong>Validate</strong> only checks if your JSON is syntactically correct. <strong>Format</strong> validates and then reformats the JSON with proper indentation and line breaks, making it easier to read and debug.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I fix a JSON syntax error?</h3></summary>
+      <p>When this validator detects an error, it shows the line and column number where the problem occurred. Common fixes include: adding missing quotes around strings, removing trailing commas, ensuring all brackets are properly closed, and using double quotes instead of single quotes.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What is JSON formatting or beautifying?</h3></summary>
+      <p>JSON formatting (also called beautifying or pretty-printing) adds proper indentation and line breaks to make JSON data more readable. Minified JSON is compact but hard to read; formatted JSON is easier to understand and debug.</p>
+    </details>
+  </section>
 </div>
 
-
-<script src="{{ '/assets/js/json-validator.js' | relative_url }}"></script>
-</div>
-{% include tool-sidebar-ad.html %}
-</div>
+<script defer src="{{ '/assets/js/vendor/codemirror-json.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/json-validator.js' | relative_url }}"></script>

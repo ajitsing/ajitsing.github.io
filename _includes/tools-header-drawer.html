@@ -1,0 +1,102 @@
+{%- assign thd_cat_keys = "formatters,converters,decoders,generators,testers,calculators" | split: "," -%}
+{%- assign thd_cat_labels = "Validators and Formatters,Converters,Decoders,Generators,Testers,Calculators" | split: "," -%}
+<nav class="thd" aria-label="Developer tools">
+  {%- if include.chips -%}
+  {%- assign thd_chips = include.chips | split: "," -%}
+  <ul class="thd-chips">
+    {%- for chip in thd_chips -%}
+    {%- assign chip_parts = chip | split: ":" -%}
+    {%- assign chip_tool = site.data.tools[chip_parts[0]] -%}
+    {%- if chip_tool -%}
+    <li><a class="thd-chip" href="{{ chip_tool.link | relative_url }}" title="{{ chip_tool.title }}">{{ chip_parts[1] | default: chip_tool.title }}</a></li>
+    {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+
+  <div class="thd-menu">
+    <button type="button" class="thd-toggle" id="thd-toggle" aria-expanded="false" aria-controls="thd-panel">
+      <i class="fas fa-th-large" aria-hidden="true"></i>
+      <span>All tools</span>
+      <i class="fas fa-chevron-down thd-caret" aria-hidden="true"></i>
+    </button>
+
+    <div class="thd-panel" id="thd-panel" hidden>
+      <div class="thd-search">
+        <i class="fas fa-search" aria-hidden="true"></i>
+        <input type="search" id="thd-search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
+      </div>
+      <div class="thd-groups">
+        {%- for cat in thd_cat_keys -%}
+        <div class="thd-group">
+          <p class="thd-group-title">{{ thd_cat_labels[forloop.index0] }}</p>
+          <ul>
+            {%- for item in site.data.tools -%}
+            {%- assign tool = item[1] -%}
+            {%- if tool.category == cat -%}
+            <li>
+              <a class="thd-link{% if page.url == tool.link %} active{% endif %}" href="{{ tool.link | relative_url }}" data-search="{{ tool.title | downcase }} {{ tool.keywords | downcase }}"{% if page.url == tool.link %} aria-current="page"{% endif %}>
+                <i class="{{ tool.icon }}" aria-hidden="true"></i>
+                <span>{{ tool.title }}</span>
+              </a>
+            </li>
+            {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+        {%- endfor -%}
+      </div>
+      <p class="thd-empty" id="thd-empty" hidden>No tools match that search.</p>
+      <a class="thd-all" href="{{ '/tools/' | relative_url }}">Browse all tools</a>
+    </div>
+  </div>
+</nav>
+<script>
+(function () {
+  var toggle = document.getElementById('thd-toggle');
+  var panel = document.getElementById('thd-panel');
+  var search = document.getElementById('thd-search');
+  var empty = document.getElementById('thd-empty');
+  if (!toggle || !panel) return;
+  var links = panel.querySelectorAll('.thd-link');
+  var groups = panel.querySelectorAll('.thd-group');
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && search && window.matchMedia('(hover: hover)').matches) search.focus();
+  }
+
+  toggle.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setOpen(panel.hidden);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) setOpen(false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  if (search) {
+    search.addEventListener('input', function () {
+      var q = search.value.trim().toLowerCase();
+      var shown = 0;
+      for (var i = 0; i < links.length; i++) {
+        var match = !q || links[i].getAttribute('data-search').indexOf(q) !== -1;
+        links[i].parentNode.hidden = !match;
+        if (match) shown++;
+      }
+      for (var g = 0; g < groups.length; g++) {
+        groups[g].hidden = !groups[g].querySelector('li:not([hidden])');
+      }
+      empty.hidden = shown > 0;
+    });
+  }
+})();
+</script>

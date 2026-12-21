@@ -287,7 +287,7 @@ regex-tester:
   keywords: "regex regular expression debugger capture groups"
 text-diff:
   title: "Text Diff Checker"
-  description: "Compare two text or code blocks with side by side and inline diff views."
+  description: "Compare two text or code blocks, including large files, with side by side and inline diff views."
   link: "/tools/text-diff/"
   icon: "fas fa-columns"
   category: testers

@@ -5,18 +5,18 @@ subtitle: "Convert CSV to JSON instantly in your browser"
 seo: true
 description: "Free online CSV to JSON converter. Convert CSV to JSON online instantly with headers, custom delimiters, and pretty-printed output. Paste or upload a CSV file. 100% client-side. Your data never leaves your browser."
 keywords: "csv to json, convert csv to json, csv to json converter, csv to json online, csv json converter, convert csv to json online, free csv to json, csv to json tool, csv converter, csv parser, csv to json array, online csv to json, csv file to json, excel csv to json"
+last_modified_at: 2026-12-22
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 thumbnail: /assets/img/tools/csv-to-json-thumbnail.png
 share-img: /assets/img/tools/csv-to-json-thumbnail.png
 permalink: /tools/csv-to-json/
 social-share: true
 hide-explore-posts: true
 css:
-  - /assets/css/tools-sidebar.css
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
   - /assets/css/csv-to-json.css
 ---
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:locale" content="en_US">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,6 +25,8 @@ css:
   "alternateName": ["CSV to JSON", "Convert CSV to JSON", "CSV to JSON Online", "CSV JSON Converter", "Online CSV to JSON Converter", "Free CSV to JSON Tool", "CSV File to JSON"],
   "description": "Free online CSV to JSON converter. Convert CSV to JSON online instantly with headers, custom delimiters, and pretty-printed output. Paste or upload a CSV file.",
   "url": "https://singhajit.com/tools/csv-to-json/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-22",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "offers": {
@@ -35,7 +37,7 @@ css:
   "author": {
     "@type": "Person",
     "name": "Ajit Singh",
-    "url": "https://singhajit.com"
+    "url": "https://singhajit.com/aboutme/"
   },
   "featureList": [
     "Convert CSV to JSON instantly",
@@ -48,7 +50,10 @@ css:
     "Works offline after loading",
     "Free to use with no signup required"
   ],
-  "screenshot": "https://singhajit.com/assets/img/tools/csv-to-json-thumbnail.png",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://singhajit.com/assets/img/tools/csv-to-json-thumbnail.png"
+  },
   "softwareHelp": {
     "@type": "CreativeWork",
     "name": "CSV to JSON Conversion Guide",
@@ -191,246 +196,209 @@ css:
 }
 </script>
 
-<div class="tools-layout">
-{% include tools-sidebar.html %}
-<div class="tools-main">
-<div class="csv-page-wrapper">
-  <div class="csv-tool">
-    <header class="tool-header">
-      <h1 class="tool-title">
-        <i class="fas fa-file-csv"></i>
-        CSV to JSON Converter
-      </h1>
-      <p class="tool-subtitle">Convert CSV to JSON online. Paste or upload CSV, get clean JSON instantly</p>
-    </header>
+<div class="tw-page csv-page" id="csv-page">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fas fa-file-csv" aria-hidden="true"></i> CSV to JSON Converter</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="tw-subtitle">Paste or upload CSV, pick delimiters and headers, and get pretty-printed JSON you can copy or download.</p>
+    </div>
+    {% include tools-header-drawer.html chips="json-validator:JSON,yaml-validator:YAML,text-diff:Text Diff" %}
+  </header>
 
-    <p class="tool-intro">
-      Use this free <strong>CSV to JSON converter</strong> to <strong>convert CSV to JSON online</strong> in one step. Paste CSV text or upload a file, auto-detect delimiters, and get pretty-printed JSON with headers as object keys. Works as a <strong>CSV to JSON tool</strong> for exports from Excel, Google Sheets, databases, and APIs. 100% client-side. Your data never leaves your browser.
-    </p>
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
 
-    {% include ads/tool-banner.html %}
-
-    <section class="csv-converter-main">
-      <div class="main-controls">
-        <div class="action-buttons">
-          <div class="action-buttons-left">
-            <button id="convert-btn" class="btn-primary" type="button">
-              <i class="fas fa-exchange-alt"></i>
-              Convert
-            </button>
-            <button id="copy-btn" class="btn-secondary" type="button">
-              <i class="fas fa-copy"></i>
-              Copy
-            </button>
-            <button id="download-btn" class="btn-secondary" type="button">
-              <i class="fas fa-download"></i>
-              Download
-            </button>
-            <button id="sample-btn" class="btn-secondary" type="button">
-              <i class="fas fa-flask"></i>
-              Sample
-            </button>
-            <button id="clear-btn" class="btn-secondary" type="button">
-              <i class="fas fa-trash-alt"></i>
-              Clear
-            </button>
-          </div>
-          <div class="action-buttons-right">
-            <span id="status-count" class="char-count"></span>
-          </div>
-        </div>
-
-        <div class="options-row">
-          <div class="option-group">
-            <label for="delimiter-select">Delimiter:</label>
-            <select id="delimiter-select">
-              <option value="auto" selected>Auto</option>
-              <option value=",">Comma (,)</option>
-              <option value="tab">Tab</option>
-              <option value=";">Semicolon (;)</option>
-              <option value="|">Pipe (|)</option>
-            </select>
-          </div>
-          <div class="option-group">
-            <label for="headers-toggle">First row is header:</label>
-            <label class="toggle-switch">
-              <input type="checkbox" id="headers-toggle" checked>
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-        </div>
-
-        <div id="result-section" class="result-section hidden">
-          <div id="result-card" class="result-card">
-            <div id="result-icon" class="result-icon"></div>
-            <div id="result-message" class="result-message"></div>
-            <div id="error-details" class="error-details hidden"></div>
-          </div>
-        </div>
+  <section class="tw-workbench" id="csv-workbench" data-clarity-mask="true" aria-label="CSV to JSON converter">
+    <div class="tw-toolbar">
+      <div class="tw-toolbar__group">
+        <button type="button" id="convert-btn" class="tw-btn tw-btn--primary" title="Convert (Ctrl or Cmd + Enter)"><i class="fas fa-exchange-alt" aria-hidden="true"></i><span>Convert</span></button>
+        <label class="tw-select">
+          <span class="sr-only">Delimiter</span>
+          <select id="delimiter-select" aria-label="Delimiter">
+            <option value="auto" selected>Auto</option>
+            <option value=",">Comma (,)</option>
+            <option value="tab">Tab</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="|">Pipe (|)</option>
+          </select>
+        </label>
+        <label class="tw-toolbar-option">
+          <span class="tw-toolbar-option__text">First row is header</span>
+          <span class="toggle-switch">
+            <input type="checkbox" id="headers-toggle" checked>
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
       </div>
 
-      <div class="editor-panels" id="editor-panels">
-        <div class="panel input-panel" id="input-panel">
-          <div class="panel-header">
-            <label for="csv-input">Input CSV:</label>
-            <div class="panel-header-actions">
-              <button id="upload-btn" class="btn-upload" type="button" title="Upload CSV file">
-                <i class="fas fa-upload"></i>
-                Upload
-              </button>
-              <input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden>
-            </div>
-          </div>
-          <div class="editor-container">
-            <div class="line-numbers" id="line-numbers"></div>
-            <textarea
-              id="csv-input"
-              rows="14"
-              placeholder="name,email,role
+      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste CSV or upload a file</button>
+
+      <div class="tw-toolbar__group tw-toolbar__group--end">
+        <button type="button" id="open-btn" class="tw-btn" title="Open a .csv file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
+        <input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden>
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="download-btn" class="tw-btn tw-btn--hide-sm" title="Download .json"><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
+        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="tw-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="tw-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Input CSV</button>
+      <button type="button" class="tw-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Output JSON</button>
+    </div>
+
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="csv-input" id="input-label">Input CSV</label>
+        </div>
+        <div class="editor-container" id="editor-container">
+          <div class="line-numbers" id="line-numbers" aria-hidden="true"></div>
+          <textarea
+            id="csv-input"
+            placeholder="name,email,role
 Ada Lovelace,ada@example.com,Engineer
 Alan Turing,alan@example.com,Researcher"
-              spellcheck="false"
-            ></textarea>
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            wrap="off"
+          ></textarea>
+          <button type="button" class="input-error-banner" id="input-error-banner" hidden></button>
+        </div>
+      </div>
+
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label" id="output-label">Output JSON</span>
+          <div class="output-controls">
+            <span id="char-count" class="char-count"></span>
           </div>
         </div>
-
-        <div class="panel-resizer" id="panel-resizer">
-          <div class="resizer-handle"></div>
-        </div>
-
-        <div class="panel output-panel" id="output-panel">
-          <div class="panel-header">
-            <label id="output-label">Output JSON:</label>
-            <div class="output-controls">
-              <span id="output-format-badge" class="format-badge json">JSON</span>
-              <span id="char-count" class="char-count"></span>
-            </div>
-          </div>
-          <div class="output-container" id="output-container">
-            <div class="output-line-numbers" id="output-line-numbers"></div>
-            <pre id="json-output" class="csv-json-output"><span class="output-placeholder">JSON output will appear here</span></pre>
-          </div>
+        <div class="output-container" id="output-container">
+          <div class="output-line-numbers" id="output-line-numbers" aria-hidden="true"></div>
+          <pre id="json-output"><span class="output-placeholder">JSON output will appear here</span></pre>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="reference-section">
-      <h3><i class="fas fa-book"></i> CSV Quick Reference</h3>
-      <div class="reference-grid">
-        <div class="reference-card">
-          <h4>CSV Rules</h4>
-          <table>
-            <tr><td><code>delimiter</code></td><td>, &nbsp; tab &nbsp; ; &nbsp; |</td></tr>
-            <tr><td><code>"quoted"</code></td><td>Fields with commas or newlines</td></tr>
-            <tr><td><code>""</code></td><td>Escaped quote inside quotes</td></tr>
-            <tr><td><code>header</code></td><td>First row → JSON keys</td></tr>
-            <tr><td><code>BOM</code></td><td>UTF-8 BOM is stripped</td></tr>
-          </table>
-        </div>
-        <div class="reference-card">
-          <h4>Output Shapes</h4>
-          <table>
-            <tr><td><code>headers on</code></td><td>[{ "a": "1" }, …]</td></tr>
-            <tr><td><code>headers off</code></td><td>[["a", "1"], …]</td></tr>
-            <tr><td><code>empty cell</code></td><td>""</td></tr>
-            <tr><td><code>all strings</code></td><td>Numbers stay as text</td></tr>
-            <tr><td><code>pretty</code></td><td>2-space indented JSON</td></tr>
-          </table>
-        </div>
+  <section class="tw-intro">
+    <p>
+      Use this free <strong>CSV to JSON converter</strong> to turn spreadsheet exports and delimited text into JSON arrays of objects or rows. Delimiter detection, RFC 4180 quoting, and header handling run entirely in your browser. Nothing is uploaded.
+    </p>
+  </section>
+
+  {% include ads/tool-square.html slot="7104139288" %}
+
+  <section class="reference-section">
+    <h2 class="tw-section-title"><i class="fas fa-book" aria-hidden="true"></i> CSV quick reference</h2>
+    <div class="reference-grid">
+      <div class="reference-card">
+        <h4>CSV rules</h4>
+        <table>
+          <tr><td><code>delimiter</code></td><td>, tab ; |</td></tr>
+          <tr><td><code>"quoted"</code></td><td>Fields with commas or newlines</td></tr>
+          <tr><td><code>""</code></td><td>Escaped quote inside quotes</td></tr>
+          <tr><td><code>header</code></td><td>First row to JSON keys</td></tr>
+          <tr><td><code>BOM</code></td><td>UTF-8 BOM is stripped</td></tr>
+        </table>
       </div>
-    </section>
-
-    <section class="syntax-guide-section">
-      <h3><i class="fas fa-graduation-cap"></i> CSV to JSON Guide</h3>
-      <div class="syntax-guide-content">
-
-        <article class="guide-article">
-          <h2>What is a CSV to JSON converter?</h2>
-          <p>A <strong>CSV to JSON converter</strong> turns tabular plain text into structured JSON that APIs, frontends, and scripts can consume. CSV is common for spreadsheet exports and data dumps. JSON is the default interchange format for web apps and most modern services.</p>
-          <p>This tool runs in your browser. Paste CSV, upload a file, or drop one onto the input panel. You get pretty-printed JSON you can copy or download. No account, no upload to a server.</p>
-        </article>
-
-        <article class="guide-article">
-          <h2>Headers vs arrays</h2>
-          <p>With <strong>First row is header</strong> enabled (the default), the first row becomes object keys and every following row becomes an object. That is the usual shape for APIs and configuration.</p>
-          <p>Turn headers off when your file has no header row, or when you want a raw matrix as a JSON array of arrays. Empty cells become empty strings so column counts stay aligned.</p>
-        </article>
-
-        <article class="guide-article">
-          <h2>Delimiters and quoting</h2>
-          <p>Most files use commas. Spreadsheet exports may use tabs (TSV) or semicolons. Leave <strong>Delimiter</strong> on Auto to sniff the first non-empty line, or pick Comma, Tab, Semicolon, or Pipe yourself.</p>
-          <ul>
-            <li><strong>Quoted fields:</strong> Wrap values that contain the delimiter or newlines in double quotes.</li>
-            <li><strong>Escaped quotes:</strong> Inside a quoted field, write <code>""</code> for a literal quote.</li>
-            <li><strong>UTF-8 BOM:</strong> A leading BOM from Excel is removed automatically.</li>
-          </ul>
-        </article>
-
-        <article class="guide-article">
-          <h2>Using this CSV to JSON tool</h2>
-          <ul>
-            <li><strong>Convert:</strong> Parses the CSV and updates the JSON panel. Conversion also runs as you type (debounced).</li>
-            <li><strong>Copy / Download:</strong> Copy JSON to the clipboard or save a <code>.json</code> file.</li>
-            <li><strong>Sample / Clear:</strong> Load an example or reset both panes.</li>
-            <li><strong>Upload:</strong> Open a <code>.csv</code>, <code>.tsv</code>, or <code>.txt</code> file from disk.</li>
-          </ul>
-          <p>Need to validate or beautify the result afterward? Use the free <a href="{{ '/tools/json-validator/' | relative_url }}">JSON Validator &amp; Formatter</a>. Working with YAML configs instead? Try the <a href="{{ '/tools/yaml-validator/' | relative_url }}">YAML Validator</a>. For encoding payloads, see the <a href="{{ '/tools/base64-encoder/' | relative_url }}">Base64 Encoder &amp; Decoder</a>.</p>
-        </article>
-
+      <div class="reference-card">
+        <h4>Output shapes</h4>
+        <table>
+          <tr><td><code>headers on</code></td><td>[{ "a": "1" }, …]</td></tr>
+          <tr><td><code>headers off</code></td><td>[["a", "1"], …]</td></tr>
+          <tr><td><code>empty cell</code></td><td>""</td></tr>
+          <tr><td><code>all strings</code></td><td>Numbers stay as text</td></tr>
+          <tr><td><code>pretty</code></td><td>2-space indented JSON</td></tr>
+        </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    {% include ads/tool-dokira.html %}
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> CSV to JSON guide</h2>
+    <div class="syntax-guide-content">
+      <article class="guide-article">
+        <h3>What is a CSV to JSON converter?</h3>
+        <p>A <strong>CSV to JSON converter</strong> turns tabular plain text into structured JSON that APIs, frontends, and scripts can consume. CSV is common for spreadsheet exports and data dumps. JSON is the default interchange format for web apps and most modern services.</p>
+        <p>This tool runs in your browser. Paste CSV, open a file, or drop one onto the input panel. You get pretty-printed JSON you can copy or download. No account, no upload to a server.</p>
+      </article>
 
-    <section class="faq-section">
-      <h2><i class="fas fa-question-circle"></i> CSV to JSON FAQ</h2>
+      <article class="guide-article">
+        <h3>Headers vs arrays</h3>
+        <p>With <strong>First row is header</strong> enabled (the default), the first row becomes object keys and every following row becomes an object. That is the usual shape for APIs and configuration.</p>
+        <p>Turn headers off when your file has no header row, or when you want a raw matrix as a JSON array of arrays. Empty cells become empty strings so column counts stay aligned.</p>
+      </article>
 
-      <div class="faq-item">
-        <h3>How do I convert CSV to JSON online?</h3>
-        <p>Paste your CSV into the input area or upload a <code>.csv</code> file. The converter detects the delimiter, treats the first row as headers by default, and shows pretty-printed JSON on the right. Click <strong>Copy</strong> or <strong>Download</strong> to use the result.</p>
-      </div>
+      <article class="guide-article">
+        <h3>Delimiters and quoting</h3>
+        <p>Most files use commas. Spreadsheet exports may use tabs (TSV) or semicolons. Leave <strong>Delimiter</strong> on Auto to sniff the first non-empty line, or pick Comma, Tab, Semicolon, or Pipe yourself.</p>
+        <ul>
+          <li><strong>Quoted fields:</strong> Wrap values that contain the delimiter or newlines in double quotes.</li>
+          <li><strong>Escaped quotes:</strong> Inside a quoted field, write <code>""</code> for a literal quote.</li>
+          <li><strong>UTF-8 BOM:</strong> A leading BOM from Excel is removed automatically.</li>
+        </ul>
+      </article>
 
-      <div class="faq-item">
-        <h3>What is CSV to JSON conversion?</h3>
-        <p>CSV to JSON conversion turns rows of delimited text into a JSON array. With headers enabled, each row becomes an object whose keys come from the first row. Without headers, each row becomes an array of string values.</p>
-      </div>
+      <article class="guide-article">
+        <h3>Related tools</h3>
+        <p>Validate the JSON with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON Validator &amp; Formatter</a>. Compare payloads with the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>, or inspect YAML configs with the <a href="{{ '/tools/yaml-validator/' | relative_url }}">YAML validator</a>.</p>
+      </article>
+    </div>
+  </section>
 
-      <div class="faq-item">
-        <h3>Does this CSV to JSON converter support tabs and semicolons?</h3>
-        <p>Yes. Choose <strong>Auto</strong> to detect the delimiter, or pick Comma, Tab, Semicolon, or Pipe manually. Auto works well for TSV exports and European CSV files that use semicolons.</p>
-      </div>
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
-      <div class="faq-item">
-        <h3>Is my CSV data safe when using this tool?</h3>
-        <p>Yes. Conversion runs entirely in your browser with JavaScript. Your CSV is never uploaded to a server. Processing stays on your device.</p>
-      </div>
+    <details class="faq-item" open>
+      <summary><h3>How do I convert CSV to JSON online?</h3></summary>
+      <p>Paste your CSV into the input area or open a <code>.csv</code> file. The converter detects the delimiter, treats the first row as headers by default, and shows pretty-printed JSON. Click <strong>Copy</strong> or <strong>Download</strong> to use the result.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>How are quoted fields and commas inside values handled?</h3>
-        <p>The parser follows RFC 4180 rules. Fields wrapped in double quotes can contain commas, newlines, and escaped quotes written as <code>""</code>. Unclosed quotes produce a clear error with line and column information.</p>
-      </div>
+    <details class="faq-item">
+      <summary><h3>What is CSV to JSON conversion?</h3></summary>
+      <p>CSV to JSON conversion turns rows of delimited text into a JSON array. With headers enabled, each row becomes an object whose keys come from the first row. Without headers, each row becomes an array of string values.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>Can I convert an Excel CSV export to JSON?</h3>
-        <p>Yes. Export your spreadsheet as CSV or TSV, then paste the text or upload the file. If Excel used semicolons or tabs, set Delimiter to Auto or choose the matching option.</p>
-      </div>
+    <details class="faq-item">
+      <summary><h3>Does this support tabs and semicolons?</h3></summary>
+      <p>Yes. Choose <strong>Auto</strong> to detect the delimiter, or pick Comma, Tab, Semicolon, or Pipe manually. Auto works well for TSV exports and European CSV files that use semicolons.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>What JSON structure does the converter produce?</h3>
-        <p>With <strong>First row is header</strong> on, you get <code>[{ "column": "value", ... }, ...]</code>. With headers off, you get <code>[["value", ...], ...]</code>. Values are strings; empty cells become empty strings.</p>
-      </div>
+    <details class="faq-item">
+      <summary><h3>Is my CSV data uploaded anywhere?</h3></summary>
+      <p>No. Conversion runs entirely in your browser with JavaScript. Your CSV is never sent to a server. Processing stays on your device.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>Is this CSV to JSON converter free?</h3>
-        <p>Yes. It is free to use with no signup. After the page loads, it also works offline because all parsing happens in your browser. You can also validate the output with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON Validator</a>.</p>
-      </div>
-    </section>
+    <details class="faq-item">
+      <summary><h3>How are quoted fields and commas inside values handled?</h3></summary>
+      <p>The parser follows RFC 4180 rules. Fields wrapped in double quotes can contain commas, newlines, and escaped quotes written as <code>""</code>. Unclosed quotes produce a clear error with line and column information.</p>
+    </details>
 
-  </div>
+    <details class="faq-item">
+      <summary><h3>Can I convert an Excel CSV export to JSON?</h3></summary>
+      <p>Yes. Export your spreadsheet as CSV or TSV, then paste the text or open the file. If Excel used semicolons or tabs, set Delimiter to Auto or choose the matching option.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What JSON structure does the converter produce?</h3></summary>
+      <p>With <strong>First row is header</strong> on, you get <code>[{ "column": "value", ... }, ...]</code>. With headers off, you get <code>[["value", ...], ...]</code>. Values are strings; empty cells become empty strings.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Is this CSV to JSON converter free?</h3></summary>
+      <p>Yes. It is free to use with no signup. After the page loads, it also works offline because all parsing happens in your browser. You can validate the output with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON Validator</a>.</p>
+    </details>
+  </section>
 </div>
 
-
-<script src="{{ '/assets/js/csv-to-json.js' | relative_url }}"></script>
-</div>
-{% include tool-sidebar-ad.html %}
-</div>
+<script defer src="{{ '/assets/js/csv-to-json.js' | relative_url }}"></script>

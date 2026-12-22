@@ -413,8 +413,11 @@ body.resizing * {
   border: none;
   outline: none;
   resize: none;
-  white-space: pre;
-  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+  overflow-y: auto;
   tab-size: 2;
 }
 

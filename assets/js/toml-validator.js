@@ -1,9 +1,24 @@
 (function() {
   'use strict';
 
+  var MOBILE_QUERY = '(max-width: 767px)';
+
+  var SAMPLE = '[package]\n' +
+    'name = "my-app"\n' +
+    'version = "1.0.0"\n' +
+    'authors = ["Alice <alice@example.com>"]\n\n' +
+    '[dependencies]\n' +
+    'serde = { version = "1.0", features = ["derive"] }\n' +
+    'tokio = "1.0"\n\n' +
+    '[server]\n' +
+    'host = "0.0.0.0"\n' +
+    'port = 8080\n' +
+    'debug = true';
+
   var elements = {};
   var currentErrorLine = null;
   var currentOutputMode = 'toml';
+  var lastError = null;
 
   function trackEvent(action, label, value) {
     if (typeof gtag === 'function') {
@@ -13,6 +28,18 @@
         value: value
       });
     }
+  }
+
+  function isMobile() {
+    return window.matchMedia && window.matchMedia(MOBILE_QUERY).matches;
+  }
+
+  function ensureLib() {
+    if (!window.tomlLib || !window.tomlLib.parse) {
+      setStatus('error', 'TOML parser is still loading. Try again in a moment.');
+      return false;
+    }
+    return true;
   }
 
   function cacheElements() {
@@ -29,16 +56,32 @@
       toJsonBtn: document.getElementById('to-json-btn'),
       copyBtn: document.getElementById('copy-btn'),
       clearBtn: document.getElementById('clear-btn'),
-      resultSection: document.getElementById('result-section'),
-      resultCard: document.getElementById('result-card'),
-      resultIcon: document.getElementById('result-icon'),
-      resultMessage: document.getElementById('result-message'),
-      errorDetails: document.getElementById('error-details'),
+      sampleBtn: document.getElementById('sample-btn'),
+      resultStatus: document.getElementById('result-status'),
+      inputErrorBanner: document.getElementById('input-error-banner'),
+      tabInput: document.getElementById('tab-input'),
+      tabOutput: document.getElementById('tab-output'),
       editorPanels: document.getElementById('editor-panels'),
       inputPanel: document.getElementById('input-panel'),
       outputPanel: document.getElementById('output-panel'),
       panelResizer: document.getElementById('panel-resizer')
     };
+  }
+
+  function setStatus(kind, text, title) {
+    elements.resultStatus.className = 'tw-status tw-status--' + kind;
+    elements.resultStatus.textContent = text;
+    elements.resultStatus.title = title || text;
+  }
+
+  function setTab(which) {
+    var input = which === 'input';
+    elements.tabInput.classList.toggle('is-active', input);
+    elements.tabOutput.classList.toggle('is-active', !input);
+    elements.tabInput.setAttribute('aria-selected', input ? 'true' : 'false');
+    elements.tabOutput.setAttribute('aria-selected', input ? 'false' : 'true');
+    elements.inputPanel.classList.toggle('is-active', input);
+    elements.outputPanel.classList.toggle('is-active', !input);
   }
 
   // ── Line numbers ─────────────────────────────────────────────
@@ -78,10 +121,14 @@
     elements.outputLineNumbers.innerHTML = html;
   }
 
-  function clearErrorHighlight() {
+  function clearError() {
+    lastError = null;
+    elements.inputErrorBanner.hidden = true;
     currentErrorLine = null;
     updateLineNumbers(null);
-    elements.resultSection.classList.add('hidden');
+    if (elements.resultStatus.classList.contains('tw-status--error')) {
+      setStatus('idle', 'Edited. Run Validate or Format');
+    }
   }
 
   // ── Helpers ──────────────────────────────────────────────────
@@ -89,6 +136,44 @@
     var div = document.createElement('div');
     div.textContent = str;
     return div.innerHTML;
+  }
+
+  function formatLoc(position) {
+    if (!position || !position.line) return 'Error';
+    return 'Line ' + position.line + ', Col ' + position.column;
+  }
+
+  function jumpToErrorLine() {
+    if (!lastError || !lastError.line) return;
+    if (isMobile()) setTab('input');
+    var lines = elements.tomlInput.value.split('\n');
+    var lineIdx = lastError.line - 1;
+    if (lineIdx < 0 || lineIdx >= lines.length) return;
+    var offset = 0;
+    for (var i = 0; i < lineIdx; i++) {
+      offset += lines[i].length + 1;
+    }
+    var col = Math.max(0, (lastError.column || 1) - 1);
+    elements.tomlInput.focus();
+    elements.tomlInput.setSelectionRange(offset + col, offset + col);
+    var lineHeight = parseFloat(getComputedStyle(elements.tomlInput).lineHeight) || 20;
+    elements.tomlInput.scrollTop = Math.max(0, lineIdx * lineHeight - elements.tomlInput.clientHeight / 3);
+    syncScroll();
+  }
+
+  function showValidationError(message, position) {
+    lastError = position ? { line: position.line, column: position.column } : null;
+    var loc = formatLoc(position);
+    var statusText = position
+      ? 'Invalid TOML · ' + loc + ': ' + message
+      : 'Invalid TOML · ' + message;
+    setStatus('error', statusText, message);
+    elements.inputErrorBanner.innerHTML =
+      '<span class="loc">' + escapeHtml(loc) + '</span>' +
+      '<span class="msg">' + escapeHtml(message) + '</span>';
+    elements.inputErrorBanner.hidden = false;
+    updateLineNumbers(position ? position.line : null);
+    if (isMobile()) setTab('input');
   }
 
   // ── TOML syntax highlighting ─────────────────────────────────
@@ -99,19 +184,16 @@
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
 
-      // Empty line
       if (!line.trim()) {
         highlighted.push('');
         continue;
       }
 
-      // Full-line comment
       if (/^\s*#/.test(line)) {
         highlighted.push('<span class="toml-comment">' + escapeHtml(line) + '</span>');
         continue;
       }
 
-      // Array of tables header: [[...]]
       var arrTableMatch = line.match(/^(\s*)(\[\[)(.+?)(\]\])\s*(#.*)?$/);
       if (arrTableMatch) {
         var result = escapeHtml(arrTableMatch[1]);
@@ -123,7 +205,6 @@
         continue;
       }
 
-      // Table header: [...]
       var tableMatch = line.match(/^(\s*)(\[)([^\[\]]+?)(\])\s*(#.*)?$/);
       if (tableMatch) {
         var tResult = escapeHtml(tableMatch[1]);
@@ -135,13 +216,10 @@
         continue;
       }
 
-      // Key = value pair - find the first unquoted =
       var eqIdx = findUnquotedEquals(line);
       if (eqIdx >= 0) {
         var keyPart = line.substring(0, eqIdx);
         var valPart = line.substring(eqIdx + 1);
-
-        // Check for inline comment in value
         var commentSplit = splitInlineComment(valPart);
         var valuePortion = commentSplit.value;
         var commentPortion = commentSplit.comment;
@@ -156,7 +234,6 @@
         continue;
       }
 
-      // Fallback: plain text
       highlighted.push(escapeHtml(line));
     }
 
@@ -174,7 +251,7 @@
       } else {
         if (ch === '"' || ch === "'") { inQuote = true; quoteChar = ch; }
         else if (ch === '=') return i;
-        else if (ch === '#') return -1; // comment before any =
+        else if (ch === '#') return -1;
       }
     }
     return -1;
@@ -209,17 +286,14 @@
 
     if (!trimmed) return escapeHtml(val);
 
-    // Boolean
     if (trimmed === 'true' || trimmed === 'false') {
       return leadingSpace(val) + '<span class="toml-boolean">' + escapeHtml(trimmed) + '</span>';
     }
 
-    // Date/time (basic pattern)
     if (/^\d{4}-\d{2}-\d{2}/.test(trimmed) || /^\d{2}:\d{2}:\d{2}/.test(trimmed)) {
       return leadingSpace(val) + '<span class="toml-date">' + escapeHtml(trimmed) + '</span>';
     }
 
-    // Number (integer or float, including hex, oct, bin, inf, nan)
     if (/^[+-]?(\d[\d_]*\.?[\d_]*([eE][+-]?\d[\d_]*)?|0x[\da-fA-F_]+|0o[0-7_]+|0b[01_]+|inf|nan)$/.test(trimmed)) {
       return leadingSpace(val) + '<span class="toml-number">' + escapeHtml(trimmed) + '</span>';
     }
@@ -227,17 +301,14 @@
       return leadingSpace(val) + '<span class="toml-number">' + escapeHtml(trimmed) + '</span>';
     }
 
-    // Quoted string (basic or literal)
     if ((trimmed[0] === '"' || trimmed[0] === "'")) {
       return leadingSpace(val) + '<span class="toml-string">' + escapeHtml(trimmed) + '</span>';
     }
 
-    // Array or inline table
     if (trimmed[0] === '[' || trimmed[0] === '{') {
       return highlightArrayOrInline(val);
     }
 
-    // Fallback
     return '<span class="toml-string">' + escapeHtml(val) + '</span>';
   }
 
@@ -247,7 +318,6 @@
   }
 
   function highlightArrayOrInline(val) {
-    // For arrays and inline tables, just color the brackets/braces
     var result = '';
     var inQuote = false;
     var quoteChar = '';
@@ -263,7 +333,6 @@
           inQuote = true;
           quoteChar = ch;
           result += '<span class="toml-string">' + escapeHtml(ch);
-          // Collect the rest of the string
           var j = i + 1;
           while (j < val.length) {
             if (val[j] === '\\') { result += escapeHtml(val[j] + (val[j + 1] || '')); j += 2; continue; }
@@ -278,7 +347,6 @@
           result += '<span class="toml-comment">' + escapeHtml(val.substring(i)) + '</span>';
           break;
         } else if (/\d/.test(ch)) {
-          // Collect number
           var numStr = ch;
           var k = i + 1;
           while (k < val.length && /[\d._eExXoObB+-]/.test(val[k])) { numStr += val[k]; k++; }
@@ -289,7 +357,6 @@
           }
           i = k - 1;
         } else if (/[a-zA-Z]/.test(ch)) {
-          // Collect keyword (true/false/inf/nan)
           var word = ch;
           var w = i + 1;
           while (w < val.length && /[a-zA-Z]/.test(val[w])) { word += val[w]; w++; }
@@ -393,9 +460,11 @@
     if (mode === 'json') {
       elements.outputFormatBadge.textContent = 'JSON';
       elements.outputFormatBadge.className = 'format-badge json';
+      elements.outputLabel.textContent = 'Formatted JSON';
     } else {
       elements.outputFormatBadge.textContent = 'TOML';
       elements.outputFormatBadge.className = 'format-badge';
+      elements.outputLabel.textContent = 'Formatted TOML';
     }
   }
 
@@ -411,23 +480,22 @@
     setOutputMode(mode || 'toml');
 
     if (mode === 'json' && parsedData !== undefined) {
-      var html = highlightJson(parsedData, 0);
-      html = html.replace(/^[\n\r]+/, '');
-      elements.tomlOutput.innerHTML = html;
+      var jsonHtml = highlightJson(parsedData, 0);
+      jsonHtml = jsonHtml.replace(/^[\n\r]+/, '');
+      elements.tomlOutput.innerHTML = jsonHtml;
     } else {
       elements.tomlOutput.innerHTML = highlightToml(text);
     }
 
-    elements.charCount.textContent = text.length + ' characters';
-
     var lineCount = text.split('\n').length;
+    elements.charCount.textContent = lineCount + (lineCount === 1 ? ' line' : ' lines') + ' · ' + text.length + ' characters';
     updateOutputLineNumbers(lineCount);
   }
 
   // ── TOML parsing/formatting ──────────────────────────────────
   function validateTOML(tomlString) {
     if (!tomlString.trim()) {
-      return { valid: false, error: 'Please enter some TOML to validate', position: null };
+      return { valid: false, error: 'Paste TOML or click Sample', position: null };
     }
 
     try {
@@ -442,8 +510,6 @@
         };
       }
       var message = e.message || 'Unknown TOML error';
-      // Clean up error message - drop library prefixes and the trailing
-      // "at row X, col Y, pos Z:" code snippet (line/column shown separately)
       message = message
         .replace(/^Invalid TOML document:\s*/i, '')
         .replace(/^Invalid TOML:\s*/i, '')
@@ -483,38 +549,21 @@
     }
   }
 
-  // ── Result display ───────────────────────────────────────────
-  function showResult(isValid, message, errorPosition) {
-    var iconHtml = isValid
-      ? '<i class="fas fa-check-circle"></i>'
-      : '<i class="fas fa-times-circle"></i>';
-    var cardClass = 'result-card ' + (isValid ? 'success' : 'error');
-
-    if (!isValid && errorPosition) {
-      updateLineNumbers(errorPosition.line);
-      elements.errorDetails.classList.remove('hidden');
-      elements.errorDetails.innerHTML =
-        '<div class="error-location">' +
-          '<span class="error-label">Line ' + errorPosition.line + ', Column ' + errorPosition.column + '</span>' +
-        '</div>' +
-        '<div class="error-text">' + escapeHtml(message) + '</div>';
-    } else if (!isValid) {
-      updateLineNumbers(null);
-      elements.errorDetails.classList.remove('hidden');
-      elements.errorDetails.innerHTML = '<div class="error-text">' + escapeHtml(message) + '</div>';
-    } else {
-      updateLineNumbers(null);
-      elements.errorDetails.classList.add('hidden');
-    }
-
-    elements.resultSection.classList.remove('hidden');
-    elements.resultCard.className = cardClass;
-    elements.resultIcon.innerHTML = iconHtml;
-    elements.resultMessage.textContent = isValid ? 'Valid TOML' : 'Invalid TOML';
+  function reportSuccess(text, mode) {
+    lastError = null;
+    elements.inputErrorBanner.hidden = true;
+    updateLineNumbers(null);
+    var lines = text.split('\n').length;
+    var okText = mode === 'json'
+      ? 'Valid TOML · converted to JSON · ' + lines + (lines === 1 ? ' line' : ' lines')
+      : 'Valid TOML · ' + lines + (lines === 1 ? ' line' : ' lines') + ' · ' + text.length + ' characters';
+    setStatus('ok', okText);
+    if (isMobile() && mode !== 'input-only') setTab('output');
   }
 
   // ── Event handlers ───────────────────────────────────────────
   function handleValidate() {
+    if (!ensureLib()) return;
     var tomlString = elements.tomlInput.value;
     var result = validateTOML(tomlString);
 
@@ -524,18 +573,19 @@
       try {
         var formatted = window.tomlLib.stringify(result.parsed).trimEnd();
         updateOutput(formatted, 'toml');
+        reportSuccess(formatted, 'toml');
       } catch (e) {
-        // If stringify fails, just show the original input
         updateOutput(tomlString, 'toml');
+        reportSuccess(tomlString, 'toml');
       }
     } else {
       updateOutput(null);
+      showValidationError(result.error, result.position);
     }
-
-    showResult(result.valid, result.error, result.position);
   }
 
   function handleFormat() {
+    if (!ensureLib()) return;
     var tomlString = elements.tomlInput.value;
     var result = formatTOML(tomlString);
 
@@ -543,14 +593,15 @@
 
     if (result.valid) {
       updateOutput(result.formatted, 'toml');
-      showResult(true, null, null);
+      reportSuccess(result.formatted, 'toml');
     } else {
       updateOutput(null);
-      showResult(false, result.error, result.position);
+      showValidationError(result.error, result.position);
     }
   }
 
   function handleToJson() {
+    if (!ensureLib()) return;
     var tomlString = elements.tomlInput.value;
     var result = tomlToJson(tomlString);
 
@@ -558,12 +609,20 @@
 
     if (result.valid) {
       updateOutput(result.json, 'json', result.parsed);
-      showResult(true, null, null);
-      elements.resultMessage.textContent = 'Valid TOML - Converted to JSON';
+      reportSuccess(result.json, 'json');
     } else {
       updateOutput(null);
-      showResult(false, result.error, result.position);
+      showValidationError(result.error, result.position);
     }
+  }
+
+  function handleSample() {
+    elements.tomlInput.value = SAMPLE;
+    clearError();
+    updateLineNumbers(null);
+    setTab('input');
+    trackEvent('sample', 'cargo_toml');
+    handleFormat();
   }
 
   function handleCopy() {
@@ -578,11 +637,15 @@
 
     navigator.clipboard.writeText(outputText).then(function() {
       elements.copyBtn.classList.add('copied');
-      elements.copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+      var icon = elements.copyBtn.querySelector('i');
+      var label = elements.copyBtn.querySelector('span');
+      if (icon) icon.className = 'fas fa-check';
+      if (label) label.textContent = 'Copied!';
 
       setTimeout(function() {
         elements.copyBtn.classList.remove('copied');
-        elements.copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        if (icon) icon.className = 'fas fa-copy';
+        if (label) label.textContent = 'Copy';
       }, 2000);
     });
   }
@@ -591,9 +654,10 @@
     trackEvent('clear', 'toml_content');
 
     elements.tomlInput.value = '';
-    elements.resultSection.classList.add('hidden');
+    clearError();
     updateLineNumbers(null);
     updateOutput(null);
+    setStatus('idle', 'Paste TOML or click Sample');
     elements.tomlInput.focus();
   }
 
@@ -616,15 +680,14 @@
     var isResizing = false;
     var startX = 0;
     var startInputWidth = 0;
-    var startOutputWidth = 0;
+    var total = 0;
 
     function onMouseDown(e) {
+      if (isMobile()) return;
       isResizing = true;
       startX = e.clientX;
-      var inputRect = elements.inputPanel.getBoundingClientRect();
-      var outputRect = elements.outputPanel.getBoundingClientRect();
-      startInputWidth = inputRect.width;
-      startOutputWidth = outputRect.width;
+      startInputWidth = elements.inputPanel.getBoundingClientRect().width;
+      total = startInputWidth + elements.outputPanel.getBoundingClientRect().width;
 
       document.body.classList.add('resizing');
       elements.panelResizer.classList.add('dragging');
@@ -635,26 +698,10 @@
     function onMouseMove(e) {
       if (!isResizing) return;
 
-      var deltaX = e.clientX - startX;
-      var containerWidth = elements.editorPanels.getBoundingClientRect().width - 24;
-      var newInputWidth = startInputWidth + deltaX;
-      var newOutputWidth = startOutputWidth - deltaX;
-
-      var minWidth = 200;
-      if (newInputWidth < minWidth) {
-        newInputWidth = minWidth;
-        newOutputWidth = containerWidth - minWidth;
-      }
-      if (newOutputWidth < minWidth) {
-        newOutputWidth = minWidth;
-        newInputWidth = containerWidth - minWidth;
-      }
-
-      var inputPercent = (newInputWidth / containerWidth) * 100;
-      var outputPercent = (newOutputWidth / containerWidth) * 100;
-
-      elements.inputPanel.style.flex = '0 0 ' + inputPercent + '%';
-      elements.outputPanel.style.flex = '0 0 ' + outputPercent + '%';
+      var w = Math.max(200, Math.min(total - 200, startInputWidth + e.clientX - startX));
+      var pct = (w / total) * 100;
+      elements.inputPanel.style.flex = '0 0 ' + pct + '%';
+      elements.outputPanel.style.flex = '1 1 0';
     }
 
     function onMouseUp() {
@@ -683,8 +730,8 @@
     document.addEventListener('touchend', onMouseUp);
   }
 
-  // ── Enable buttons once library is loaded ────────────────────
-  function enableButtons() {
+  function enableActionButtons() {
+    if (!elements.validateBtn) return;
     elements.validateBtn.disabled = false;
     elements.formatBtn.disabled = false;
     elements.toJsonBtn.disabled = false;
@@ -693,13 +740,25 @@
   // ── Initialization ───────────────────────────────────────────
   function init() {
     cacheElements();
-    enableButtons();
+    enableActionButtons();
 
     elements.validateBtn.addEventListener('click', handleValidate);
     elements.formatBtn.addEventListener('click', handleFormat);
     elements.toJsonBtn.addEventListener('click', handleToJson);
     elements.copyBtn.addEventListener('click', handleCopy);
     elements.clearBtn.addEventListener('click', handleClear);
+    elements.sampleBtn.addEventListener('click', handleSample);
+
+    elements.resultStatus.addEventListener('click', function() {
+      if (elements.resultStatus.classList.contains('tw-status--error')) {
+        jumpToErrorLine();
+      }
+    });
+
+    elements.inputErrorBanner.addEventListener('click', jumpToErrorLine);
+
+    elements.tabInput.addEventListener('click', function() { setTab('input'); });
+    elements.tabOutput.addEventListener('click', function() { setTab('output'); });
 
     elements.tomlInput.addEventListener('keydown', function(e) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -711,13 +770,13 @@
     elements.tomlInput.addEventListener('keydown', handleTabKey);
 
     elements.tomlInput.addEventListener('input', function() {
-      clearErrorHighlight();
+      clearError();
       updateLineNumbers(null);
     });
 
     elements.tomlInput.addEventListener('paste', function() {
       setTimeout(function() {
-        if (elements.tomlInput.value.trim()) {
+        if (elements.tomlInput.value.trim() && window.tomlLib && window.tomlLib.parse) {
           handleFormat();
         }
       }, 0);
@@ -732,20 +791,17 @@
     trackEvent('tool_load', 'toml_validator_tool');
   }
 
-  // Wait for the TOML library before initializing
   function initWhenReady() {
-    if (window.tomlLib && window.tomlLib.parse) {
-      init();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
     } else {
-      window.addEventListener('toml-lib-ready', function() {
-        init();
-      }, { once: true });
+      init();
+    }
+    window.addEventListener('toml-lib-ready', enableActionButtons, { once: true });
+    if (window.tomlLib && window.tomlLib.parse) {
+      enableActionButtons();
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initWhenReady);
-  } else {
-    initWhenReady();
-  }
+  initWhenReady();
 })();

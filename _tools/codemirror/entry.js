@@ -84,6 +84,7 @@ function create(parent, opts) {
     syntaxHighlighting(highlightStyle),
     errorField,
     EditorState.tabSize.of(2),
+    EditorView.lineWrapping,
     Prec.highest(keymap.of([
       { key: 'Mod-Enter', run: () => { if (opts.onSubmit) opts.onSubmit(); return true; } }
     ])),

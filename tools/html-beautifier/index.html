@@ -10,11 +10,13 @@ share-img: /assets/img/tools/html-beautifier-thumbnail.png
 permalink: /tools/html-beautifier/
 social-share: true
 hide-explore-posts: true
+last_modified_at: 2026-12-22
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 css:
-  - /assets/css/tools-sidebar.css
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
   - /assets/css/html-beautifier.css
 ---
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:locale" content="en_US">
 
 <script type="application/ld+json">
@@ -25,10 +27,16 @@ css:
   "alternateName": ["HTML Formatter", "HTML Pretty Printer", "Beautify HTML", "Pretty Print HTML", "HTML Formatter Online", "HTML Minifier", "Format HTML Online", "HTML Code Beautifier", "Tidy HTML", "Prettify HTML"],
   "description": "Free HTML beautifier and HTML formatter. Pretty print messy HTML with clean indentation, or minify HTML in your browser.",
   "url": "https://singhajit.com/tools/html-beautifier/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-22",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Person", "name": "Ajit Singh", "url": "https://singhajit.com" },
+  "author": { "@type": "Person", "name": "Ajit Singh", "url": "https://singhajit.com/aboutme/" },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://singhajit.com/assets/img/tools/html-beautifier-thumbnail.png"
+  },
   "featureList": [
     "Beautify and pretty print HTML instantly",
     "Format HTML with 2-space or 4-space indent",
@@ -40,12 +48,6 @@ css:
     "Copy with one click",
     "100% client-side, no upload"
   ],
-  "screenshot": "https://singhajit.com/assets/img/tools/html-beautifier-thumbnail.png",
-  "softwareHelp": {
-    "@type": "CreativeWork",
-    "name": "HTML Formatting Reference",
-    "text": "An HTML beautifier pretty-prints markup: block tags get new lines and indent, inline phrasing stays together, and script or style bodies are left intact. Minifying does the reverse for smaller payloads."
-  },
   "keywords": "html beautifier, html formatter, beautify html, pretty print html, format html online, html minifier"
 }
 </script>
@@ -61,7 +63,7 @@ css:
       "@type": "HowToStep",
       "position": 1,
       "name": "Paste or drop your HTML",
-      "text": "Paste messy HTML into the editor, or drop an .html file onto the page."
+      "text": "Paste messy HTML into the input panel, or drop an .html file onto the editor."
     },
     {
       "@type": "HowToStep",
@@ -98,7 +100,7 @@ css:
       "name": "How do I beautify HTML online?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Paste your HTML into the editor and click Beautify. The HTML formatter indents block tags, keeps inline phrasing on one line, and preserves the contents of script, style, pre, and textarea."
+        "text": "Paste your HTML into the input panel and click Beautify. The HTML formatter indents block tags, keeps inline phrasing on one line, and preserves the contents of script, style, pre, and textarea."
       }
     },
     {
@@ -165,160 +167,177 @@ css:
 }
 </script>
 
-<div class="tools-layout">
-{% include tools-sidebar.html %}
-<div class="tools-main">
-<div class="hb-page-wrapper">
-  <div class="hb-tool">
-    <header class="tool-header">
-      <h1 class="tool-title">
-        <i class="fas fa-code"></i>
-        HTML Beautifier
-      </h1>
-      <p class="tool-subtitle">Free online HTML formatter, pretty printer, and minifier</p>
-    </header>
-
-    <p class="tool-intro">
-      This free <strong>HTML beautifier</strong> pretty-prints messy markup in your browser. Use it as an <strong>HTML formatter</strong> to indent tags, or minify HTML for a smaller payload. <strong>Beautify HTML</strong> with 2 or 4 spaces, keep inline text readable, and copy the result. Nothing is uploaded.
-    </p>
-
-    {% include ads/tool-banner.html %}
-
-    <div class="hb-toolbar">
-      <div class="hb-toolbar-actions">
-        <button id="format-btn" class="btn-primary" type="button">
-          <i class="fas fa-indent"></i>
-          Beautify
-        </button>
-        <button id="minify-btn" class="btn-secondary" type="button">
-          <i class="fas fa-compress-alt"></i>
-          Minify
-        </button>
-        <button id="copy-btn" class="btn-secondary" type="button">
-          <i class="fas fa-copy"></i>
-          Copy
-        </button>
-        <button id="sample-btn" class="btn-secondary" type="button">
-          <i class="fas fa-flask"></i>
-          Sample
-        </button>
-        <button id="clear-btn" class="btn-secondary" type="button">
-          <i class="fas fa-trash-alt"></i>
-          Clear
-        </button>
+<div class="tw-page hb-page" id="hb-page" data-clarity-mask="true">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fas fa-code" aria-hidden="true"></i> HTML Beautifier</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
       </div>
-      <div class="hb-toolbar-opts">
-        <label class="hb-option" for="indent-select">Indent
-          <select id="indent-select">
+      <p class="tw-subtitle">Pretty print messy HTML with clean indentation, or minify it for production. Your markup never leaves this tab.</p>
+    </div>
+    {% include tools-header-drawer.html chips="sql-formatter:SQL,json-validator:JSON,xpath-tester:XPath" %}
+  </header>
+
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
+
+  <section class="tw-workbench" id="hb-workbench" aria-label="HTML beautifier">
+    <div class="tw-toolbar">
+      <div class="tw-toolbar__group">
+        <button type="button" id="format-btn" class="tw-btn tw-btn--primary" title="Beautify (Ctrl or Cmd + Enter)"><i class="fas fa-indent" aria-hidden="true"></i><span>Beautify</span></button>
+        <button type="button" id="minify-btn" class="tw-btn"><i class="fas fa-compress-alt" aria-hidden="true"></i><span>Minify</span></button>
+        <label class="tw-select">
+          <span class="sr-only">Indentation</span>
+          <select id="indent-select" aria-label="Indentation">
             <option value="2" selected>2 spaces</option>
             <option value="4">4 spaces</option>
           </select>
         </label>
-        <label class="hb-option" for="wrap-attrs-toggle">Wrap attributes
+        <label class="tw-toolbar-option tw-btn--hide-sm" for="wrap-attrs-toggle">
+          <span class="tw-toolbar-option__text">Wrap attrs</span>
           <span class="toggle-switch">
             <input type="checkbox" id="wrap-attrs-toggle">
             <span class="toggle-slider"></span>
           </span>
         </label>
       </div>
+
+      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste HTML to beautify</button>
+
+      <div class="tw-toolbar__group tw-toolbar__group--end">
+        <button type="button" id="open-btn" class="tw-btn tw-btn--hide-sm" title="Open an .html file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
+        <input type="file" id="file-input" accept=".html,.htm,.txt,text/html,text/plain" hidden>
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
     </div>
 
-    <div class="hb-status-row">
-      <p id="hb-status" class="hb-status">Paste HTML, then Beautify. Ctrl or Cmd + Enter.</p>
-      <span id="hb-meta" class="hb-meta"></span>
+    <div class="tw-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="tw-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Input HTML</button>
+      <button type="button" class="tw-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Formatted output</button>
     </div>
 
-    <div class="hb-editor" id="hb-editor">
-      <label class="sr-only" for="html-input">HTML input</label>
-      <div class="hb-editor-pane">
-        <pre class="hb-highlight" id="hb-highlight" aria-hidden="true"></pre>
-        <textarea id="html-input" spellcheck="false" placeholder="Paste messy HTML here, or drop an .html file…"></textarea>
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="html-input" id="input-label">Input HTML</label>
+          <div class="panel-header__meta">
+            <span id="input-meta" class="char-count"></span>
+          </div>
+        </div>
+        <div class="editor-container" id="editor-container">
+          <div class="line-numbers" id="input-line-numbers" aria-hidden="true"></div>
+          <textarea
+            id="html-input"
+            placeholder="Paste messy HTML here, drop an .html file, or click Sample."
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            wrap="off"
+          ></textarea>
+          <div class="drop-overlay" id="drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop your .html file</div>
+        </div>
       </div>
-      <p class="hb-drop-hint" id="hb-drop-hint">Drop a file anywhere on the editor. Formatting never leaves this tab.</p>
+
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label" id="output-label">Formatted HTML</span>
+          <div class="panel-header__meta">
+            <span id="char-count" class="char-count"></span>
+          </div>
+        </div>
+        <div class="output-container" id="output-container">
+          <p class="output-placeholder" id="output-placeholder">Formatted HTML will appear here</p>
+          <pre id="html-output" hidden></pre>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <nav class="hb-crosslinks" aria-label="Related tools">
-      <a href="{{ '/tools/xpath-tester/' | relative_url }}">XPath Tester</a>
-      <a href="{{ '/tools/json-validator/' | relative_url }}">JSON Formatter</a>
-      <a href="{{ '/tools/sql-formatter/' | relative_url }}">SQL Beautifier</a>
-      <a href="{{ '/tools/svg-viewer/' | relative_url }}">SVG Viewer</a>
-      <a href="{{ '/tools/rgb-to-hex/' | relative_url }}">RGB to Hex</a>
-      <a href="{{ '/tools/hex-to-rgb/' | relative_url }}">Hex to RGB</a>
-      <a href="{{ '/tools/text-diff/' | relative_url }}">Text Diff</a>
-    </nav>
+  <section class="tw-intro">
+    <p>
+      This free <strong>HTML beautifier</strong> pretty-prints messy markup in your browser. Paste into the left panel, click <strong>Beautify</strong>, and read the formatted result on the right. Use it as an <strong>HTML formatter</strong> with 2 or 4 space indent, optional attribute wrapping, or <strong>minify HTML</strong> for a smaller payload. Nothing is uploaded.
+    </p>
+  </section>
 
-    <section class="syntax-guide-section">
-      <h2>How this HTML formatter works</h2>
-      <div class="syntax-guide-content">
-        <article class="guide-article">
-          <h3>Pretty print HTML without fighting the markup</h3>
-          <p>Minified templates, scraped pages, and email HTML are painful to read. An <strong>HTML beautifier</strong> restores structure: each block tag on its own line, children indented, phrasing content such as <code>&lt;strong&gt;</code> and <code>&lt;a&gt;</code> kept with the surrounding text so you do not lose word spacing. To open the full <code>.eml</code> document first, use the <a href="{{ '/tools/eml-file-viewer/' | relative_url }}">EML File Viewer</a>.</p>
-          <p>That is the same idea as an <strong>HTML pretty printer</strong> or tidy: the document should look the same in a browser, just easier for humans and diffs.</p>
-        </article>
-        <article class="guide-article">
-          <h3>What gets indented</h3>
-          <p>Block structure (<code>html</code>, <code>body</code>, <code>div</code>, <code>ul</code>, <code>table</code>, headings, and similar) is nested. Void tags such as <code>img</code>, <code>br</code>, and <code>meta</code> stay empty. Comments and doctype declarations keep their place at the top of the tree.</p>
-          <p>Inside <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;pre&gt;</code>, and <code>&lt;textarea&gt;</code> the original text is left alone. Beautifying CSS or JS in those bodies would risk breaking strings and already-minified bundles.</p>
-          <pre class="syntax-diagram">&lt;p&gt;Hello &lt;strong&gt;world&lt;/strong&gt;.&lt;/p&gt;
+  {% include ads/tool-square.html slot="7104139288" %}
 
-&lt;ul&gt;
-  &lt;li&gt;One&lt;/li&gt;
-  &lt;li&gt;Two&lt;/li&gt;
-&lt;/ul&gt;</pre>
-        </article>
-        <article class="guide-article">
-          <h3>Beautify vs minify</h3>
-          <ul>
-            <li><strong>Beautify HTML</strong> — indent, wrap long attribute lists if you turn that option on, keep inline runs on one line.</li>
-            <li><strong>Minify HTML</strong> — strip extra whitespace between tags. Use this when you want a smaller snippet, not when you still need to edit the file.</li>
-          </ul>
-          <p>Keyboard shortcut: <code>Ctrl</code>+<code>Enter</code> or <code>Cmd</code>+<code>Enter</code> runs Beautify. Tab inserts the current indent.</p>
-        </article>
-      </div>
-    </section>
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-info-circle" aria-hidden="true"></i> How this HTML formatter works</h2>
+    <div class="syntax-guide-content">
+      <article class="guide-article">
+        <h3>Pretty print HTML without fighting the markup</h3>
+        <p>Minified templates, scraped pages, and email HTML are painful to read. An <strong>HTML beautifier</strong> restores structure: each block tag on its own line, children indented, phrasing content such as <code>&lt;strong&gt;</code> and <code>&lt;a&gt;</code> kept with the surrounding text so you do not lose word spacing. To open the full <code>.eml</code> document first, use the <a href="{{ '/tools/eml-file-viewer/' | relative_url }}">EML File Viewer</a>.</p>
+        <p>That is the same idea as an <strong>HTML pretty printer</strong> or tidy: the document should look the same in a browser, just easier for humans and diffs.</p>
+      </article>
+      <article class="guide-article">
+        <h3>What gets indented</h3>
+        <p>Block structure (<code>html</code>, <code>body</code>, <code>div</code>, <code>ul</code>, <code>table</code>, headings, and similar) is nested. Void tags such as <code>img</code>, <code>br</code>, and <code>meta</code> stay empty. Comments and doctype declarations keep their place at the top of the tree.</p>
+        <p>Inside <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;pre&gt;</code>, and <code>&lt;textarea&gt;</code> the original text is left alone. Beautifying CSS or JS in those bodies would risk breaking strings and already-minified bundles.</p>
+      </article>
+      <article class="guide-article">
+        <h3>Beautify vs minify</h3>
+        <ul>
+          <li><strong>Beautify HTML</strong>: indent, wrap long attribute lists if you turn that option on, keep inline runs on one line.</li>
+          <li><strong>Minify HTML</strong>: strip extra whitespace between tags. Use this when you want a smaller snippet, not when you still need to edit the file.</li>
+        </ul>
+        <p>Keyboard shortcut: <code>Ctrl</code> + <code>Enter</code> or <code>Cmd</code> + <code>Enter</code> runs Beautify. <code>Tab</code> inserts the current indent in the input panel.</p>
+      </article>
+      <article class="guide-article">
+        <h3>Related tools</h3>
+        <p>Validate JSON with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>, format SQL with the <a href="{{ '/tools/sql-formatter/' | relative_url }}">SQL beautifier</a>, or test XPath against a document with the <a href="{{ '/tools/xpath-tester/' | relative_url }}">XPath tester</a>. Compare two versions with the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>.</p>
+      </article>
+    </div>
+  </section>
 
-    {% include ads/tool-dokira.html %}
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
-    <section class="faq-section">
-      <h2><i class="fas fa-question-circle"></i> HTML beautifier FAQ</h2>
+    <details class="faq-item" open>
+      <summary><h3>What is an HTML beautifier?</h3></summary>
+      <p>An <strong>HTML beautifier</strong> (also called an <strong>HTML formatter</strong> or <strong>HTML pretty printer</strong>) takes minified or messy markup and rewrites it with consistent indentation and line breaks so you can read, diff, and edit it.</p>
+    </details>
 
-      <div class="faq-item">
-        <h3>What is an HTML beautifier?</h3>
-        <p>An <strong>HTML beautifier</strong> (also called an <strong>HTML formatter</strong> or <strong>HTML pretty printer</strong>) takes minified or messy markup and rewrites it with consistent indentation and line breaks so you can read, diff, and edit it.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How do I beautify HTML online?</h3>
-        <p>Paste your HTML into the editor and click <strong>Beautify</strong>. The formatter indents block tags, keeps inline phrasing on one line, and preserves the contents of <code>script</code>, <code>style</code>, <code>pre</code>, and <code>textarea</code>.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Is HTML beautifier the same as HTML formatter?</h3>
-        <p>Yes. <strong>HTML beautifier</strong>, <strong>HTML formatter</strong>, <strong>pretty print HTML</strong>, and tidy HTML all describe the same job: make markup readable without changing how the browser renders it.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can this tool minify HTML too?</h3>
-        <p>Yes. <strong>Minify</strong> removes extra whitespace between tags while leaving script, style, pre, and textarea bodies intact so your page still works.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this HTML beautifier upload my code?</h3>
-        <p>No. Formatting runs entirely in your browser. Markup never leaves your device, which makes it safe for unpublished pages and internal templates.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Will beautifying HTML change how the page looks?</h3>
-        <p>Whitespace in HTML is mostly insignificant outside <code>pre</code>, <code>textarea</code>, and CSS <code>white-space</code>. This beautifier keeps those elements intact. Inline text stays on one line so you do not drop spaces between words.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does it format HTML with CSS and JavaScript inside?</h3>
-        <p>It pretty-prints the HTML around <code>style</code> and <code>script</code> tags. The CSS and JavaScript inside those tags is preserved as-is so you do not break strings or minified bundles.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Is this HTML beautifier free?</h3>
-        <p>Yes. Free, no signup, and no document-size limit beyond what your browser can hold.</p>
-      </div>
-    </section>
-  </div>
+    <details class="faq-item">
+      <summary><h3>How do I beautify HTML online?</h3></summary>
+      <p>Paste your HTML into the input panel and click <strong>Beautify</strong>. The formatter indents block tags, keeps inline phrasing on one line, and preserves the contents of <code>script</code>, <code>style</code>, <code>pre</code>, and <code>textarea</code>.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Is HTML beautifier the same as HTML formatter?</h3></summary>
+      <p>Yes. <strong>HTML beautifier</strong>, <strong>HTML formatter</strong>, <strong>pretty print HTML</strong>, and tidy HTML all describe the same job: make markup readable without changing how the browser renders it.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can this tool minify HTML too?</h3></summary>
+      <p>Yes. <strong>Minify</strong> removes extra whitespace between tags while leaving script, style, pre, and textarea bodies intact so your page still works.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does this HTML beautifier upload my code?</h3></summary>
+      <p>No. Formatting runs entirely in your browser. Markup never leaves your device, which makes it safe for unpublished pages and internal templates.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Will beautifying HTML change how the page looks?</h3></summary>
+      <p>Whitespace in HTML is mostly insignificant outside <code>pre</code>, <code>textarea</code>, and CSS <code>white-space</code>. This beautifier keeps those elements intact. Inline text stays on one line so you do not drop spaces between words.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does it format HTML with CSS and JavaScript inside?</h3></summary>
+      <p>It pretty-prints the HTML around <code>style</code> and <code>script</code> tags. The CSS and JavaScript inside those tags is preserved as-is so you do not break strings or minified bundles.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Is this HTML beautifier free?</h3></summary>
+      <p>Yes. Free, no signup, and no document-size limit beyond what your browser can hold.</p>
+    </details>
+  </section>
 </div>
 
-<script src="{{ '/assets/js/html-beautifier.js' | relative_url }}"></script>
-</div>
-{% include tool-sidebar-ad.html %}
-</div>
+<script defer src="{{ '/assets/js/html-beautifier.js' | relative_url }}"></script>

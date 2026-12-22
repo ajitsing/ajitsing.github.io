@@ -1,6 +1,18 @@
 (function() {
   'use strict';
 
+  var SAMPLE_YAML = 'apiVersion: apps/v1\n' +
+    'kind: Deployment\n' +
+    'metadata:\n' +
+    '  name: my-app\n' +
+    '  labels:\n' +
+    '    app: my-app\n' +
+    'spec:\n' +
+    '  replicas: 3\n' +
+    '  selector:\n' +
+    '    matchLabels:\n' +
+    '      app: my-app';
+
   var elements = {
     yamlInput: document.getElementById('yaml-input'),
     yamlOutput: document.getElementById('yaml-output'),
@@ -9,16 +21,17 @@
     outputLabel: document.getElementById('output-label'),
     outputFormatBadge: document.getElementById('output-format-badge'),
     charCount: document.getElementById('char-count'),
+    inputMeta: document.getElementById('input-meta'),
     validateBtn: document.getElementById('validate-btn'),
     formatBtn: document.getElementById('format-btn'),
     toJsonBtn: document.getElementById('to-json-btn'),
     copyBtn: document.getElementById('copy-btn'),
     clearBtn: document.getElementById('clear-btn'),
-    resultSection: document.getElementById('result-section'),
-    resultCard: document.getElementById('result-card'),
-    resultIcon: document.getElementById('result-icon'),
-    resultMessage: document.getElementById('result-message'),
-    errorDetails: document.getElementById('error-details'),
+    sampleBtn: document.getElementById('sample-btn'),
+    status: document.getElementById('result-status'),
+    errorBanner: document.getElementById('input-error-banner'),
+    tabInput: document.getElementById('tab-input'),
+    tabOutput: document.getElementById('tab-output'),
     editorPanels: document.getElementById('editor-panels'),
     inputPanel: document.getElementById('input-panel'),
     outputPanel: document.getElementById('output-panel'),
@@ -27,6 +40,7 @@
 
   var currentErrorLine = null;
   var currentOutputMode = 'yaml';
+  var metaRaf = null;
 
   function trackEvent(action, label, value) {
     if (typeof gtag === 'function') {
@@ -36,6 +50,38 @@
         value: value
       });
     }
+  }
+
+  function isMobile() {
+    return window.matchMedia('(max-width: 767px)').matches;
+  }
+
+  function setTab(which) {
+    var input = which === 'input';
+    elements.tabInput.classList.toggle('is-active', input);
+    elements.tabOutput.classList.toggle('is-active', !input);
+    elements.tabInput.setAttribute('aria-selected', input ? 'true' : 'false');
+    elements.tabOutput.setAttribute('aria-selected', input ? 'false' : 'true');
+    elements.inputPanel.classList.toggle('is-active', input);
+    elements.outputPanel.classList.toggle('is-active', !input);
+  }
+
+  function setStatus(kind, text, title) {
+    elements.status.className = 'tw-status tw-status--' + kind;
+    elements.status.textContent = text;
+    elements.status.title = title || text;
+  }
+
+  function updateInputMeta() {
+    metaRaf = null;
+    if (!elements.inputMeta) return;
+    var text = elements.yamlInput.value;
+    if (!text) {
+      elements.inputMeta.textContent = '';
+      return;
+    }
+    var lines = text.split('\n').length;
+    elements.inputMeta.textContent = lines + (lines === 1 ? ' line' : ' lines') + ' · ' + text.length + ' chars';
   }
 
   function updateLineNumbers(errorLine) {
@@ -74,16 +120,34 @@
     elements.outputLineNumbers.innerHTML = html;
   }
 
-  function clearErrorHighlight() {
+  function clearError() {
     currentErrorLine = null;
-    updateLineNumbers(null);
-    elements.resultSection.classList.add('hidden');
+    if (elements.errorBanner) elements.errorBanner.hidden = true;
+    if (elements.status.classList.contains('tw-status--error')) {
+      setStatus('idle', 'Edited, run Validate or Format');
+    }
   }
 
   function escapeHtml(str) {
     var div = document.createElement('div');
     div.textContent = str;
     return div.innerHTML;
+  }
+
+  function focusErrorLine() {
+    if (!currentErrorLine) return;
+    var lines = elements.yamlInput.value.split('\n');
+    var offset = 0;
+    var i;
+    for (i = 0; i < currentErrorLine - 1 && i < lines.length; i++) {
+      offset += lines[i].length + 1;
+    }
+    if (isMobile()) setTab('input');
+    elements.yamlInput.focus();
+    elements.yamlInput.setSelectionRange(offset, offset);
+    var row = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tw-row')) || 20;
+    elements.yamlInput.scrollTop = Math.max(0, (currentErrorLine - 3) * row);
+    syncScroll();
   }
 
   // YAML syntax highlighting
@@ -94,19 +158,16 @@
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
 
-      // Document separator
       if (/^---\s*$/.test(line) || /^\.\.\.\s*$/.test(line)) {
         highlighted.push('<span class="yaml-separator">' + escapeHtml(line) + '</span>');
         continue;
       }
 
-      // Full-line comment
       if (/^\s*#/.test(line)) {
         highlighted.push('<span class="yaml-comment">' + escapeHtml(line) + '</span>');
         continue;
       }
 
-      // Inline comment handling
       var commentIdx = -1;
       var inQuote = false;
       var quoteChar = '';
@@ -123,7 +184,6 @@
       var mainPart = commentIdx >= 0 ? line.substring(0, commentIdx) : line;
       var commentPart = commentIdx >= 0 ? line.substring(commentIdx) : '';
 
-      // List item prefix
       var listMatch = mainPart.match(/^(\s*-\s+)(.*)/);
       var prefix = '';
       var content = mainPart;
@@ -132,7 +192,6 @@
         content = listMatch[2];
       }
 
-      // Key: value pair
       var kvMatch = content.match(/^([^:]+?)(:(?:\s+|$))(.*)/);
       var result = '';
 
@@ -159,46 +218,37 @@
     val = val.trim();
     if (!val) return '';
 
-    // Anchor
     if (/^&\w+/.test(val)) {
       return '<span class="yaml-anchor">' + escapeHtml(val) + '</span>';
     }
 
-    // Alias
     if (/^\*\w+/.test(val)) {
       return '<span class="yaml-alias">' + escapeHtml(val) + '</span>';
     }
 
-    // null
     if (/^(null|~)$/i.test(val)) {
       return '<span class="yaml-null">' + escapeHtml(val) + '</span>';
     }
 
-    // boolean
     if (/^(true|false|yes|no|on|off)$/i.test(val)) {
       return '<span class="yaml-boolean">' + escapeHtml(val) + '</span>';
     }
 
-    // number
     if (/^-?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(val) || /^0x[0-9a-fA-F]+$/.test(val) || /^0o[0-7]+$/.test(val)) {
       return '<span class="yaml-number">' + escapeHtml(val) + '</span>';
     }
 
-    // Quoted string
     if ((val[0] === '"' && val[val.length - 1] === '"') || (val[0] === "'" && val[val.length - 1] === "'")) {
       return '<span class="yaml-string">' + escapeHtml(val) + '</span>';
     }
 
-    // Multi-line block indicators
     if (/^[|>][-+]?\s*$/.test(val)) {
       return '<span class="yaml-string">' + escapeHtml(val) + '</span>';
     }
 
-    // Plain string
     return '<span class="yaml-string">' + escapeHtml(val) + '</span>';
   }
 
-  // JSON syntax highlighting (reused from JSON validator pattern)
   function highlightJson(data, indent) {
     indent = indent || 0;
     var spaces = '  '.repeat(indent);
@@ -269,9 +319,11 @@
     if (mode === 'json') {
       elements.outputFormatBadge.textContent = 'JSON';
       elements.outputFormatBadge.className = 'format-badge json';
+      elements.outputLabel.textContent = 'JSON output';
     } else {
       elements.outputFormatBadge.textContent = 'YAML';
       elements.outputFormatBadge.className = 'format-badge';
+      elements.outputLabel.textContent = 'Formatted YAML';
     }
   }
 
@@ -287,16 +339,15 @@
     setOutputMode(mode || 'yaml');
 
     if (mode === 'json' && parsedData !== undefined) {
-      var html = highlightJson(parsedData, 0);
-      html = html.replace(/^[\n\r]+/, '');
-      elements.yamlOutput.innerHTML = html;
+      var jsonHtml = highlightJson(parsedData, 0);
+      jsonHtml = jsonHtml.replace(/^[\n\r]+/, '');
+      elements.yamlOutput.innerHTML = jsonHtml;
     } else {
       elements.yamlOutput.innerHTML = highlightYaml(text);
     }
 
-    elements.charCount.textContent = text.length + ' characters';
-
     var lineCount = text.split('\n').length;
+    elements.charCount.textContent = lineCount + (lineCount === 1 ? ' line' : ' lines') + ' · ' + text.length + ' chars';
     updateOutputLineNumbers(lineCount);
   }
 
@@ -356,34 +407,29 @@
     }
   }
 
-  function showResult(isValid, message, errorPosition) {
-    var iconHtml = isValid
-      ? '<i class="fas fa-check-circle"></i>'
-      : '<i class="fas fa-times-circle"></i>';
-    var messageText = isValid ? 'Valid YAML' : 'Invalid YAML';
-    var cardClass = 'result-card ' + (isValid ? 'success' : 'error');
-
-    if (!isValid && errorPosition) {
-      updateLineNumbers(errorPosition.line);
-      elements.errorDetails.classList.remove('hidden');
-      elements.errorDetails.innerHTML =
-        '<div class="error-location">' +
-          '<span class="error-label">Line ' + errorPosition.line + ', Column ' + errorPosition.column + '</span>' +
-        '</div>' +
-        '<div class="error-text">' + escapeHtml(message) + '</div>';
-    } else if (!isValid) {
+  function showValidationResult(isValid, message, errorPosition, okText) {
+    if (isValid) {
       updateLineNumbers(null);
-      elements.errorDetails.classList.remove('hidden');
-      elements.errorDetails.innerHTML = '<div class="error-text">' + escapeHtml(message) + '</div>';
-    } else {
-      updateLineNumbers(null);
-      elements.errorDetails.classList.add('hidden');
+      if (elements.errorBanner) elements.errorBanner.hidden = true;
+      setStatus('ok', okText || 'Valid YAML');
+      return;
     }
 
-    elements.resultSection.classList.remove('hidden');
-    elements.resultCard.className = cardClass;
-    elements.resultIcon.innerHTML = iconHtml;
-    elements.resultMessage.textContent = messageText;
+    var loc = errorPosition
+      ? 'Line ' + errorPosition.line + ', Col ' + errorPosition.column
+      : 'Error';
+    var statusText = 'Invalid YAML · ' + loc + ': ' + (message || 'Syntax error');
+    setStatus('error', statusText, message || statusText);
+    updateLineNumbers(errorPosition ? errorPosition.line : null);
+
+    if (elements.errorBanner) {
+      elements.errorBanner.innerHTML =
+        '<span class="loc">' + escapeHtml(loc) + '</span>' +
+        '<span class="msg">' + escapeHtml(message || 'Invalid YAML') + '</span>';
+      elements.errorBanner.hidden = false;
+    }
+
+    if (isMobile()) setTab('input');
   }
 
   function handleValidate() {
@@ -400,11 +446,12 @@
         sortKeys: false
       }).trimEnd();
       updateOutput(formatted, 'yaml');
+      showValidationResult(true, null, null, 'Valid YAML');
+      if (isMobile()) setTab('output');
     } else {
       updateOutput(null);
+      showValidationResult(false, result.error, result.position);
     }
-
-    showResult(result.valid, result.error, result.position);
   }
 
   function handleFormat() {
@@ -415,10 +462,11 @@
 
     if (result.valid) {
       updateOutput(result.formatted, 'yaml');
-      showResult(true, null, null);
+      showValidationResult(true, null, null, 'Valid YAML');
+      if (isMobile()) setTab('output');
     } else {
       updateOutput(null);
-      showResult(false, result.error, result.position);
+      showValidationResult(false, result.error, result.position);
     }
   }
 
@@ -430,11 +478,11 @@
 
     if (result.valid) {
       updateOutput(result.json, 'json', result.parsed);
-      showResult(true, null, null);
-      elements.resultMessage.textContent = 'Valid YAML - Converted to JSON';
+      showValidationResult(true, null, null, 'Valid YAML · Converted to JSON');
+      if (isMobile()) setTab('output');
     } else {
       updateOutput(null);
-      showResult(false, result.error, result.position);
+      showValidationResult(false, result.error, result.position);
     }
   }
 
@@ -450,11 +498,11 @@
 
     navigator.clipboard.writeText(outputText).then(function() {
       elements.copyBtn.classList.add('copied');
-      elements.copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+      elements.copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>Copied!</span>';
 
       setTimeout(function() {
         elements.copyBtn.classList.remove('copied');
-        elements.copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        elements.copyBtn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span>';
       }, 2000);
     });
   }
@@ -463,10 +511,21 @@
     trackEvent('clear', 'yaml_content');
 
     elements.yamlInput.value = '';
-    elements.resultSection.classList.add('hidden');
     updateLineNumbers(null);
     updateOutput(null);
+    updateInputMeta();
+    if (elements.errorBanner) elements.errorBanner.hidden = true;
+    setStatus('idle', 'Paste YAML or open a file');
     elements.yamlInput.focus();
+  }
+
+  function handleSample() {
+    trackEvent('sample', 'k8s_deployment');
+    elements.yamlInput.value = SAMPLE_YAML;
+    updateLineNumbers(null);
+    updateInputMeta();
+    clearError();
+    handleFormat();
   }
 
   function handleTabKey(e) {
@@ -479,7 +538,8 @@
       elements.yamlInput.value = value.substring(0, start) + '  ' + value.substring(end);
       elements.yamlInput.selectionStart = elements.yamlInput.selectionEnd = start + 2;
 
-      updateLineNumbers(null);
+      updateLineNumbers(currentErrorLine);
+      if (!metaRaf) metaRaf = requestAnimationFrame(updateInputMeta);
     }
   }
 
@@ -487,15 +547,13 @@
     var isResizing = false;
     var startX = 0;
     var startInputWidth = 0;
-    var startOutputWidth = 0;
+    var total = 0;
 
     function onMouseDown(e) {
       isResizing = true;
       startX = e.clientX;
-      var inputRect = elements.inputPanel.getBoundingClientRect();
-      var outputRect = elements.outputPanel.getBoundingClientRect();
-      startInputWidth = inputRect.width;
-      startOutputWidth = outputRect.width;
+      startInputWidth = elements.inputPanel.getBoundingClientRect().width;
+      total = startInputWidth + elements.outputPanel.getBoundingClientRect().width;
 
       document.body.classList.add('resizing');
       elements.panelResizer.classList.add('dragging');
@@ -506,26 +564,10 @@
     function onMouseMove(e) {
       if (!isResizing) return;
 
-      var deltaX = e.clientX - startX;
-      var containerWidth = elements.editorPanels.getBoundingClientRect().width - 24;
-      var newInputWidth = startInputWidth + deltaX;
-      var newOutputWidth = startOutputWidth - deltaX;
-
-      var minWidth = 200;
-      if (newInputWidth < minWidth) {
-        newInputWidth = minWidth;
-        newOutputWidth = containerWidth - minWidth;
-      }
-      if (newOutputWidth < minWidth) {
-        newOutputWidth = minWidth;
-        newInputWidth = containerWidth - minWidth;
-      }
-
-      var inputPercent = (newInputWidth / containerWidth) * 100;
-      var outputPercent = (newOutputWidth / containerWidth) * 100;
-
-      elements.inputPanel.style.flex = '0 0 ' + inputPercent + '%';
-      elements.outputPanel.style.flex = '0 0 ' + outputPercent + '%';
+      var w = Math.max(200, Math.min(total - 200, startInputWidth + e.clientX - startX));
+      var pct = (w / total) * 100;
+      elements.inputPanel.style.flex = '0 0 ' + pct + '%';
+      elements.outputPanel.style.flex = '1 1 0';
     }
 
     function onMouseUp() {
@@ -560,6 +602,17 @@
     elements.toJsonBtn.addEventListener('click', handleToJson);
     elements.copyBtn.addEventListener('click', handleCopy);
     elements.clearBtn.addEventListener('click', handleClear);
+    if (elements.sampleBtn) elements.sampleBtn.addEventListener('click', handleSample);
+
+    elements.tabInput.addEventListener('click', function() { setTab('input'); });
+    elements.tabOutput.addEventListener('click', function() { setTab('output'); });
+
+    if (elements.errorBanner) {
+      elements.errorBanner.addEventListener('click', focusErrorLine);
+    }
+    elements.status.addEventListener('click', function() {
+      if (elements.status.classList.contains('tw-status--error')) focusErrorLine();
+    });
 
     elements.yamlInput.addEventListener('keydown', function(e) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
@@ -571,8 +624,9 @@
     elements.yamlInput.addEventListener('keydown', handleTabKey);
 
     elements.yamlInput.addEventListener('input', function() {
-      clearErrorHighlight();
-      updateLineNumbers(null);
+      clearError();
+      updateLineNumbers(currentErrorLine);
+      if (!metaRaf) metaRaf = requestAnimationFrame(updateInputMeta);
     });
 
     elements.yamlInput.addEventListener('paste', function() {

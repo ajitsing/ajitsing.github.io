@@ -1,6 +1,9 @@
 (function() {
   'use strict';
 
+  var MOBILE_QUERY = '(max-width: 767px)';
+  var ROW_H = 20;
+
   var SAMPLE_CSV = 'name,email,role,active\n' +
     'Ada Lovelace,ada@example.com,Engineer,true\n' +
     'Alan Turing,alan@example.com,Researcher,true\n' +
@@ -13,30 +16,32 @@
     lineNumbers: document.getElementById('line-numbers'),
     outputLineNumbers: document.getElementById('output-line-numbers'),
     charCount: document.getElementById('char-count'),
-    statusCount: document.getElementById('status-count'),
+    resultStatus: document.getElementById('result-status'),
+    errorBanner: document.getElementById('input-error-banner'),
     convertBtn: document.getElementById('convert-btn'),
     copyBtn: document.getElementById('copy-btn'),
     downloadBtn: document.getElementById('download-btn'),
     sampleBtn: document.getElementById('sample-btn'),
     clearBtn: document.getElementById('clear-btn'),
-    uploadBtn: document.getElementById('upload-btn'),
+    openBtn: document.getElementById('open-btn') || document.getElementById('upload-btn'),
     fileInput: document.getElementById('file-input'),
     delimiterSelect: document.getElementById('delimiter-select'),
     headersToggle: document.getElementById('headers-toggle'),
-    resultSection: document.getElementById('result-section'),
-    resultCard: document.getElementById('result-card'),
-    resultIcon: document.getElementById('result-icon'),
-    resultMessage: document.getElementById('result-message'),
-    errorDetails: document.getElementById('error-details'),
     editorPanels: document.getElementById('editor-panels'),
     inputPanel: document.getElementById('input-panel'),
     outputPanel: document.getElementById('output-panel'),
-    panelResizer: document.getElementById('panel-resizer')
+    panelResizer: document.getElementById('panel-resizer'),
+    tabInput: document.getElementById('tab-input'),
+    tabOutput: document.getElementById('tab-output')
   };
+
+  if (!elements.csvInput || !elements.resultStatus) {
+    return;
+  }
 
   var currentJsonText = '';
   var convertTimer = null;
-  var lastConvertSource = 'auto';
+  var lastError = null;
 
   function trackEvent(action, label, value) {
     if (typeof gtag === 'function') {
@@ -46,6 +51,10 @@
         value: value
       });
     }
+  }
+
+  function isMobile() {
+    return window.matchMedia && window.matchMedia(MOBILE_QUERY).matches;
   }
 
   function escapeHtml(str) {
@@ -59,6 +68,87 @@
       return text.slice(1);
     }
     return text;
+  }
+
+  function setStatus(kind, text, title) {
+    elements.resultStatus.className = 'tw-status tw-status--' + kind;
+    elements.resultStatus.textContent = text;
+    elements.resultStatus.title = title || text;
+  }
+
+  function clearError() {
+    lastError = null;
+    if (elements.errorBanner) {
+      elements.errorBanner.hidden = true;
+      elements.errorBanner.innerHTML = '';
+    }
+  }
+
+  function showError(message, position, detail) {
+    var msg = detail || message;
+    lastError = { message: msg, position: position || null };
+
+    if (position) {
+      updateLineNumbers(position.line);
+      var loc = 'Line ' + position.line + ', Col ' + position.column;
+      setStatus('error', 'Invalid CSV · ' + loc + ': ' + msg, msg);
+      if (elements.errorBanner) {
+        elements.errorBanner.innerHTML =
+          '<span class="loc">' + escapeHtml(loc) + '</span>' +
+          '<span class="msg">' + escapeHtml(msg) + '</span>';
+        elements.errorBanner.hidden = false;
+      }
+    } else {
+      updateLineNumbers(null);
+      setStatus('error', 'Invalid CSV · ' + msg, msg);
+      if (elements.errorBanner) {
+        elements.errorBanner.innerHTML = '<span class="msg">' + escapeHtml(msg) + '</span>';
+        elements.errorBanner.hidden = false;
+      }
+    }
+
+    if (isMobile()) {
+      setTab('input');
+    }
+  }
+
+  function jumpToError() {
+    if (!lastError || !lastError.position) {
+      return;
+    }
+
+    var line = lastError.position.line;
+    var col = Math.max(0, (lastError.position.column || 1) - 1);
+    var text = elements.csvInput.value;
+    var parts = text.split('\n');
+    var offset = 0;
+
+    for (var i = 0; i < line - 1 && i < parts.length; i++) {
+      offset += parts[i].length + 1;
+    }
+
+    if (isMobile()) {
+      setTab('input');
+    }
+
+    elements.csvInput.focus();
+    var pos = offset + col;
+    elements.csvInput.setSelectionRange(pos, pos);
+    elements.csvInput.scrollTop = Math.max(0, (line - 1) * ROW_H - 60);
+  }
+
+  function setTab(which) {
+    if (!elements.tabInput || !elements.tabOutput) {
+      return;
+    }
+
+    var input = which === 'input';
+    elements.tabInput.classList.toggle('is-active', input);
+    elements.tabOutput.classList.toggle('is-active', !input);
+    elements.tabInput.setAttribute('aria-selected', input ? 'true' : 'false');
+    elements.tabOutput.setAttribute('aria-selected', input ? 'false' : 'true');
+    elements.inputPanel.classList.toggle('is-active', input);
+    elements.outputPanel.classList.toggle('is-active', !input);
   }
 
   function updateLineNumbers(errorLine) {
@@ -82,8 +172,8 @@
     }
 
     var html = '';
-    for (var i = 1; i <= lineCount; i++) {
-      html += '<span class="line-number">' + i + '</span>';
+    for (var j = 1; j <= lineCount; j++) {
+      html += '<span class="line-number">' + j + '</span>';
     }
     elements.outputLineNumbers.innerHTML = html;
   }
@@ -152,7 +242,7 @@
     var column = 1;
     var fieldStartLine = 1;
     var fieldStartColumn = 1;
-    var i = 0;
+    var idx = 0;
 
     function pushField() {
       row.push(field);
@@ -173,29 +263,29 @@
       row = [];
     }
 
-    while (i < text.length) {
-      var ch = text[i];
+    while (idx < text.length) {
+      var ch = text[idx];
 
       if (inQuotes) {
         if (ch === '"') {
-          if (text[i + 1] === '"') {
+          if (text[idx + 1] === '"') {
             field += '"';
-            i += 2;
+            idx += 2;
             column += 2;
             continue;
           }
           inQuotes = false;
-          i++;
+          idx++;
           column++;
           continue;
         }
 
         if (ch === '\r') {
           field += '\n';
-          if (text[i + 1] === '\n') {
-            i += 2;
+          if (text[idx + 1] === '\n') {
+            idx += 2;
           } else {
-            i++;
+            idx++;
           }
           line++;
           column = 1;
@@ -204,14 +294,14 @@
 
         if (ch === '\n') {
           field += '\n';
-          i++;
+          idx++;
           line++;
           column = 1;
           continue;
         }
 
         field += ch;
-        i++;
+        idx++;
         column++;
         continue;
       }
@@ -221,19 +311,19 @@
           inQuotes = true;
           fieldStartLine = line;
           fieldStartColumn = column;
-          i++;
+          idx++;
           column++;
           continue;
         }
         field += ch;
-        i++;
+        idx++;
         column++;
         continue;
       }
 
       if (ch === delimiter) {
         pushField();
-        i++;
+        idx++;
         column++;
         fieldStartLine = line;
         fieldStartColumn = column;
@@ -243,10 +333,10 @@
       if (ch === '\r' || ch === '\n') {
         pushField();
         pushRow();
-        if (ch === '\r' && text[i + 1] === '\n') {
-          i += 2;
+        if (ch === '\r' && text[idx + 1] === '\n') {
+          idx += 2;
         } else {
-          i++;
+          idx++;
         }
         line++;
         column = 1;
@@ -256,7 +346,7 @@
       }
 
       field += ch;
-      i++;
+      idx++;
       column++;
     }
 
@@ -340,55 +430,55 @@
     var html = '';
 
     if (data === null) {
-      return '<span class="json-null">null</span>';
+      return '<span class="jn">null</span>';
     }
 
     if (typeof data === 'boolean') {
-      return '<span class="json-boolean">' + data + '</span>';
+      return '<span class="jb">' + data + '</span>';
     }
 
     if (typeof data === 'number') {
-      return '<span class="json-number">' + data + '</span>';
+      return '<span class="jnum">' + data + '</span>';
     }
 
     if (typeof data === 'string') {
-      return '<span class="json-string">"' + escapeHtml(data) + '"</span>';
+      return '<span class="js">"' + escapeHtml(data) + '"</span>';
     }
 
     if (Array.isArray(data)) {
       if (data.length === 0) {
-        return '<span class="json-punctuation">[]</span>';
+        return '<span class="jp">[]</span>';
       }
 
-      html += '<span class="json-punctuation">[</span>';
+      html += '<span class="jp">[</span>';
       for (var i = 0; i < data.length; i++) {
         html += '\n' + spaces + '  ' + highlightJson(data[i], indent + 1);
         if (i < data.length - 1) {
-          html += '<span class="json-punctuation">,</span>';
+          html += '<span class="jp">,</span>';
         }
       }
-      html += '\n' + spaces + '<span class="json-punctuation">]</span>';
+      html += '\n' + spaces + '<span class="jp">]</span>';
       return html;
     }
 
     if (typeof data === 'object') {
       var keys = Object.keys(data);
       if (keys.length === 0) {
-        return '<span class="json-punctuation">{}</span>';
+        return '<span class="jp">{}</span>';
       }
 
-      html += '<span class="json-punctuation">{</span>';
+      html += '<span class="jp">{</span>';
       for (var j = 0; j < keys.length; j++) {
         var key = keys[j];
         html += '\n' + spaces + '  ';
-        html += '<span class="json-key">"' + escapeHtml(key) + '"</span>';
-        html += '<span class="json-punctuation">: </span>';
+        html += '<span class="jk">"' + escapeHtml(key) + '"</span>';
+        html += '<span class="jp">: </span>';
         html += highlightJson(data[key], indent + 1);
         if (j < keys.length - 1) {
-          html += '<span class="json-punctuation">,</span>';
+          html += '<span class="jp">,</span>';
         }
       }
-      html += '\n' + spaces + '<span class="json-punctuation">}</span>';
+      html += '\n' + spaces + '<span class="jp">}</span>';
       return html;
     }
 
@@ -399,7 +489,6 @@
     currentJsonText = '';
     elements.jsonOutput.innerHTML = '<span class="output-placeholder">JSON output will appear here</span>';
     elements.charCount.textContent = '';
-    elements.statusCount.textContent = '';
     updateOutputLineNumbers(0);
   }
 
@@ -407,38 +496,9 @@
     currentJsonText = jsonText;
     var html = highlightJson(parsed, 0).replace(/^[\n\r]+/, '');
     elements.jsonOutput.innerHTML = html;
-    elements.charCount.textContent = jsonText.length + ' characters';
-    updateOutputLineNumbers(jsonText.split('\n').length);
-  }
-
-  function showResult(isSuccess, message, errorPosition, detail) {
-    var iconHtml = isSuccess
-      ? '<i class="fas fa-check-circle"></i>'
-      : '<i class="fas fa-times-circle"></i>';
-    var cardClass = 'result-card ' + (isSuccess ? 'success' : 'error');
-
-    if (!isSuccess && errorPosition) {
-      updateLineNumbers(errorPosition.line);
-      elements.errorDetails.classList.remove('hidden');
-      elements.errorDetails.innerHTML =
-        '<div class="error-location">' +
-          '<span class="error-label">Line ' + errorPosition.line + ', Column ' + errorPosition.column + '</span>' +
-        '</div>' +
-        '<div class="error-text">' + escapeHtml(detail || message) + '</div>';
-    } else if (!isSuccess) {
-      updateLineNumbers(null);
-      elements.errorDetails.classList.remove('hidden');
-      elements.errorDetails.innerHTML = '<div class="error-text">' + escapeHtml(detail || message) + '</div>';
-    } else {
-      updateLineNumbers(null);
-      elements.errorDetails.classList.add('hidden');
-      elements.errorDetails.innerHTML = '';
-    }
-
-    elements.resultSection.classList.remove('hidden');
-    elements.resultCard.className = cardClass;
-    elements.resultIcon.innerHTML = iconHtml;
-    elements.resultMessage.textContent = message;
+    var lineCount = jsonText.split('\n').length;
+    elements.charCount.textContent = lineCount + (lineCount === 1 ? ' line' : ' lines') + ' · ' + jsonText.length + ' characters';
+    updateOutputLineNumbers(lineCount);
   }
 
   function getDelimiter() {
@@ -454,13 +514,13 @@
 
   function convert(source) {
     source = source || 'button';
-    lastConvertSource = source;
 
     var csvText = elements.csvInput.value;
     if (!csvText.trim()) {
       clearOutput();
-      elements.resultSection.classList.add('hidden');
+      clearError();
       updateLineNumbers(null);
+      setStatus('idle', 'Paste CSV or upload a file');
       return;
     }
 
@@ -469,7 +529,7 @@
 
     if (!parsedCsv.ok) {
       clearOutput();
-      showResult(false, 'Invalid CSV', parsedCsv.position, parsedCsv.error);
+      showError('Invalid CSV', parsedCsv.position, parsedCsv.error);
       if (source !== 'auto') {
         trackEvent('convert', 'invalid');
       }
@@ -479,7 +539,7 @@
     var useHeaders = elements.headersToggle.checked;
     if (useHeaders && parsedCsv.rows.length < 2) {
       clearOutput();
-      showResult(false, 'Invalid CSV', null, 'Header mode needs a header row and at least one data row');
+      showError('Invalid CSV', null, 'Header mode needs a header row and at least one data row');
       if (source !== 'auto') {
         trackEvent('convert', 'invalid');
       }
@@ -489,11 +549,16 @@
     var data = rowsToJson(parsedCsv.rows, useHeaders);
     var jsonText = JSON.stringify(data, null, 2);
     setOutput(data, jsonText);
+    clearError();
+    updateLineNumbers(null);
 
     var rowCount = useHeaders ? data.length : parsedCsv.rows.length;
-    var label = rowCount === 1 ? '1 row converted' : rowCount + ' rows converted';
-    elements.statusCount.textContent = label;
-    showResult(true, 'Converted to JSON - ' + label, null, null);
+    var rowLabel = rowCount === 1 ? '1 row' : rowCount + ' rows';
+    setStatus('ok', 'Converted to JSON · ' + rowLabel + ' · ' + jsonText.length + ' characters');
+
+    if (isMobile()) {
+      setTab('output');
+    }
 
     if (source !== 'auto') {
       trackEvent('convert', 'success', rowCount);
@@ -518,11 +583,13 @@
 
     navigator.clipboard.writeText(currentJsonText).then(function() {
       elements.copyBtn.classList.add('copied');
-      elements.copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+      elements.copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>Copied!</span>';
       setTimeout(function() {
         elements.copyBtn.classList.remove('copied');
-        elements.copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        elements.copyBtn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span>';
       }, 2000);
+    }).catch(function() {
+      setStatus('error', 'Copy failed. Use Download instead.');
     });
   }
 
@@ -552,15 +619,18 @@
     updateLineNumbers(null);
     convert('sample');
     elements.csvInput.focus();
+    setTab('input');
   }
 
   function handleClear() {
     trackEvent('clear', 'csv_content');
     elements.csvInput.value = '';
-    elements.resultSection.classList.add('hidden');
     updateLineNumbers(null);
     clearOutput();
+    clearError();
+    setStatus('idle', 'Paste CSV or upload a file');
     elements.csvInput.focus();
+    setTab('input');
   }
 
   function readFile(file) {
@@ -568,58 +638,53 @@
       return;
     }
 
+    setStatus('busy', 'Reading ' + file.name + '...');
+
     var reader = new FileReader();
     reader.onload = function(e) {
       elements.csvInput.value = stripBom(String(e.target.result || ''));
       updateLineNumbers(null);
       convert('upload');
       trackEvent('upload', file.name || 'csv_file');
+      setTab('input');
+    };
+    reader.onerror = function() {
+      setStatus('error', 'Could not read that file.');
     };
     reader.readAsText(file);
   }
 
   function initResizer() {
-    var isResizing = false;
-    var startX = 0;
-    var startInputWidth = 0;
-    var startOutputWidth = 0;
-
-    function onMouseDown(e) {
-      isResizing = true;
-      startX = e.clientX;
-      var inputRect = elements.inputPanel.getBoundingClientRect();
-      var outputRect = elements.outputPanel.getBoundingClientRect();
-      startInputWidth = inputRect.width;
-      startOutputWidth = outputRect.width;
-      document.body.classList.add('resizing');
-      elements.panelResizer.classList.add('dragging');
-      e.preventDefault();
+    if (!elements.panelResizer) {
+      return;
     }
 
-    function onMouseMove(e) {
+    var isResizing = false;
+    var startX = 0;
+    var startIn = 0;
+    var total = 0;
+
+    function onMouseDown(clientX, preventDefault) {
+      isResizing = true;
+      startX = clientX;
+      startIn = elements.inputPanel.getBoundingClientRect().width;
+      total = startIn + elements.outputPanel.getBoundingClientRect().width;
+      document.body.classList.add('resizing');
+      elements.panelResizer.classList.add('dragging');
+      if (preventDefault) {
+        preventDefault();
+      }
+    }
+
+    function onMouseMove(clientX) {
       if (!isResizing) {
         return;
       }
 
-      var deltaX = e.clientX - startX;
-      var containerWidth = elements.editorPanels.getBoundingClientRect().width - 24;
-      var newInputWidth = startInputWidth + deltaX;
-      var newOutputWidth = startOutputWidth - deltaX;
-      var minWidth = 200;
-
-      if (newInputWidth < minWidth) {
-        newInputWidth = minWidth;
-        newOutputWidth = containerWidth - minWidth;
-      }
-      if (newOutputWidth < minWidth) {
-        newOutputWidth = minWidth;
-        newInputWidth = containerWidth - minWidth;
-      }
-
-      var inputPercent = (newInputWidth / containerWidth) * 100;
-      var outputPercent = (newOutputWidth / containerWidth) * 100;
-      elements.inputPanel.style.flex = '0 0 ' + inputPercent + '%';
-      elements.outputPanel.style.flex = '0 0 ' + outputPercent + '%';
+      var w = Math.max(200, Math.min(total - 200, startIn + clientX - startX));
+      var pct = (w / total) * 100;
+      elements.inputPanel.style.flex = '0 0 ' + pct + '%';
+      elements.outputPanel.style.flex = '1 1 0';
     }
 
     function onMouseUp() {
@@ -631,22 +696,25 @@
       elements.panelResizer.classList.remove('dragging');
     }
 
-    elements.panelResizer.addEventListener('mousedown', onMouseDown);
-    document.addEventListener('mousemove', onMouseMove);
+    elements.panelResizer.addEventListener('mousedown', function(e) {
+      onMouseDown(e.clientX, function() { e.preventDefault(); });
+    });
+
+    document.addEventListener('mousemove', function(e) {
+      onMouseMove(e.clientX);
+    });
+
     document.addEventListener('mouseup', onMouseUp);
 
     elements.panelResizer.addEventListener('touchstart', function(e) {
       if (e.touches.length === 1) {
-        onMouseDown({
-          clientX: e.touches[0].clientX,
-          preventDefault: function() { e.preventDefault(); }
-        });
+        onMouseDown(e.touches[0].clientX, function() { e.preventDefault(); });
       }
     }, { passive: false });
 
     document.addEventListener('touchmove', function(e) {
       if (isResizing && e.touches.length === 1) {
-        onMouseMove({ clientX: e.touches[0].clientX });
+        onMouseMove(e.touches[0].clientX);
       }
     }, { passive: true });
 
@@ -692,15 +760,17 @@
     elements.sampleBtn.addEventListener('click', handleSample);
     elements.clearBtn.addEventListener('click', handleClear);
 
-    elements.uploadBtn.addEventListener('click', function() {
-      elements.fileInput.click();
-    });
-    elements.fileInput.addEventListener('change', function() {
-      if (elements.fileInput.files && elements.fileInput.files[0]) {
-        readFile(elements.fileInput.files[0]);
-        elements.fileInput.value = '';
-      }
-    });
+    if (elements.openBtn && elements.fileInput) {
+      elements.openBtn.addEventListener('click', function() {
+        elements.fileInput.click();
+      });
+      elements.fileInput.addEventListener('change', function() {
+        if (elements.fileInput.files && elements.fileInput.files[0]) {
+          readFile(elements.fileInput.files[0]);
+          elements.fileInput.value = '';
+        }
+      });
+    }
 
     elements.delimiterSelect.addEventListener('change', function() {
       convert('options');
@@ -723,6 +793,25 @@
 
     elements.csvInput.addEventListener('scroll', syncScroll);
     elements.jsonOutput.addEventListener('scroll', syncOutputScroll);
+
+    elements.resultStatus.addEventListener('click', function() {
+      if (elements.resultStatus.classList.contains('tw-status--error')) {
+        jumpToError();
+      }
+    });
+
+    if (elements.errorBanner) {
+      elements.errorBanner.addEventListener('click', jumpToError);
+    }
+
+    if (elements.tabInput && elements.tabOutput) {
+      elements.tabInput.addEventListener('click', function() {
+        setTab('input');
+      });
+      elements.tabOutput.addEventListener('click', function() {
+        setTab('output');
+      });
+    }
 
     updateLineNumbers(null);
     initResizer();

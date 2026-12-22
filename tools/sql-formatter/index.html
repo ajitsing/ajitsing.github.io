@@ -5,19 +5,19 @@ subtitle: "Free online SQL formatter, beautifier, and query formatter"
 seo: true
 description: "Free online SQL formatter and beautifier. Format SQL queries instantly with proper indentation, keyword capitalization, and syntax highlighting. SQL query formatter online supporting MySQL, PostgreSQL, SQL Server, and Oracle. Minify SQL, beautify SQL code, and format SQL online free. 100% client-side - your data never leaves your browser."
 keywords: "sql formatter, sql formatter online, sql beautifier, sql query formatter, sql query formatter online, sql beautifier online, sql code formatter, sql formatter ssms, sql formatter online free, format sql online, sql pretty print, sql format tool, sql indentation, sql formatter free, format sql query, beautify sql, sql minifier, mysql formatter, postgresql formatter, sql server formatter, oracle sql formatter, sql formatting tool, sql beautifier free, online sql formatter, sql indent, sql query beautifier, format sql statement, sql code beautifier, sql pretty printer, free sql formatter"
+last_modified_at: 2026-12-22
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 thumbnail: /assets/img/tools/sql-formatter-thumbnail.png
 share-img: /assets/img/tools/sql-formatter-thumbnail.png
 permalink: /tools/sql-formatter/
 social-share: true
 hide-explore-posts: true
 css:
-  - /assets/css/tools-sidebar.css
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
   - /assets/css/sql-formatter.css
 ---
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta property="og:locale" content="en_US">
 
-<!-- Structured Data: WebPage -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,6 +26,7 @@ css:
   "alternateName": ["SQL Formatter", "SQL Beautifier", "SQL Query Formatter", "SQL Formatter Online", "SQL Pretty Printer", "SQL Code Formatter", "SQL Query Beautifier", "Online SQL Formatter", "Format SQL Online", "SQL Indenter", "SQL Minifier"],
   "description": "Free online SQL formatter and beautifier. Format SQL queries with proper indentation, keyword capitalization, and syntax highlighting. Supports MySQL, PostgreSQL, SQL Server, and Oracle.",
   "url": "https://singhajit.com/tools/sql-formatter/",
+  "dateModified": "2026-12-22",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
   "offers": {
@@ -59,7 +60,6 @@ css:
 }
 </script>
 
-<!-- Structured Data: HowTo -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,7 +93,6 @@ css:
 }
 </script>
 
-<!-- Structured Data: FAQPage -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,7 +135,7 @@ css:
       "name": "What is the difference between SQL formatting and SQL minifying?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SQL formatting (beautifying) adds proper indentation, line breaks, and keyword capitalization to make SQL readable. SQL minifying does the opposite - it removes unnecessary whitespace and line breaks to create the most compact representation. Both preserve the query's functionality."
+        "text": "SQL formatting (beautifying) adds proper indentation, line breaks, and keyword capitalization to make SQL readable. SQL minifying removes unnecessary whitespace and line breaks to create the most compact representation. Both preserve the query's functionality."
       }
     },
     {
@@ -167,7 +166,6 @@ css:
 }
 </script>
 
-<!-- Structured Data: BreadcrumbList -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -195,151 +193,111 @@ css:
 }
 </script>
 
-<div class="tools-layout">
-{% include tools-sidebar.html %}
-<div class="tools-main">
-<div class="sql-page-wrapper">
-  <div class="sql-tool">
-    <header class="tool-header">
-      <h1 class="tool-title">
-        <i class="fas fa-database"></i>
-        SQL Formatter & Beautifier
-      </h1>
-      <p class="tool-subtitle">Free online SQL query formatter, beautifier, and minifier</p>
-    </header>
+<div class="tw-page sql-page" id="sql-page">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fas fa-database" aria-hidden="true"></i> SQL Formatter &amp; Beautifier</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="tw-subtitle">Format and minify SQL with indentation, keyword casing, and syntax highlighting. Supports MySQL, PostgreSQL, SQL Server, and Oracle.</p>
+    </div>
+    {% include tools-header-drawer.html chips="html-beautifier:HTML,json-validator:JSON,text-diff:Text Diff" %}
+  </header>
 
-    <p class="tool-intro">
-      Use this free <strong>SQL formatter</strong> to instantly beautify and format your SQL queries. Our <strong>SQL query formatter online</strong> adds proper indentation, capitalizes keywords, and provides syntax highlighting. Works as a <strong>SQL beautifier</strong> for MySQL, PostgreSQL, SQL Server, and Oracle. <strong>Format SQL online free</strong> - 100% client-side, your data never leaves your browser.
-    </p>
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
 
-    {% include ads/tool-banner.html %}
+  <section class="tw-workbench" id="sql-workbench" data-clarity-mask="true" aria-label="SQL formatter">
+    <div class="tw-toolbar">
+      <div class="tw-toolbar__group">
+        <button type="button" id="format-btn" class="tw-btn tw-btn--primary" title="Format (Ctrl or Cmd + Enter)"><i class="fas fa-indent" aria-hidden="true"></i><span>Format</span></button>
+        <button type="button" id="minify-btn" class="tw-btn"><i class="fas fa-compress-alt" aria-hidden="true"></i><span>Minify</span></button>
+        <label class="tw-select">
+          <span class="sr-only">Indentation</span>
+          <select id="indent-select" aria-label="Indentation">
+            <option value="2" selected>2 spaces</option>
+            <option value="4">4 spaces</option>
+          </select>
+        </label>
+        <label class="tw-toolbar__toggle" for="uppercase-toggle">
+          <span class="tw-toolbar__toggle-label">Uppercase keywords</span>
+          <span class="toggle-switch">
+            <input type="checkbox" id="uppercase-toggle" checked>
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+      </div>
 
-    <section class="sql-formatter-main">
-      <!-- Action Buttons -->
-      <div class="main-controls">
-        <div class="action-buttons">
-          <div class="action-buttons-left">
-            <button id="format-btn" class="btn-primary btn-format" onclick="if(typeof gtag==='function'){gtag('event','click_format',{'event_category':'SQL Formatter','event_label':'Format Button'})}">
-              <i class="fas fa-indent"></i>
-              Format
-            </button>
-            <button id="minify-btn" class="btn-primary btn-minify" onclick="if(typeof gtag==='function'){gtag('event','click_minify',{'event_category':'SQL Formatter','event_label':'Minify Button'})}">
-              <i class="fas fa-compress-alt"></i>
-              Minify
-            </button>
-            <button id="copy-btn" class="btn-secondary" onclick="if(typeof gtag==='function'){gtag('event','click_copy',{'event_category':'SQL Formatter','event_label':'Copy Button'})}">
-              <i class="fas fa-copy"></i>
-              Copy
-            </button>
-            <button id="clear-btn" class="btn-secondary">
-              <i class="fas fa-trash-alt"></i>
-              Clear
-            </button>
-          </div>
-          <div class="action-buttons-right">
+      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste SQL to format</button>
+
+      <div class="tw-toolbar__group tw-toolbar__group--end">
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm" title="Load sample query"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="tw-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="tw-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Input SQL</button>
+      <button type="button" class="tw-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Formatted SQL</button>
+    </div>
+
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="sql-input">Input SQL</label>
+          <div class="panel-header__meta">
             <span id="char-count" class="char-count"></span>
           </div>
         </div>
-
-        <!-- Options -->
-        <div class="options-row">
-          <div class="option-group">
-            <label for="indent-select">Indent:</label>
-            <select id="indent-select">
-              <option value="2" selected>2 spaces</option>
-              <option value="4">4 spaces</option>
-            </select>
-          </div>
-          <div class="option-group">
-            <label for="uppercase-toggle">Uppercase Keywords:</label>
-            <label class="toggle-switch">
-              <input type="checkbox" id="uppercase-toggle" checked>
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Result Message -->
-        <div id="result-section" class="result-section hidden">
-          <div id="result-card" class="result-card">
-            <div id="result-icon" class="result-icon"></div>
-            <div id="result-message" class="result-message"></div>
-          </div>
+        <div class="editor-container">
+          <div class="line-numbers" id="input-line-numbers" aria-hidden="true"></div>
+          <textarea
+            id="sql-input"
+            placeholder="SELECT u.id, u.name, u.email, o.order_id, o.total FROM users u INNER JOIN orders o ON u.id = o.user_id WHERE u.active = 1 ORDER BY o.total DESC LIMIT 100;"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            wrap="off"
+          ></textarea>
         </div>
       </div>
 
-      <!-- Editor Panels -->
-      <div class="editor-panels" id="editor-panels">
-        <div class="panel input-panel" id="input-panel">
-          <div class="panel-header">
-            <label>Input SQL:</label>
-          </div>
-          <div class="editor-container">
-            <div class="line-numbers" id="input-line-numbers"></div>
-            <textarea
-              id="sql-input"
-              rows="16"
-              placeholder="SELECT u.id, u.name, u.email, o.order_id, o.total FROM users u INNER JOIN orders o ON u.id = o.user_id WHERE u.active = 1 AND o.created_at >= '2024-01-01' ORDER BY o.total DESC LIMIT 100;"
-              spellcheck="false"
-            ></textarea>
-          </div>
-        </div>
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
 
-        <div class="panel-resizer" id="panel-resizer">
-          <div class="resizer-handle"></div>
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label">Formatted SQL</span>
         </div>
-
-        <div class="panel output-panel" id="output-panel">
-          <div class="panel-header">
-            <label>Formatted SQL:</label>
-          </div>
-          <div class="output-container" id="output-container">
-            <div class="output-line-numbers" id="output-line-numbers"></div>
-            <pre id="sql-output" class="sql-output"><span class="output-placeholder">Formatted SQL will appear here</span></pre>
-          </div>
+        <div class="output-container" id="output-container">
+          <div class="output-line-numbers" id="output-line-numbers" aria-hidden="true"></div>
+          <pre id="sql-output" class="sql-output"><span class="output-placeholder">Formatted SQL will appear here</span></pre>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Quick Reference -->
-    <section class="reference-section">
-      <h3><i class="fas fa-book"></i> SQL Formatting Quick Reference</h3>
-      <div class="reference-grid">
-        <div class="reference-card">
-          <h4>Formatting Rules</h4>
-          <table>
-            <tr><td>Keywords</td><td>Uppercase (SELECT, FROM)</td></tr>
-            <tr><td>Clauses</td><td>New line per clause</td></tr>
-            <tr><td>JOINs</td><td>Indented on new lines</td></tr>
-            <tr><td>Commas</td><td>After each column</td></tr>
-            <tr><td>AND/OR</td><td>New line, indented</td></tr>
-            <tr><td>Subqueries</td><td>Indented in parens</td></tr>
-          </table>
-        </div>
-        <div class="reference-card">
-          <h4>Keyboard Shortcuts</h4>
-          <table>
-            <tr><td><code>Ctrl+Enter</code></td><td>Format SQL</td></tr>
-            <tr><td><code>Tab</code></td><td>Insert indent</td></tr>
-            <tr><td><code>Ctrl+A</code></td><td>Select all</td></tr>
-            <tr><td><code>Ctrl+C</code></td><td>Copy selection</td></tr>
-            <tr><td><code>Ctrl+V</code></td><td>Paste SQL</td></tr>
-          </table>
-        </div>
-      </div>
-    </section>
+  <section class="tw-intro">
+    <p>
+      Use this free <strong>SQL formatter</strong> to beautify queries before code review or paste into your IDE. Choose 2 or 4 space indentation, uppercase keywords, then <strong>Format</strong> or <strong>Minify</strong>. Everything runs in your browser. Your SQL is never uploaded.
+    </p>
+  </section>
 
-    <!-- Example Queries -->
-    <section class="reference-section examples-table-section">
-      <h3><i class="fas fa-lightbulb"></i> SQL Query Examples - Click to Format</h3>
-      <p class="examples-intro">Click any <strong>SQL query</strong> below to load it into the formatter and see it beautifully formatted. These examples cover common SQL patterns across MySQL, PostgreSQL, and SQL Server.</p>
+  {% include ads/tool-square.html slot="7104139288" %}
 
+  <section class="reference-section examples-table-section">
+    <h2 class="tw-section-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> SQL query examples</h2>
+    <p class="tw-section-lead">Click a row to load the query into the editor and format it. Examples cover common patterns across MySQL, PostgreSQL, and SQL Server.</p>
+
+    <div class="sql-examples" tabindex="0" role="region" aria-label="SQL query examples">
       <table class="sql-examples-table" id="sql-examples-table">
         <thead>
           <tr>
-            <th>SQL Query</th>
-            <th>Description</th>
-            <th>Type</th>
+            <th scope="col">SQL query</th>
+            <th scope="col">Description</th>
+            <th scope="col">Type</th>
           </tr>
         </thead>
         <tbody>
@@ -364,7 +322,7 @@ css:
             <td>Aggregate</td>
           </tr>
           <tr class="example-row" data-sql="SELECT e.name, e.salary, d.department_name FROM employees e INNER JOIN departments d ON e.department_id = d.id WHERE e.salary > (SELECT AVG(salary) FROM employees) ORDER BY e.salary DESC;">
-            <td>SELECT... WHERE salary > (SELECT AVG...)</td>
+            <td>SELECT... WHERE salary &gt; (SELECT AVG...)</td>
             <td>Subquery in WHERE clause</td>
             <td>Subquery</td>
           </tr>
@@ -388,7 +346,7 @@ css:
             <td>UPDATE with subquery in WHERE</td>
             <td>UPDATE</td>
           </tr>
-          <tr class="example-row" data-sql="DELETE FROM audit_logs WHERE created_at < DATE_SUB(NOW(), INTERVAL 90 DAY) AND log_level = 'DEBUG';">
+          <tr class="example-row" data-sql="DELETE FROM audit_logs WHERE created_at &lt; DATE_SUB(NOW(), INTERVAL 90 DAY) AND log_level = 'DEBUG';">
             <td>DELETE FROM audit_logs WHERE created_at...</td>
             <td>DELETE with date arithmetic</td>
             <td>DELETE</td>
@@ -399,7 +357,7 @@ css:
             <td>DDL</td>
           </tr>
           <tr class="example-row" data-sql="SELECT CASE WHEN salary >= 100000 THEN 'Senior' WHEN salary >= 50000 THEN 'Mid-Level' ELSE 'Junior' END AS level, COUNT(*) AS count FROM employees GROUP BY CASE WHEN salary >= 100000 THEN 'Senior' WHEN salary >= 50000 THEN 'Mid-Level' ELSE 'Junior' END ORDER BY count DESC;">
-            <td>SELECT CASE WHEN salary >= 100000...</td>
+            <td>SELECT CASE WHEN salary &gt;= 100000...</td>
             <td>CASE WHEN with GROUP BY</td>
             <td>CASE</td>
           </tr>
@@ -415,132 +373,88 @@ css:
           </tr>
         </tbody>
       </table>
-    </section>
+    </div>
+  </section>
 
-    <!-- Syntax Guide -->
-    <section class="syntax-guide-section">
-      <h3><i class="fas fa-graduation-cap"></i> SQL Formatting Guide & Best Practices</h3>
-      <div class="syntax-guide-content">
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> SQL formatting guide</h2>
+    <div class="syntax-guide-content">
+      <article class="guide-article">
+        <h3>Why format SQL?</h3>
+        <p>Well-formatted SQL is easier to read in reviews and when debugging. An <strong>SQL formatter</strong> adds indentation, line breaks, and consistent keyword casing so complex queries are scannable at a glance.</p>
+        <ul>
+          <li><strong>Readability:</strong> Each major clause on its own line with indentation.</li>
+          <li><strong>Debugging:</strong> Spot misplaced <code>AND</code> / <code>OR</code> conditions and JOIN mistakes faster.</li>
+          <li><strong>Teams:</strong> Shared style before you commit to version control.</li>
+        </ul>
+      </article>
 
-        <article class="guide-article">
-          <h2>Why Format SQL Queries?</h2>
-          <p>Well-formatted SQL is a hallmark of professional database development. An <strong>SQL formatter</strong> transforms messy, hard-to-read queries into clean, structured code with proper indentation and consistent style. Here's why SQL formatting matters:</p>
-          <ul>
-            <li><strong>Readability:</strong> Formatted SQL is dramatically easier to read. Each clause on its own line with proper indentation makes complex queries understandable at a glance.</li>
-            <li><strong>Debugging:</strong> When queries return unexpected results, formatted SQL makes it much easier to identify logic errors, misplaced conditions, and incorrect JOINs.</li>
-            <li><strong>Code Reviews:</strong> Consistently formatted SQL speeds up code reviews and makes it easier for teammates to understand your queries.</li>
-            <li><strong>Maintenance:</strong> Well-formatted SQL is easier to modify, extend, and maintain over time, especially for complex reporting queries.</li>
-          </ul>
-        </article>
+      <article class="guide-article">
+        <h3>Common conventions</h3>
+        <p>Uppercase keywords (<code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>) are the most widely used style. Put each clause on a new line, indent column lists and predicates, and use 2 or 4 spaces (not tabs) for nesting.</p>
+        <p>This formatter uses trailing commas after column names, which matches many style guides and the examples above.</p>
+      </article>
 
-        <article class="guide-article">
-          <h2>SQL Formatting Conventions</h2>
+      <article class="guide-article">
+        <h3>Dialect notes</h3>
+        <p><strong>MySQL</strong> backticks, <strong>PostgreSQL</strong> double-quoted identifiers, <strong>SQL Server</strong> square brackets, and <strong>Oracle</strong> PL/SQL patterns are preserved. Use minify when you need a one-line query for logs, or format when you need readability in SSMS or another IDE.</p>
+      </article>
 
-          <h3>Uppercase Keywords</h3>
-          <p>The most widely adopted convention is to write SQL keywords in uppercase: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>, <code>ORDER BY</code>. This visually distinguishes keywords from table and column names, making queries easier to scan.</p>
+      <article class="guide-article">
+        <h3>Related tools</h3>
+        <p>Validate API payloads with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>, tidy markup with the <a href="{{ '/tools/html-beautifier/' | relative_url }}">HTML beautifier</a>, or compare two versions with the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>.</p>
+      </article>
+    </div>
+  </section>
 
-          <h3>One Clause Per Line</h3>
-          <p>Each major SQL clause should start on its own line. This includes <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>, <code>HAVING</code>, <code>LIMIT</code>, and <code>JOIN</code> clauses. Conditions connected by <code>AND</code> / <code>OR</code> also get their own lines.</p>
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
-          <h3>Consistent Indentation</h3>
-          <p>Column lists, conditions, and subqueries should be indented to show their relationship to the parent clause. Most style guides recommend 2 or 4 spaces for indentation (never tabs in SQL).</p>
+    <details class="faq-item" open>
+      <summary><h3>What is a SQL formatter?</h3></summary>
+      <p>An <strong>SQL formatter</strong> (also called <strong>SQL beautifier</strong> or <strong>SQL pretty printer</strong>) reformats messy SQL with indentation, line breaks, and keyword capitalization so queries are easier to read and maintain.</p>
+    </details>
 
-          <h3>Comma Placement</h3>
-          <p>Two common styles exist: trailing commas (column1, column2,) and leading commas (,column1 ,column2). This tool uses trailing commas as they are the most common convention.</p>
-        </article>
+    <details class="faq-item">
+      <summary><h3>How do I format SQL online?</h3></summary>
+      <p>Paste your SQL into the input panel and click <strong>Format</strong>. Use <strong>Minify</strong> for a compact one-line version. Copy the highlighted result when you are done. Shortcut: <code>Ctrl</code> + <code>Enter</code> (<code>Cmd</code> + <code>Enter</code> on Mac) runs Format.</p>
+    </details>
 
-        <article class="guide-article">
-          <h2>SQL Formatting Across Different Databases</h2>
+    <details class="faq-item">
+      <summary><h3>Does this support MySQL and PostgreSQL?</h3></summary>
+      <p>Yes. The formatter handles MySQL, PostgreSQL, SQL Server (T-SQL), Oracle, and ANSI SQL, including dialect-specific quoting and common functions.</p>
+    </details>
 
-          <h3>MySQL</h3>
-          <p>MySQL uses backtick quotes for identifiers (<code>`table_name`</code>), supports <code>LIMIT</code> for pagination, and has MySQL-specific functions like <code>IFNULL()</code>, <code>GROUP_CONCAT()</code>, and <code>DATE_FORMAT()</code>. This SQL formatter preserves all MySQL-specific syntax.</p>
+    <details class="faq-item">
+      <summary><h3>Is my SQL uploaded anywhere?</h3></summary>
+      <p>No. Formatting and minifying run entirely in your browser. The page loads ads and analytics, and the editor regions are masked in session recordings.</p>
+    </details>
 
-          <h3>PostgreSQL</h3>
-          <p>PostgreSQL uses double quotes for identifiers (<code>"table_name"</code>), supports <code>LIMIT</code> / <code>OFFSET</code>, type casting with <code>::</code>, and advanced features like CTEs, window functions, and <code>RETURNING</code> clauses. All are properly handled by this formatter.</p>
+    <details class="faq-item">
+      <summary><h3>Formatting vs minifying?</h3></summary>
+      <p><strong>Format</strong> adds line breaks and indentation for readability. <strong>Minify</strong> collapses whitespace for compact storage or logging. Neither changes query meaning.</p>
+    </details>
 
-          <h3>SQL Server (T-SQL)</h3>
-          <p>SQL Server uses square brackets for identifiers (<code>[table_name]</code>), <code>TOP</code> instead of <code>LIMIT</code>, and T-SQL specific syntax. If you're looking for an <strong>SQL formatter for SSMS</strong>, this tool formats your queries before pasting them back into SQL Server Management Studio.</p>
+    <details class="faq-item">
+      <summary><h3>Can I use this with SSMS?</h3></summary>
+      <p>Yes. Format here, then paste the result into SQL Server Management Studio or any other editor that lacks a built-in pretty printer.</p>
+    </details>
 
-          <h3>Oracle</h3>
-          <p>Oracle uses double quotes for identifiers, <code>ROWNUM</code> or <code>FETCH FIRST</code> for row limiting, and Oracle-specific functions. This formatter handles Oracle's PL/SQL patterns including <code>DECODE()</code>, <code>NVL()</code>, and hierarchical queries.</p>
-        </article>
+    <details class="faq-item">
+      <summary><h3>Does it uppercase keywords?</h3></summary>
+      <p>By default, yes. Turn off <strong>Uppercase keywords</strong> in the toolbar if your team prefers lowercase keywords.</p>
+    </details>
 
-        <article class="guide-article">
-          <h2>SQL Formatting Tips for Teams</h2>
-          <ul>
-            <li><strong>Establish a style guide:</strong> Agree on uppercase vs. lowercase keywords, indentation size, and comma placement. Consistency within a team is more important than any particular style.</li>
-            <li><strong>Format before committing:</strong> Always format SQL before committing to version control. This prevents merge conflicts caused by whitespace differences.</li>
-            <li><strong>Use consistent aliases:</strong> When aliasing tables, use meaningful abbreviations: <code>users u</code>, <code>orders o</code>, <code>products p</code>. Never use arbitrary single letters.</li>
-            <li><strong>Break up complex queries:</strong> If a query is too long, consider using CTEs (<code>WITH</code> clause) to break it into readable, named sub-queries.</li>
-            <li><strong>Comment complex logic:</strong> Add comments to explain non-obvious business logic, especially in WHERE clauses with multiple conditions.</li>
-          </ul>
-        </article>
+    <details class="faq-item">
+      <summary><h3>Subqueries, CTEs, and window functions?</h3></summary>
+      <p>Yes. Nested subqueries, <code>WITH</code> clauses, window functions, and multi-table JOINs are indented per level.</p>
+    </details>
 
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    {% include ads/tool-dokira.html %}
-
-    <section class="faq-section">
-      <h2><i class="fas fa-question-circle"></i> SQL Formatter FAQ</h2>
-
-      <div class="faq-item">
-        <h3>What is a SQL formatter?</h3>
-        <p>An <strong>SQL formatter</strong> (also called <strong>SQL beautifier</strong> or <strong>SQL pretty printer</strong>) is a tool that takes unformatted or messy SQL code and reformats it with proper indentation, line breaks, and keyword capitalization. This makes SQL queries significantly easier to read, debug, and maintain.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>How do I format SQL online?</h3>
-        <p>Paste your SQL query into the input area above and click the <strong>Format</strong> button. The <strong>SQL formatter online</strong> will instantly beautify your query with proper indentation, uppercase keywords, and clean line breaks. You can then copy the formatted result to your clipboard with one click.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Does this SQL formatter support MySQL and PostgreSQL?</h3>
-        <p>Yes, this <strong>SQL query formatter</strong> supports all major SQL dialects including <strong>MySQL</strong>, <strong>PostgreSQL</strong>, <strong>SQL Server</strong> (T-SQL), <strong>Oracle</strong>, and standard ANSI SQL. It handles dialect-specific syntax like backtick identifiers (MySQL), double-quoted identifiers (PostgreSQL), and square bracket identifiers (SQL Server).</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is my SQL data safe when using this formatter?</h3>
-        <p>Yes, completely safe. This <strong>SQL beautifier online</strong> runs entirely in your browser using JavaScript. Your SQL queries are never sent to any server. All formatting happens locally on your device, making it safe for production queries and sensitive data.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What is the difference between SQL formatting and SQL minifying?</h3>
-        <p><strong>SQL formatting</strong> (beautifying) adds proper indentation, line breaks, and keyword capitalization to make SQL readable. <strong>SQL minifying</strong> does the opposite - it removes unnecessary whitespace and line breaks to create the most compact representation. Both preserve the query's functionality.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I use this SQL formatter with SSMS?</h3>
-        <p>Yes! While <strong>SQL Server Management Studio (SSMS)</strong> doesn't have built-in SQL formatting, you can use this online <strong>SQL formatter</strong> as a companion tool. Simply paste your SQL from SSMS, format it here, then copy the beautifully formatted result back into SSMS.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Does this tool uppercase SQL keywords?</h3>
-        <p>Yes, by default the <strong>SQL code formatter</strong> converts SQL keywords to uppercase (<code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>JOIN</code>, etc.) following the most common SQL style convention. You can toggle this option off if you prefer lowercase keywords.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Can I format SQL with subqueries and CTEs?</h3>
-        <p>Absolutely. This <strong>SQL query formatter online</strong> handles complex SQL including nested subqueries, Common Table Expressions (CTEs with <code>WITH</code>), window functions, CASE expressions, and multi-table JOINs. It properly indents each nested level for maximum readability.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>Is this SQL formatter free?</h3>
-        <p>Yes, this <strong>SQL formatter online free</strong> tool is completely free to use with no signup, no limits, and no ads. It works offline after the initial page load and runs 100% in your browser.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>What formatting options are available?</h3>
-        <p>You can configure: <strong>indentation size</strong> (2 or 4 spaces), and <strong>keyword case</strong> (uppercase on/off). The formatter automatically handles line breaks, clause separation, JOIN alignment, and comma placement.</p>
-      </div>
-    </section>
-
-  </div>
+    <details class="faq-item">
+      <summary><h3>What options are available?</h3></summary>
+      <p>Indentation (2 or 4 spaces) and keyword case. Line breaks follow common clause boundaries (SELECT, FROM, JOIN, WHERE, GROUP BY, and similar).</p>
+    </details>
+  </section>
 </div>
 
-
-<script src="{{ '/assets/js/sql-formatter.js' | relative_url }}"></script>
-</div>
-{% include tool-sidebar-ad.html %}
-</div>
+<script defer src="{{ '/assets/js/sql-formatter.js' | relative_url }}"></script>

@@ -10,11 +10,13 @@ share-img: /assets/img/tools/yaml-validator-thumbnail.png
 permalink: /tools/yaml-validator/
 social-share: true
 hide-explore-posts: true
+last_modified_at: 2026-12-22
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 css:
-  - /assets/css/tools-sidebar.css
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
   - /assets/css/yaml-validator.css
 ---
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:locale" content="en_US">
 
 <script type="application/ld+json">
@@ -27,6 +29,7 @@ css:
   "url": "https://singhajit.com/tools/yaml-validator/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
+  "dateModified": "2026-12-22",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -191,70 +194,56 @@ css:
 }
 </script>
 
-<div class="tools-layout">
-{% include tools-sidebar.html %}
-<div class="tools-main">
-<div class="yaml-page-wrapper">
-  <div class="yaml-tool">
-    <header class="tool-header">
-      <h1 class="tool-title">
-        <i class="fas fa-file-alt"></i>
-        YAML Validator & Formatter
-      </h1>
-      <p class="tool-subtitle">Validate YAML online. Check syntax, format, and convert to JSON with detailed error messages</p>
-    </header>
+<div class="tw-page yaml-page" id="yaml-page">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fas fa-file-alt" aria-hidden="true"></i> YAML Validator &amp; Formatter</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="tw-subtitle">Validate YAML with line and column errors, format with consistent indentation, or convert to JSON. Works with Kubernetes, Docker Compose, and CI configs.</p>
+    </div>
+    {% include tools-header-drawer.html chips="json-validator:JSON,toml-validator:TOML,csv-to-json:CSV to JSON" %}
+  </header>
 
-    <p class="tool-intro">
-      Use this free <strong>YAML validator</strong> to check your YAML syntax instantly. <strong>Validate YAML online</strong> with detailed error messages showing the exact line and column where problems occur. Format, beautify, and convert YAML to JSON. Perfect for <strong>Kubernetes manifests</strong>, <strong>Docker Compose</strong>, <strong>GitHub Actions</strong>, and configuration files. 100% client-side. Your data never leaves your browser.
-    </p>
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
 
-    {% include ads/tool-banner.html %}
-
-    <section class="yaml-validator-main">
-      <div class="main-controls">
-        <div class="action-buttons">
-          <button id="validate-btn" class="btn-primary">
-            <i class="fas fa-check-circle"></i>
-            Validate
-          </button>
-          <button id="format-btn" class="btn-primary">
-            <i class="fas fa-indent"></i>
-            Format
-          </button>
-          <button id="to-json-btn" class="btn-primary">
-            <i class="fas fa-exchange-alt"></i>
-            YAML → JSON
-          </button>
-          <button id="copy-btn" class="btn-secondary">
-            <i class="fas fa-copy"></i>
-            Copy
-          </button>
-          <button id="clear-btn" class="btn-secondary">
-            <i class="fas fa-trash-alt"></i>
-            Clear
-          </button>
-        </div>
-
-        <div id="result-section" class="result-section hidden">
-          <div id="result-card" class="result-card">
-            <div id="result-icon" class="result-icon"></div>
-            <div id="result-message" class="result-message"></div>
-            <div id="error-details" class="error-details hidden"></div>
-          </div>
-        </div>
+  <section class="tw-workbench" id="yaml-workbench" data-clarity-mask="true" aria-label="YAML validator">
+    <div class="tw-toolbar">
+      <div class="tw-toolbar__group">
+        <button type="button" id="validate-btn" class="tw-btn tw-btn--primary" title="Validate (Ctrl or Cmd + Enter formats)"><i class="fas fa-check-circle" aria-hidden="true"></i><span>Validate</span></button>
+        <button type="button" id="format-btn" class="tw-btn tw-btn--primary"><i class="fas fa-indent" aria-hidden="true"></i><span>Format</span></button>
+        <button type="button" id="to-json-btn" class="tw-btn tw-btn--primary"><i class="fas fa-exchange-alt" aria-hidden="true"></i><span>YAML &rarr; JSON</span></button>
       </div>
 
-      <div class="editor-panels" id="editor-panels">
-        <div class="panel input-panel" id="input-panel">
-          <div class="panel-header">
-            <label>Input YAML:</label>
+      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste YAML or open a file</button>
+
+      <div class="tw-toolbar__group tw-toolbar__group--end">
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="tw-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="tw-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Input YAML</button>
+      <button type="button" class="tw-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Formatted output</button>
+    </div>
+
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="yaml-input" id="input-label">Input YAML</label>
+          <div class="panel-header__meta">
+            <span id="input-meta" class="char-count"></span>
           </div>
-          <div class="editor-container">
-            <div class="line-numbers" id="line-numbers"></div>
-            <textarea 
-              id="yaml-input" 
-              rows="14" 
-              placeholder="apiVersion: apps/v1
+        </div>
+        <div class="editor-container" id="editor-container">
+          <div class="line-numbers" id="line-numbers"></div>
+          <textarea
+            id="yaml-input"
+            placeholder="Paste YAML here or click Sample.
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: my-app
@@ -265,171 +254,161 @@ spec:
   selector:
     matchLabels:
       app: my-app"
-              spellcheck="false"
-            ></textarea>
-          </div>
-        </div>
-
-        <div class="panel-resizer" id="panel-resizer">
-          <div class="resizer-handle"></div>
-        </div>
-
-        <div class="panel output-panel" id="output-panel">
-          <div class="panel-header">
-            <label id="output-label">Formatted Output:</label>
-            <div class="output-controls">
-              <span id="output-format-badge" class="format-badge">YAML</span>
-              <span id="char-count" class="char-count"></span>
-            </div>
-          </div>
-          <div class="output-container" id="output-container">
-            <div class="output-line-numbers" id="output-line-numbers"></div>
-            <pre id="yaml-output" class="yaml-output"><span class="output-placeholder">Formatted output will appear here</span></pre>
-          </div>
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            wrap="off"
+          ></textarea>
+          <div class="drop-overlay" id="drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop your .yaml file</div>
+          <button type="button" class="input-error-banner" id="input-error-banner" hidden></button>
         </div>
       </div>
-    </section>
 
-    <section class="reference-section">
-      <h3><i class="fas fa-book"></i> YAML Quick Reference</h3>
-      <div class="reference-grid">
-        <div class="reference-card">
-          <h4>Data Types</h4>
-          <table>
-            <tr><td><code>string</code></td><td>hello or "hello"</td></tr>
-            <tr><td><code>number</code></td><td>42, 3.14, -17</td></tr>
-            <tr><td><code>boolean</code></td><td>true, false, yes, no</td></tr>
-            <tr><td><code>null</code></td><td>null, ~, or empty</td></tr>
-            <tr><td><code>list</code></td><td>- item1<br>- item2</td></tr>
-            <tr><td><code>map</code></td><td>key: value</td></tr>
-          </table>
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label" id="output-label">Formatted YAML</span>
+          <div class="output-controls">
+            <span id="output-format-badge" class="format-badge">YAML</span>
+            <span id="char-count" class="char-count"></span>
+          </div>
         </div>
-        <div class="reference-card">
-          <h4>Common Mistakes</h4>
-          <table>
-            <tr><td class="invalid">key:value</td><td>Add space → key: value</td></tr>
-            <tr><td class="invalid">Tab indentation</td><td>Use spaces only</td></tr>
-            <tr><td class="invalid">- item<br>&nbsp;&nbsp;-item</td><td>Consistent indentation</td></tr>
-            <tr><td class="invalid">key: {a:1}</td><td>key: {a: 1} (add space)</td></tr>
-            <tr><td class="invalid">name: *special</td><td>name: "*special" (quote it)</td></tr>
-          </table>
+        <div class="output-container" id="output-container">
+          <div class="output-line-numbers" id="output-line-numbers"></div>
+          <pre id="yaml-output" class="yaml-output"><span class="output-placeholder">Formatted output will appear here</span></pre>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="syntax-guide-section">
-      <h3><i class="fas fa-graduation-cap"></i> YAML Syntax Guide</h3>
-      <div class="syntax-guide-content">
+  <section class="tw-intro">
+    <p>
+      Paste YAML to check syntax and see errors with line and column numbers. Format with 2-space indentation, convert to JSON, or copy the result. Parsing runs in your browser for Kubernetes manifests, Docker Compose, GitHub Actions, and other config files.
+    </p>
+  </section>
 
-        <article class="guide-article">
-          <h2>What is YAML?</h2>
-          <p><strong>YAML (YAML Ain't Markup Language)</strong> is a human-friendly data serialization format designed for configuration files and data exchange. Unlike JSON, YAML uses indentation instead of braces and brackets to represent structure, making it more readable for complex configurations.</p>
-          <p>YAML is widely used in DevOps tools like <strong>Kubernetes</strong>, <strong>Docker Compose</strong>, <strong>Ansible</strong>, <strong>GitHub Actions</strong>, <strong>GitLab CI/CD</strong>, <strong>Helm charts</strong>, and many application configuration files like <strong>Spring Boot</strong> and <strong>Rails</strong>.</p>
-        </article>
+  {% include ads/tool-square.html slot="7104139288" %}
 
-        <article class="guide-article">
-          <h2>YAML Structure</h2>
-          <p>YAML is built on three core structures:</p>
-          <ul>
-            <li><strong>Scalars:</strong> Simple values like strings, numbers, booleans, and null. Strings don't always need quotes: <code>name: John Doe</code></li>
-            <li><strong>Sequences (Lists):</strong> Ordered collections using <code>-</code> prefix. Each item starts with a dash and space on a new line.</li>
-            <li><strong>Mappings (Dictionaries):</strong> Key-value pairs separated by <code>:</code> followed by a space. Keys are unique within a mapping.</li>
-          </ul>
-          <p>YAML uses consistent indentation (spaces only, not tabs) to denote nesting. The number of spaces per level is flexible but must be consistent within the same block.</p>
-        </article>
-
-        <article class="guide-article">
-          <h2>YAML vs JSON</h2>
-          <p>YAML is actually a superset of JSON. Every valid JSON document is also valid YAML. Key differences include:</p>
-          <ul>
-            <li><strong>Readability:</strong> YAML uses indentation instead of braces, making deeply nested structures more readable.</li>
-            <li><strong>Comments:</strong> YAML supports comments with <code>#</code>, while JSON does not support comments at all.</li>
-            <li><strong>Multi-line strings:</strong> YAML has <code>|</code> (literal block) and <code>></code> (folded block) for multi-line text.</li>
-            <li><strong>Data types:</strong> YAML auto-detects types. <code>true</code>, <code>yes</code>, <code>on</code> are all booleans. JSON only recognizes <code>true</code> and <code>false</code>.</li>
-            <li><strong>Anchors and aliases:</strong> YAML supports <code>&amp;</code> (anchor) and <code>*</code> (alias) for reusing values, reducing duplication.</li>
-          </ul>
-        </article>
-
-        <article class="guide-article">
-          <h2>YAML Validation Rules</h2>
-          <ul>
-            <li><strong>Indentation must use spaces:</strong> Tabs are not allowed. Use 2 or 4 spaces consistently.</li>
-            <li><strong>Colons need a space:</strong> <code>key: value</code> is valid, <code>key:value</code> is not.</li>
-            <li><strong>Special characters need quoting:</strong> Values starting with <code>*</code>, <code>&</code>, <code>{</code>, <code>[</code>, <code>%</code>, <code>@</code>, or <code>`</code> must be quoted.</li>
-            <li><strong>Consistent indentation:</strong> All items at the same level must use the same number of spaces.</li>
-            <li><strong>No duplicate keys:</strong> Keys within the same mapping must be unique.</li>
-            <li><strong>Multi-document separator:</strong> Use <code>---</code> to separate multiple documents in one file.</li>
-          </ul>
-        </article>
-
-        <article class="guide-article">
-          <h2>Using This YAML Validator</h2>
-          <p>This tool helps you <strong>validate YAML online</strong> quickly and accurately:</p>
-          <ul>
-            <li><strong>Validate:</strong> Checks if your YAML is syntactically correct and shows detailed error information if not.</li>
-            <li><strong>Format:</strong> Validates and then pretty-prints your YAML with consistent 2-space indentation.</li>
-            <li><strong>YAML → JSON:</strong> Converts your YAML to equivalent JSON format, useful for APIs and debugging. If you edit the result by hand, check it with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>.</li>
-            <li><strong>Copy:</strong> Copies the current output content to your clipboard.</li>
-            <li><strong>Clear:</strong> Clears the input area to start fresh.</li>
-          </ul>
-          <p>When an error is found, you'll see the exact line and column number, plus a description of what went wrong. This makes debugging malformed YAML much easier than reading raw parser errors.</p>
-        </article>
-
+  <section class="reference-section">
+    <h2 class="tw-section-title"><i class="fas fa-book" aria-hidden="true"></i> YAML Quick Reference</h2>
+    <div class="reference-grid">
+      <div class="reference-card">
+        <h4>Data Types</h4>
+        <table>
+          <tr><td><code>string</code></td><td>hello or "hello"</td></tr>
+          <tr><td><code>number</code></td><td>42, 3.14, -17</td></tr>
+          <tr><td><code>boolean</code></td><td>true, false, yes, no</td></tr>
+          <tr><td><code>null</code></td><td>null, ~, or empty</td></tr>
+          <tr><td><code>list</code></td><td>- item1<br>- item2</td></tr>
+          <tr><td><code>map</code></td><td>key: value</td></tr>
+        </table>
       </div>
-    </section>
+      <div class="reference-card">
+        <h4>Common Mistakes</h4>
+        <table>
+          <tr><td class="invalid">key:value</td><td>Add space &rarr; key: value</td></tr>
+          <tr><td class="invalid">Tab indentation</td><td>Use spaces only</td></tr>
+          <tr><td class="invalid">- item<br>&nbsp;&nbsp;-item</td><td>Consistent indentation</td></tr>
+          <tr><td class="invalid">key: {a:1}</td><td>key: {a: 1} (add space)</td></tr>
+          <tr><td class="invalid">name: *special</td><td>name: "*special" (quote it)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
 
-    {% include ads/tool-dokira.html %}
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> YAML Syntax Guide</h2>
+    <div class="syntax-guide-content">
 
-    <section class="faq-section">
-      <h2><i class="fas fa-question-circle"></i> YAML Validator FAQ</h2>
-
-      <div class="faq-item">
+      <article class="guide-article">
         <h3>What is YAML?</h3>
-        <p><strong>YAML (YAML Ain't Markup Language)</strong> is a human-friendly data serialization format. It uses indentation for structure and is widely used for configuration files in tools like Kubernetes, Docker Compose, Ansible, GitHub Actions, and many more.</p>
-      </div>
+        <p><strong>YAML (YAML Ain't Markup Language)</strong> is a human-friendly data serialization format designed for configuration files. It uses indentation instead of braces and is common in Kubernetes, Docker Compose, Ansible, and GitHub Actions.</p>
+      </article>
 
-      <div class="faq-item">
-        <h3>How do I validate YAML online?</h3>
-        <p>Paste your YAML data into the input area above and click the <strong>Validate</strong> button. The tool will instantly check your YAML syntax and show either a success message or a detailed error with the exact line and column number where the problem occurred.</p>
-      </div>
+      <article class="guide-article">
+        <h3>YAML Structure</h3>
+        <p>YAML has scalars (strings, numbers, booleans), sequences (lists with <code>-</code>), and mappings (<code>key: value</code>). Use spaces only for indentation and keep each level consistent.</p>
+      </article>
 
-      <div class="faq-item">
-        <h3>What makes YAML invalid?</h3>
-        <p>Common YAML errors include: using tabs instead of spaces for indentation, inconsistent indentation levels, missing space after colons, unquoted special characters, duplicate keys, and malformed multi-line strings.</p>
-      </div>
+      <article class="guide-article">
+        <h3>YAML vs JSON</h3>
+        <p>Valid JSON is valid YAML. YAML adds comments (<code>#</code>), multi-line blocks (<code>|</code> and <code>&gt;</code>), and anchors. JSON is stricter but more widely supported in APIs.</p>
+      </article>
 
-      <div class="faq-item">
-        <h3>Is my data safe when using this YAML validator?</h3>
-        <p>Yes, completely safe. This YAML validator runs entirely in your browser using JavaScript. Your data is never sent to any server. All processing happens locally on your device.</p>
-      </div>
+      <article class="guide-article">
+        <h3>Validation rules</h3>
+        <ul>
+          <li><strong>Spaces, not tabs</strong> for indentation</li>
+          <li><strong>Colon plus space</strong> after keys: <code>key: value</code></li>
+          <li><strong>Quote</strong> values that start with <code>*</code>, <code>&amp;</code>, or other special characters</li>
+          <li><strong>Separate documents</strong> with <code>---</code> when needed</li>
+        </ul>
+      </article>
 
-      <div class="faq-item">
-        <h3>Can I convert YAML to JSON?</h3>
-        <p>Yes! Click the <strong>YAML → JSON</strong> button to convert your YAML data to JSON format instantly. This is useful when you need to use YAML configuration data in JSON-only systems or when debugging complex structures.</p>
-      </div>
+      <article class="guide-article">
+        <h3>Using this tool</h3>
+        <ul>
+          <li><strong>Validate</strong> checks syntax and shows formatted YAML when valid</li>
+          <li><strong>Format</strong> pretty-prints with 2-space indentation</li>
+          <li><strong>YAML &rarr; JSON</strong> converts for APIs and debugging. Hand-edited JSON can be checked with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>.</li>
+        </ul>
+      </article>
 
-      <div class="faq-item">
-        <h3>What is the difference between YAML and JSON?</h3>
-        <p>YAML uses indentation for structure while JSON uses braces and brackets. YAML supports <strong>comments</strong> (with #), multi-line strings, and anchors/aliases. JSON is stricter but more widely supported. YAML is a superset of JSON, so every valid JSON is also valid YAML.</p>
-      </div>
+      <article class="guide-article">
+        <h3>Related tools</h3>
+        <p>Compare payloads with the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>, validate <a href="{{ '/tools/toml-validator/' | relative_url }}">TOML</a>, or read the <a href="{{ '/configuration-file-formats-comparison/' | relative_url }}">configuration formats comparison</a>.</p>
+      </article>
 
-      <div class="faq-item">
-        <h3>Does YAML support comments?</h3>
-        <p>Yes! YAML supports single-line comments using the <code>#</code> symbol. Everything after a <code>#</code> on a line is treated as a comment. This is one of the key advantages of YAML over JSON for configuration files.</p>
-      </div>
+    </div>
+  </section>
 
-      <div class="faq-item">
-        <h3>Can I validate Kubernetes YAML files?</h3>
-        <p>Yes, this tool validates the YAML syntax of any Kubernetes manifest including Deployments, Services, ConfigMaps, Pods, Ingresses, and all other Kubernetes resources. It checks YAML syntax correctness. For Kubernetes-specific schema validation, use <code>kubectl --dry-run</code>.</p>
-      </div>
-    </section>
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
-  </div>
-</div>
+    <details class="faq-item" open>
+      <summary><h3>What is YAML?</h3></summary>
+      <p><strong>YAML (YAML Ain't Markup Language)</strong> is a human-friendly data serialization format. It uses indentation for structure and is widely used for configuration files in Kubernetes, Docker Compose, Ansible, GitHub Actions, and many more.</p>
+    </details>
 
+    <details class="faq-item">
+      <summary><h3>How do I validate YAML online?</h3></summary>
+      <p>Paste your YAML into the input area and click <strong>Validate</strong>. You get either a success status or an error with the line and column where parsing failed.</p>
+    </details>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" integrity="sha512-CSBhVREyzHAjAFfBlIBakjoRUKp5h7VSweP0InR/pAJyptH7peuhCsqAI/snV+TwZmXZqoUklpXp6R6wMnYf5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="{{ '/assets/js/yaml-validator.js' | relative_url }}"></script>
-</div>
-{% include tool-sidebar-ad.html %}
+    <details class="faq-item">
+      <summary><h3>What makes YAML invalid?</h3></summary>
+      <p>Common issues include tabs instead of spaces, inconsistent indentation, missing space after colons, unquoted special characters, duplicate keys, and broken multi-line strings.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Is my data safe?</h3></summary>
+      <p>Yes. Validation and formatting run entirely in your browser. Your YAML is not uploaded to a server. The page loads ads and analytics separately from your editor content.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can I convert YAML to JSON?</h3></summary>
+      <p>Click <strong>YAML &rarr; JSON</strong> to convert valid YAML to indented JSON in the output panel, then copy it.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>YAML vs JSON?</h3></summary>
+      <p>YAML uses indentation and supports comments. JSON uses braces and is stricter but ubiquitous in APIs. Every valid JSON document is also valid YAML.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does YAML support comments?</h3></summary>
+      <p>Yes. Lines starting with <code>#</code> or inline <code>#</code> after a value are comments. JSON does not support comments.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Kubernetes YAML files?</h3></summary>
+      <p>This tool checks YAML syntax for any Kubernetes manifest. It does not validate Kubernetes API schema; use <code>kubectl --dry-run=client</code> for that.</p>
+    </details>
+  </section>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" integrity="sha512-CSBhVREyzHAjAFfBlIBakjoRUKp5h7VSweP0InR/pAJyptH7peuhCsqAI/snV+TwZmXZqoUklpXp6R6wMnYf5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="{{ '/assets/js/yaml-validator.js' | relative_url }}"></script>
 </div>

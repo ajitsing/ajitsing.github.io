@@ -282,10 +282,10 @@
       'NOT IN', 'NOT EXISTS', 'NOT BETWEEN', 'NOT LIKE'
     ];
 
-    // Merge multi-word keywords
+    // Merge multi-word keywords (also from bare words like ORDER + BY)
     const merged = [];
     for (let i = 0; i < tokens.length; i++) {
-      if (tokens[i].type === 'keyword') {
+      if (tokens[i].type === 'keyword' || tokens[i].type === 'word') {
         let matched = false;
         // Try 4-word, then 3-word, then 2-word combinations
         for (let len = 4; len >= 2; len--) {
@@ -302,7 +302,8 @@
             if (valid) {
               const comboStr = combo.join(' ');
               if (multiWordKeywords.includes(comboStr)) {
-                merged.push({ type: 'keyword', value: combo.join(' '), upper: comboStr });
+                const original = tokens.slice(i, i + len).map(t => t.value).join(' ');
+                merged.push({ type: 'keyword', value: original, upper: comboStr });
                 i += len - 1;
                 matched = true;
                 break;
@@ -348,7 +349,7 @@
       if (token.type === 'keyword') {
         const kw = tokenUpper;
 
-        // Major clause keywords get newline
+        // Major clause keywords get newline (always left-aligned at top level)
         if (['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'ORDER BY', 'HAVING',
           'LIMIT', 'OFFSET', 'UNION', 'UNION ALL', 'INTERSECT', 'EXCEPT',
           'INSERT INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE FROM',
@@ -357,13 +358,7 @@
           'WITH', 'RETURNING', 'FETCH', 'MERGE', 'INTO'
         ].includes(kw) && parenDepth === 0) {
 
-          // Top-level keywords at indent 0
-          if (['SELECT', 'INSERT INTO', 'UPDATE', 'DELETE FROM', 'CREATE TABLE',
-            'ALTER TABLE', 'DROP TABLE', 'CREATE INDEX', 'CREATE VIEW',
-            'CREATE DATABASE', 'DROP DATABASE', 'TRUNCATE TABLE',
-            'WITH', 'MERGE'].includes(kw)) {
-            currentIndent = 0;
-          }
+          currentIndent = 0;
 
           if (kw === 'SELECT') afterSelect = true;
           else afterSelect = false;
@@ -849,12 +844,22 @@
     const container = document.getElementById(containerId);
     if (!container) return;
     const lines = text.split('\n');
-    container.innerHTML = lines.map((_, i) => `<span>${i + 1}</span>`).join('\n');
+    if (lines.length === 0 || (lines.length === 1 && lines[0] === '')) {
+      container.innerHTML = '<span class="line-number">1</span>';
+      return;
+    }
+    container.innerHTML = lines.map((_, i) => `<span class="line-number">${i + 1}</span>`).join('');
   }
 
   // =========================================================================
   // UI Controller
   // =========================================================================
+
+  const MOBILE_QUERY = '(max-width: 767px)';
+
+  function isMobile() {
+    return window.matchMedia && window.matchMedia(MOBILE_QUERY).matches;
+  }
 
   function init() {
     const sqlInput = document.getElementById('sql-input');
@@ -863,18 +868,43 @@
     const minifyBtn = document.getElementById('minify-btn');
     const copyBtn = document.getElementById('copy-btn');
     const clearBtn = document.getElementById('clear-btn');
+    const sampleBtn = document.getElementById('sample-btn');
     const indentSelect = document.getElementById('indent-select');
     const uppercaseToggle = document.getElementById('uppercase-toggle');
     const charCount = document.getElementById('char-count');
-    const resultSection = document.getElementById('result-section');
-    const resultCard = document.getElementById('result-card');
-    const resultIcon = document.getElementById('result-icon');
-    const resultMessage = document.getElementById('result-message');
+    const resultStatus = document.getElementById('result-status');
     const inputLineNumbers = document.getElementById('input-line-numbers');
     const outputLineNumbers = document.getElementById('output-line-numbers');
+    const tabInput = document.getElementById('tab-input');
+    const tabOutput = document.getElementById('tab-output');
+    const inputPanel = document.getElementById('input-panel');
+    const outputPanel = document.getElementById('output-panel');
 
     // Track current formatted SQL for copy
     let currentFormattedSQL = '';
+    let lastStatusWasOk = false;
+
+    function setStatus(kind, text, title) {
+      if (!resultStatus) return;
+      resultStatus.className = 'tw-status tw-status--' + kind;
+      resultStatus.textContent = text;
+      resultStatus.title = title || text;
+      lastStatusWasOk = kind === 'ok';
+    }
+
+    function setTab(which) {
+      const input = which === 'input';
+      if (tabInput) {
+        tabInput.classList.toggle('is-active', input);
+        tabInput.setAttribute('aria-selected', input ? 'true' : 'false');
+      }
+      if (tabOutput) {
+        tabOutput.classList.toggle('is-active', !input);
+        tabOutput.setAttribute('aria-selected', input ? 'false' : 'true');
+      }
+      if (inputPanel) inputPanel.classList.toggle('is-active', input);
+      if (outputPanel) outputPanel.classList.toggle('is-active', !input);
+    }
 
     // Update line numbers on input
     function updateInputLineNumbers() {
@@ -903,8 +933,9 @@
     sqlInput.addEventListener('input', function () {
       updateInputLineNumbers();
       updateCharCount();
-      // Hide result when input changes
-      if (resultSection) resultSection.classList.add('hidden');
+      if (lastStatusWasOk || (resultStatus && resultStatus.classList.contains('tw-status--error'))) {
+        setStatus('idle', sqlInput.value.trim() ? 'Edited. Press Format or Minify' : 'Paste SQL to format');
+      }
     });
 
     // Tab key support
@@ -932,20 +963,23 @@
       }
     }
 
-    function showResult(type, message) {
-      if (!resultSection || !resultCard) return;
-      resultSection.classList.remove('hidden');
-      resultCard.className = 'result-card ' + type;
-      resultIcon.innerHTML = type === 'success'
-        ? '<i class="fas fa-check-circle"></i>'
-        : '<i class="fas fa-exclamation-triangle"></i>';
-      resultMessage.textContent = message;
+    function resetCopyBtn() {
+      if (!copyBtn) return;
+      copyBtn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span>';
+      copyBtn.classList.remove('copied');
+    }
+
+    function markCopied() {
+      if (!copyBtn) return;
+      copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i><span>Copied</span>';
+      copyBtn.classList.add('copied');
+      setTimeout(resetCopyBtn, 2000);
     }
 
     function doFormat() {
       const sql = sqlInput.value.trim();
       if (!sql) {
-        showResult('error', 'Please enter SQL to format');
+        setStatus('error', 'Paste SQL to format');
         trackEvent('format_empty');
         return;
       }
@@ -958,10 +992,12 @@
         currentFormattedSQL = formatted;
         sqlOutput.innerHTML = highlightSQL(formatted);
         updateOutputLineNumbers(formatted);
-        showResult('success', 'SQL formatted successfully');
+        const lines = formatted.split('\n').length;
+        setStatus('ok', 'Formatted · ' + lines + ' line' + (lines === 1 ? '' : 's'));
+        if (isMobile()) setTab('output');
         trackEvent('format_sql', { chars: sql.length, indent: indentSize, uppercase: uppercaseKeywords });
       } catch (e) {
-        showResult('error', 'Error formatting SQL: ' + e.message);
+        setStatus('error', 'Error formatting SQL: ' + e.message);
         trackEvent('format_error', { error: e.message });
       }
     }
@@ -969,7 +1005,7 @@
     function doMinify() {
       const sql = sqlInput.value.trim();
       if (!sql) {
-        showResult('error', 'Please enter SQL to minify');
+        setStatus('error', 'Paste SQL to minify');
         trackEvent('minify_empty');
         return;
       }
@@ -979,10 +1015,11 @@
         currentFormattedSQL = minified;
         sqlOutput.innerHTML = highlightSQL(minified);
         updateOutputLineNumbers(minified);
-        showResult('success', 'SQL minified successfully (' + minified.length + ' chars)');
+        setStatus('ok', 'Minified · ' + minified.length + ' chars');
+        if (isMobile()) setTab('output');
         trackEvent('minify_sql', { original: sql.length, minified: minified.length });
       } catch (e) {
-        showResult('error', 'Error minifying SQL: ' + e.message);
+        setStatus('error', 'Error minifying SQL: ' + e.message);
         trackEvent('minify_error', { error: e.message });
       }
     }
@@ -990,32 +1027,21 @@
     function doCopy() {
       const textToCopy = currentFormattedSQL || sqlInput.value;
       if (!textToCopy.trim()) {
-        showResult('error', 'Nothing to copy');
+        setStatus('error', 'Nothing to copy');
         return;
       }
 
       navigator.clipboard.writeText(textToCopy).then(() => {
-        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-        copyBtn.classList.add('copied');
+        markCopied();
         trackEvent('copy_sql', { chars: textToCopy.length });
-        setTimeout(() => {
-          copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
-          copyBtn.classList.remove('copied');
-        }, 2000);
       }).catch(() => {
-        // Fallback
         const textarea = document.createElement('textarea');
         textarea.value = textToCopy;
         document.body.appendChild(textarea);
         textarea.select();
         document.execCommand('copy');
         document.body.removeChild(textarea);
-        copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-        copyBtn.classList.add('copied');
-        setTimeout(() => {
-          copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
-          copyBtn.classList.remove('copied');
-        }, 2000);
+        markCopied();
       });
     }
 
@@ -1025,10 +1051,24 @@
       currentFormattedSQL = '';
       updateInputLineNumbers();
       updateOutputLineNumbers('');
-      if (resultSection) resultSection.classList.add('hidden');
+      setStatus('idle', 'Paste SQL to format');
       updateCharCount();
+      setTab('input');
       sqlInput.focus();
       trackEvent('clear_sql');
+    }
+
+    function loadSample() {
+      const first = document.querySelector('.example-row[data-sql]');
+      if (!first) return;
+      const sql = first.getAttribute('data-sql');
+      if (!sql) return;
+      sqlInput.value = sql;
+      updateInputLineNumbers();
+      updateCharCount();
+      doFormat();
+      if (isMobile()) setTab('output');
+      trackEvent('sample_sql');
     }
 
     // Event listeners
@@ -1036,6 +1076,19 @@
     if (minifyBtn) minifyBtn.addEventListener('click', doMinify);
     if (copyBtn) copyBtn.addEventListener('click', doCopy);
     if (clearBtn) clearBtn.addEventListener('click', doClear);
+    if (sampleBtn) sampleBtn.addEventListener('click', loadSample);
+    if (indentSelect) {
+      indentSelect.addEventListener('change', function () {
+        if (currentFormattedSQL && sqlInput.value.trim()) doFormat();
+      });
+    }
+    if (uppercaseToggle) {
+      uppercaseToggle.addEventListener('change', function () {
+        if (currentFormattedSQL && sqlInput.value.trim()) doFormat();
+      });
+    }
+    if (tabInput) tabInput.addEventListener('click', function () { setTab('input'); });
+    if (tabOutput) tabOutput.addEventListener('click', function () { setTab('output'); });
 
     // Example queries
     document.querySelectorAll('.example-row[data-sql]').forEach(row => {
@@ -1046,8 +1099,8 @@
           updateInputLineNumbers();
           updateCharCount();
           doFormat();
-          // Scroll to top
-          document.querySelector('.sql-formatter-main').scrollIntoView({ behavior: 'smooth' });
+          const workbench = document.getElementById('sql-workbench');
+          if (workbench) workbench.scrollIntoView({ behavior: 'smooth' });
           trackEvent('example_click', { example: sql.substring(0, 50) });
         }
       });
@@ -1129,8 +1182,10 @@
       document.addEventListener('touchend', onMouseUp);
     })();
 
-    // Initialize
+    setTab('input');
+    setStatus('idle', 'Paste SQL to format');
     updateInputLineNumbers();
+    updateOutputLineNumbers('');
     updateCharCount();
   }
 

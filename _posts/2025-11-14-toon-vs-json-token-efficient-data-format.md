@@ -406,6 +406,8 @@ Implementation took 2 days. No changes to algorithms or business logic.
 
 ### 1. Validate Before Converting
 
+Start with JSON that parses. If a payload fails, the [JSON validator](/tools/json-validator/) shows the line and column of the error. Then check that the data is uniform enough for TOON to help:
+
 ```javascript
 function shouldUseToon(data) {
   if (!Array.isArray(data) || data.length < 10) {

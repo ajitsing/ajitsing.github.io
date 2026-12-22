@@ -884,66 +884,8 @@ body.resizing * {
   margin-bottom: 32px;
 }
 
-.reference-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.reference-card {
-  padding: 16px 20px;
-  background: #fffdf9;
-  border: 1px solid #e7e0d5;
-  border-radius: 10px;
-}
-
-.reference-card h3 {
-  margin: 0 0 12px;
-  padding-bottom: 8px;
-  font-family: var(--jv-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #78716c;
-  border-bottom: 1px solid #e7e0d5;
-}
-
-.reference-card table {
-  display: table;
-  width: 100%;
-  font-size: 0.85rem;
-  border-collapse: collapse;
-  background: transparent;
-}
-
-.reference-card tr,
-.reference-card td {
-  border: none;
-  background: transparent;
-}
-
-.reference-card td {
-  padding: 5px 0;
-  color: #44403c;
-}
-
-.reference-card td:first-child {
-  width: 40%;
-}
-
-.reference-card td:last-child {
-  font-size: 0.8rem;
-  color: #78716c;
-}
-
-.reference-card td.invalid {
-  font-family: var(--jv-mono);
-  color: #dc2626;
-  text-decoration: line-through;
-}
-
-.reference-card code,
+.jv-errors code,
+.jv-section-lead code,
 .guide-article code,
 .faq-item code {
   padding: 2px 6px;
@@ -952,6 +894,59 @@ body.resizing * {
   color: #fef3c7;
   background: #292524;
   border-radius: 4px;
+}
+
+.jv-section-lead {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #57534e;
+}
+
+.jv-errors {
+  overflow-x: auto;
+  background: #fffdf9;
+  border: 1px solid #e7e0d5;
+  border-radius: 10px;
+}
+
+.jv-errors table {
+  display: table;
+  width: 100%;
+  min-width: 760px;
+  margin: 0;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.jv-errors tr {
+  background: transparent;
+  border: none;
+}
+
+.jv-errors th,
+.jv-errors td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  color: #44403c;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f0e9de;
+}
+
+.jv-errors th {
+  font-weight: 700;
+  color: #57534e;
+}
+
+.jv-errors tr:last-child td {
+  border-bottom: none;
+}
+
+.jv-errors td:first-child {
+  white-space: nowrap;
 }
 
 .syntax-guide-section {
@@ -971,7 +966,7 @@ body.resizing * {
   border-radius: 10px;
 }
 
-.guide-article h2 {
+.guide-article h3 {
   margin: 0 0 10px;
   font-family: var(--jv-sans);
   font-size: 1.05rem;
@@ -1204,10 +1199,6 @@ body.resizing * {
 
   .panel-resizer {
     display: none;
-  }
-
-  .reference-grid {
-    grid-template-columns: 1fr;
   }
 
   .guide-article {

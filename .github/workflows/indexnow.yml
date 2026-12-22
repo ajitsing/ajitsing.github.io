@@ -48,14 +48,14 @@ jobs:
               echo "Last indexed commit: $LAST_COMMIT"
               # Verify commit exists in history
               if git rev-parse --verify "$LAST_COMMIT^{commit}" >/dev/null 2>&1; then
-                CHANGED_FILES=$(git diff --name-only "$LAST_COMMIT" HEAD -- '_posts/*.md' '_explainers/*.md' 2>/dev/null || echo "")
+                CHANGED_FILES=$(git diff --name-only "$LAST_COMMIT" HEAD -- '_posts/*.md' '_explainers/*.md' 'tools/*index.html' 2>/dev/null || echo "")
               else
                 echo "Cached commit not in history, falling back to HEAD~1"
-                CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD -- '_posts/*.md' '_explainers/*.md' 2>/dev/null || echo "")
+                CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD -- '_posts/*.md' '_explainers/*.md' 'tools/*index.html' 2>/dev/null || echo "")
               fi
             else
               echo "No cached commit found, using HEAD~1"
-              CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD -- '_posts/*.md' '_explainers/*.md' 2>/dev/null || echo "")
+              CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD -- '_posts/*.md' '_explainers/*.md' 'tools/*index.html' 2>/dev/null || echo "")
             fi
             
             if [ -z "$CHANGED_FILES" ]; then

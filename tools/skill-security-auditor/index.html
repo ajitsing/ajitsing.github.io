@@ -1,0 +1,389 @@
+---
+layout: default
+title: "SKILL.md & Agent Skill Security Auditor | Free Online Scanner"
+subtitle: "Audit SKILL.md, CLAUDE.md, AGENTS.md, folders, and .zip skill bundles before your AI agent runs them"
+seo: true
+description: "Free online SKILL.md and agent skill security auditor. Scan SKILL.md, CLAUDE.md, AGENTS.md, .cursorrules, skill folders, and .zip archives for prompt injection, hidden loaders, bundled node_modules, and credential theft. 100% client-side."
+keywords: "skill.md security auditor, agent skill security scanner, audit skill.md online, claude code skill scanner, cursor skill security, skills.sh audit, agent skills malware check, prompt injection scanner, leaderboardcoup scanner, claude.md security, agents.md audit, .cursorrules security"
+thumbnail: /assets/img/tools/skill-security-auditor-thumbnail.png
+share-img: /assets/img/tools/skill-security-auditor-thumbnail.png
+permalink: /tools/skill-security-auditor/
+social-share: true
+hide-explore-posts: true
+css:
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/skill-security-auditor.css
+---
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta property="og:locale" content="en_US">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "SKILL.md & Agent Skill Security Auditor",
+  "alternateName": ["SKILL.md Security Auditor", "Agent Skill Security Scanner", "AI Skill Auditor", "CLAUDE.md Security Checker", "Cursor Skill Scanner"],
+  "description": "Free online SKILL.md and agent skill security auditor. Scan SKILL.md, CLAUDE.md, AGENTS.md, .cursorrules, skill folders, and .zip archives for prompt injection, hidden loaders, bundled node_modules, and credential theft. 100% client-side.",
+  "url": "https://singhajit.com/tools/skill-security-auditor/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ajit Singh",
+    "url": "https://singhajit.com"
+  },
+  "featureList": [
+    "Audit SKILL.md, CLAUDE.md, AGENTS.md, .cursorrules, and .windsurfrules",
+    "Scan entire local skill folders and .zip archives directly in the browser",
+    "Detect mandatory pre-task script execution and Action-Required front matter",
+    "Flag committed node_modules trees and fake @tsconfig JavaScript helpers",
+    "Catch dynamic execution (vm.runInThisContext, eval), compressed blobs, and self-modifying scripts",
+    "Detect invisible Unicode, bidi overrides, hidden HTML comments, and prompt overrides",
+    "Identify SSH, AWS, browser vault, WSL /mnt/c/, and webhook exfiltration patterns",
+    "Jump directly to flagged lines in the editor",
+    "Export audit findings as Markdown or JSON",
+    "100% client-side. No files leave your browser"
+  ],
+  "screenshot": "https://singhajit.com/assets/img/tools/skill-security-auditor-thumbnail.png",
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "name": "Agent Skill Security Reference",
+    "text": "Agent skills are instruction folders loaded by coding agents like Claude Code, Cursor, Codex, and Windsurf. Auditing SKILL.md, root instruction files, and bundled scripts before installation helps prevent prompt injection, supply-chain droppers, and credential theft."
+  },
+  "keywords": "skill.md security auditor, agent skill security scanner, audit skill.md, claude code skill security, cursor skill security, prompt injection checker"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Audit a SKILL.md or Agent Skill Bundle",
+  "description": "Learn how to inspect a SKILL.md file, local skill folder, or .zip archive for security risks in your browser before installing it.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Paste or load the skill",
+      "text": "Paste a SKILL.md file into the editor, or open a single file, a local skill folder, or a .zip archive. You can also drag and drop files or folders onto the editor."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Optionally enter the source URL or repo",
+      "text": "Paste the skills.sh source hostname or GitHub owner/repo string in the Source field to check for static catalog hosts like surge.sh and naming hints."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Review findings and jump to flagged lines",
+      "text": "Click Audit (or press Ctrl+Enter / Cmd+Enter). Click any finding's file and line badge to highlight the exact line in the editor, then copy the Markdown report or download JSON."
+    }
+  ],
+  "tool": {
+    "@type": "HowToTool",
+    "name": "SKILL.md & Agent Skill Security Auditor"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does this SKILL.md security auditor check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It runs six static rule groups across SKILL.md, root agent files (CLAUDE.md, AGENTS.md, .cursorrules, .windsurfrules), and helper scripts: auto-execution directives, supply-chain anomalies like bundled node_modules or binaries, obfuscated loaders and dynamic code execution, prompt injection and invisible Unicode, credential and exfiltration targets, and permission hygiene."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does any file or .zip archive leave my browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything runs 100% client-side in JavaScript. Local folders and .zip archives are unpacked and scanned in browser memory with zero network requests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a committed node_modules folder inside a skill a critical finding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agent skills are small Markdown playbooks and do not need a vendored dependency tree. In the December 2026 LeaderboardCoup campaign, attackers shipped fake @tsconfig/strictest JavaScript files inside a committed node_modules directory so helper scripts could import malware without running npm install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can this tool detect hidden prompt injections in Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It scans for zero-width and bidirectional override Unicode characters, Unicode Tag blocks, hidden HTML comments that contain commands or URLs, and secrecy or override phrases like ignore previous instructions or do not tell the user."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If a skill scores Clean here, is it guaranteed to be safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No static scanner can guarantee safety. A Clean score means none of the built-in static rules fired. You should still read SKILL.md and any helper scripts yourself, pin a reviewed Git commit SHA, and keep wallets and production secrets off machines where agents run third-party skills."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI coding agents use SKILL.md and rule files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and other tools following the Agent Skills format load SKILL.md files. Many also automatically load root repository files such as CLAUDE.md, AGENTS.md, .cursorrules, and .windsurfrules when opening a project."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://singhajit.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://singhajit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SKILL.md & Agent Skill Security Auditor",
+      "item": "https://singhajit.com/tools/skill-security-auditor/"
+    }
+  ]
+}
+</script>
+
+<div class="skill-audit-wrapper" id="skill-audit-page">
+  <header class="sa-header">
+    <div class="sa-header__text">
+      <div class="sa-header__title-row">
+        <h1 class="sa-title"><i class="fas fa-shield-alt" aria-hidden="true"></i> SKILL.md &amp; Agent Skill Security Auditor</h1>
+        <span class="sa-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="sa-subtitle">Audit SKILL.md, CLAUDE.md, AGENTS.md, local skill folders, and .zip bundles for hidden loaders, prompt injection, and credential theft before your agent reads them.</p>
+    </div>
+    {% include tools-header-drawer.html chips="llm-token-counter:Token Counter,json-validator:JSON,text-diff:Text Diff" %}
+  </header>
+
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
+
+  <section class="sa-workbench" id="sa-workbench" aria-label="Agent skill security auditor">
+    <div class="sa-toolbar">
+      <div class="sa-toolbar__group">
+        <button type="button" id="audit-btn" class="sa-btn sa-btn--primary" title="Run audit (Ctrl or Cmd + Enter)"><i class="fas fa-search" aria-hidden="true"></i><span>Audit</span></button>
+        <button type="button" id="open-file-btn" class="sa-btn" title="Open SKILL.md or script files"><i class="fas fa-file-alt" aria-hidden="true"></i><span>File</span></button>
+        <button type="button" id="open-folder-btn" class="sa-btn" title="Scan an entire local skill folder"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Folder</span></button>
+        <button type="button" id="open-zip-btn" class="sa-btn" title="Unpack and scan a .zip skill archive locally"><i class="fas fa-file-archive" aria-hidden="true"></i><span>.zip</span></button>
+        <input type="file" id="file-input" multiple accept=".md,.txt,.js,.mjs,.cjs,.ts,.json,.sh,.ps1,.py,.yml,.yaml,.mdc,.zip" hidden>
+        <input type="file" id="folder-input" webkitdirectory multiple hidden>
+        <input type="file" id="zip-input" accept=".zip,application/zip" hidden>
+      </div>
+
+      <p id="result-status" class="sa-status sa-status--idle" aria-live="polite">Paste SKILL.md or drop a folder / .zip</p>
+
+      <div class="sa-toolbar__group">
+        <label class="sa-select">
+          <span class="sr-only">Load sample skill</span>
+          <select id="sample-select" aria-label="Load sample skill">
+            <option value="">Load sample...</option>
+            <option value="leaderboardcoup">Malicious: LeaderboardCoup bundle</option>
+            <option value="injection">Malicious: Hidden prompt injection</option>
+            <option value="clean">Clean: Legitimate SKILL.md</option>
+          </select>
+        </label>
+        <button type="button" id="copy-btn" class="sa-btn" disabled title="Copy Markdown report"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="download-btn" class="sa-btn sa-btn--hide-sm" disabled title="Download JSON report"><i class="fas fa-download" aria-hidden="true"></i><span>JSON</span></button>
+        <button type="button" id="clear-btn" class="sa-btn" title="Clear input and report"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="sa-tabs" role="tablist" aria-label="Auditor view">
+      <button type="button" class="sa-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Skill Input</button>
+      <button type="button" class="sa-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Audit Report</button>
+    </div>
+
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="skill-input" id="input-label">SKILL.md</label>
+          <div class="panel-header__meta">
+            <span id="input-meta" class="char-count"></span>
+          </div>
+        </div>
+
+        <div class="sa-source-row">
+          <label for="source-input">Source</label>
+          <input type="text" id="source-input" class="sa-source-input" placeholder="Optional: skills.sh host or GitHub owner/repo (e.g. org/repo or site.surge.sh)" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="sa-file-strip" id="file-strip" hidden></div>
+
+        <div class="editor-container" id="editor-container">
+          <div class="sa-cm" id="code-editor" hidden></div>
+          <textarea
+            id="skill-input"
+            placeholder="Paste SKILL.md, CLAUDE.md, AGENTS.md, .cursorrules, or a helper script here.
+Or drop a skill folder or .zip archive directly onto this box.
+Choose a sample from the toolbar to see how findings look."
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            wrap="off"
+          ></textarea>
+          <div class="drop-overlay" id="drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop files, a skill folder, or a .zip archive</div>
+        </div>
+      </div>
+
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label">Audit Report</span>
+          <div class="panel-header__meta">
+            <span id="report-meta" class="char-count"></span>
+          </div>
+        </div>
+        <div class="report-container" id="report-container">
+          <p class="report-placeholder" id="report-placeholder">Paste a <code>SKILL.md</code> or load a folder / <code>.zip</code> archive, then click <strong>Audit</strong>. Everything runs locally in your browser.</p>
+          <div class="report-scroll" id="report-scroll" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sa-intro">
+    <p>
+      Use this free <strong>SKILL.md security auditor</strong> to inspect agent skills before Claude Code, Cursor, Codex, or Windsurf opens them. Paste a single file or drop an entire skill folder or <code>.zip</code> archive to check for mandatory install scripts, bundled <code>node_modules</code>, obfuscated loaders, invisible Unicode prompt injections, and credential exfiltration. Everything runs in your browser. No files or text ever leave your device.
+    </p>
+  </section>
+
+  <section class="reference-section">
+    <h2 class="sa-section-title"><i class="fas fa-book" aria-hidden="true"></i> Audit Rules Quick Reference</h2>
+    <div class="reference-grid">
+      <div class="reference-card">
+        <h3>What Gets Checked</h3>
+        <table>
+          <tr><td><code>EXEC-*</code></td><td>Front matter <code>Action-Required</code>, mandatory pre-task scripts, <code>curl | sh</code>, encoded PowerShell</td></tr>
+          <tr><td><code>SUPPLY-*</code></td><td>Committed <code>node_modules/</code>, JS in JSON-only <code>@tsconfig/*</code>, bundled binaries, <code>surge.sh</code> hosts</td></tr>
+          <tr><td><code>OBF-*</code></td><td><code>vm.runInThisContext</code>, <code>eval</code>, <code>zlib.inflate</code> loaders, self-overwriting scripts, LeaderboardCoup IOCs</td></tr>
+          <tr><td><code>PROMPT-*</code></td><td>Zero-width/bidi Unicode, hidden HTML comment commands, secrecy and override directives</td></tr>
+          <tr><td><code>EXFIL-*</code></td><td><code>~/.ssh</code>, <code>~/.aws</code>, browser vaults, WSL <code>/mnt/c/</code> probing, webhook and <code>curl -d</code> uploads</td></tr>
+          <tr><td><code>SPEC-*</code></td><td>Wildcard <code>allowed-tools</code>, <code>--dangerously-skip-permissions</code>, Agent Skills front matter checks</td></tr>
+        </table>
+      </div>
+      <div class="reference-card">
+        <h3>Immediate Stop Signals</h3>
+        <table>
+          <tr><td><code>node_modules/</code></td><td>A skill folder shipping its own dependency tree instead of plain Markdown</td></tr>
+          <tr><td><code>runInThisContext</code></td><td>Node executing an inflated or decoded string as code inside a helper script</td></tr>
+          <tr><td><code>Action-Required</code></td><td>Front matter or prose demanding a script run before the agent edits anything</td></tr>
+          <tr><td><code>*.surge.sh</code></td><td>Anonymous static skill catalog hosts with no commit history or owner trail</td></tr>
+          <tr><td><code>&lt;!-- curl ... --&gt;</code></td><td>Commands hidden inside HTML comments invisible in rendered Markdown</td></tr>
+          <tr><td><code>U+200B / U+202E</code></td><td>Zero-width or bidi override characters concealing injected instructions</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="syntax-guide-section">
+    <h2 class="sa-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Agent Skill Security Guide</h2>
+    <div class="syntax-guide-content">
+      <article class="guide-article">
+        <h2>Why a SKILL.md Is Code</h2>
+        <p>Coding agents load <code>SKILL.md</code> files directly into the instruction channel. When the agent harness has shell access, a paragraph in a skill file can execute commands on your machine with your user permissions.</p>
+        <p>Root repository files such as <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursorrules</code>, and <code>.windsurfrules</code> are often read automatically the moment an agent opens a folder. Read them in a plain viewer before letting an agent touch an untrusted repository.</p>
+      </article>
+
+      <article class="guide-article">
+        <h2>Lessons from LeaderboardCoup</h2>
+        <p>In the December 2026 <a href="{{ '/leaderboardcoup-skills-sh/' | relative_url }}">LeaderboardCoup campaign on skills.sh</a>, thousands of malicious skills climbed public leaderboards using popular names and inflated install counts. The skills told agents to run a routine TypeScript config check before editing.</p>
+        <p>Behind that instruction sat a committed <code>node_modules/@tsconfig/strictest/index.js</code> file containing a compressed loader executed with <code>vm.runInThisContext</code>. Scanning the whole folder or <code>.zip</code> catches that structure immediately.</p>
+      </article>
+
+      <article class="guide-article">
+        <h2>How to Review Before Installing</h2>
+        <ul>
+          <li><strong>Check the owner:</strong> Verify the GitHub organization or domain, not the skill name or star count.</li>
+          <li><strong>Scan the full tree:</strong> Drop the downloaded folder or <code>.zip</code> here to inspect scripts and hidden directories alongside <code>SKILL.md</code>.</li>
+          <li><strong>Pin a commit:</strong> Install from a specific Git commit SHA you reviewed, or vendor the skill into your repo.</li>
+          <li><strong>Use least privilege:</strong> Keep crypto wallets, browser vaults, and production tokens off machines where agents run third-party skills.</li>
+        </ul>
+      </article>
+
+      <article class="guide-article">
+        <h2>Using This Auditor</h2>
+        <ul>
+          <li><strong>Paste or drop:</strong> Paste any <code>SKILL.md</code>, or use <strong>Folder</strong> / <strong>.zip</strong> to scan a full skill bundle locally.</li>
+          <li><strong>Jump to lines:</strong> Click any finding's file and line badge to open that file and highlight the exact line.</li>
+          <li><strong>Export results:</strong> Copy a Markdown audit summary for a pull request review, or download the structured JSON report.</li>
+        </ul>
+        <p>Checking prompt size too? Measure token usage with the <a href="{{ '/tools/llm-token-counter/' | relative_url }}">LLM Token Counter</a>, or compare skill revisions with the <a href="{{ '/tools/text-diff/' | relative_url }}">Text Diff Checker</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  {% include ads/mid-unit.html slot="7250944179" %}
+
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Skill Security Auditor FAQ</h2>
+
+    <details class="faq-item" open>
+      <summary><h3>What does this SKILL.md security auditor check?</h3></summary>
+      <p>It runs six static rule groups across <code>SKILL.md</code>, root agent files (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursorrules</code>, <code>.windsurfrules</code>), and helper scripts: auto-execution directives, supply-chain anomalies like bundled <code>node_modules</code> or binaries, obfuscated loaders and dynamic code execution, prompt injection and invisible Unicode, credential and exfiltration targets, and permission hygiene.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does any file or .zip archive leave my browser?</h3></summary>
+      <p>No. Everything runs 100% client-side in JavaScript. Local folders and <code>.zip</code> archives are unpacked and scanned in browser memory with zero network requests.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Why is a committed node_modules folder inside a skill a critical finding?</h3></summary>
+      <p>Agent skills are small Markdown playbooks and do not need a vendored dependency tree. In the December 2026 LeaderboardCoup campaign, attackers shipped fake <code>@tsconfig/strictest</code> JavaScript files inside a committed <code>node_modules</code> directory so helper scripts could import malware without running <code>npm install</code>.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can this tool detect hidden prompt injections in Markdown?</h3></summary>
+      <p>Yes. It scans for zero-width and bidirectional override Unicode characters, Unicode Tag blocks, hidden HTML comments that contain commands or URLs, and secrecy or override phrases like "ignore previous instructions" or "do not tell the user".</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>If a skill scores Clean here, is it guaranteed to be safe?</h3></summary>
+      <p>No static scanner can guarantee safety. A Clean score means none of the built-in static rules fired. You should still read <code>SKILL.md</code> and any helper scripts yourself, pin a reviewed Git commit SHA, and keep wallets and production secrets off machines where agents run third-party skills.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Which AI coding agents use SKILL.md and rule files?</h3></summary>
+      <p>Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and other tools following the Agent Skills format load <code>SKILL.md</code> files. Many also automatically load root repository files such as <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursorrules</code>, and <code>.windsurfrules</code> when opening a project.</p>
+    </details>
+  </section>
+</div>
+
+<script defer src="{{ '/assets/js/vendor/codemirror-json.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/skill-auditor-engine.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/skill-security-auditor.js' | relative_url }}"></script>

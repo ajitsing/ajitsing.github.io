@@ -42,6 +42,13 @@ llm-token-counter:
   icon: "fas fa-robot"
   category: testers
   keywords: "tiktoken gpt claude llama gemini openai tokens prompt"
+skill-security-auditor:
+  title: "SKILL.md & Agent Skill Security Auditor"
+  description: "Audit SKILL.md, CLAUDE.md, folders, and .zip skill bundles for prompt injection, hidden loaders, and credential theft."
+  link: "/tools/skill-security-auditor/"
+  icon: "fas fa-shield-alt"
+  category: testers
+  keywords: "skill.md agent skill security auditor scanner claude.md cursorrules prompt injection leaderboardcoup"
 uuid-generator:
   title: "UUID Generator and Decoder"
   description: "Generate UUID v4 and v7. Decode existing UUIDs and extract timestamps."

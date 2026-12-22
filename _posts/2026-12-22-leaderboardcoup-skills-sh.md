@@ -227,6 +227,8 @@ This is the same trust problem as [prompt injection](/prompt-injection-explained
 
 Do this before the agent opens the repository. If the repo contains `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, or `.windsurfrules`, opening it in Claude Code, Codex, Cursor, or Windsurf can be the step that runs the script. Read those files in a viewer that will not follow them. A browser's source view, `git show`, or an editor with the agent disabled.
 
+{% include tool-cta.html tool="skill-security-auditor" variant="inline" description="Paste a SKILL.md or drop a skill folder or .zip archive to run these checks locally in your browser." %}
+
 ```mermaid
 flowchart TB
     Start["fa:fa-download A skill you might install"] --> Source{"fa:fa-link Source is a<br/>known owner, not a<br/>new -kit or surge.sh host"}

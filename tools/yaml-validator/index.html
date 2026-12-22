@@ -1,10 +1,9 @@
 ---
 layout: default
-title: "YAML Validator & Formatter | Validate YAML Online Free"
+title: "YAML Validator and Formatter Online"
 subtitle: "Validate, format, and convert YAML instantly"
 seo: true
-description: "Free online YAML validator and formatter. Validate YAML online with detailed error messages showing line and column numbers. Format YAML, convert YAML to JSON instantly. Validate Kubernetes YAML, Docker Compose, GitHub Actions workflows. 100% client-side. Your data never leaves your browser."
-keywords: "yaml validator, validate yaml online, yaml formatter, yaml lint, yaml checker, yaml parser, yaml to json, yaml syntax checker, online yaml validator, free yaml validator, yaml format, yaml pretty print, validate yaml, yaml validation tool, kubernetes yaml validator, docker compose validator, github actions yaml, yaml beautifier, yaml online editor"
+description: "Check YAML syntax and see the line and column of each error. Format YAML or convert it to JSON for Kubernetes, Docker Compose, and GitHub Actions files."
 thumbnail: /assets/img/tools/yaml-validator-thumbnail.png
 share-img: /assets/img/tools/yaml-validator-thumbnail.png
 permalink: /tools/yaml-validator/
@@ -17,153 +16,24 @@ css:
   - /assets/css/tool-workbench.css
   - /assets/css/yaml-validator.css
 ---
-<meta property="og:locale" content="en_US">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "YAML Validator & Formatter",
-  "alternateName": ["YAML Validator", "Validate YAML Online", "YAML Formatter", "YAML Lint", "YAML Checker", "YAML Parser", "Online YAML Validator", "YAML to JSON Converter", "Kubernetes YAML Validator", "YAML Beautifier"],
-  "description": "Free online YAML validator and formatter. Validate YAML online with detailed error messages showing line and column numbers. Format YAML and convert to JSON instantly.",
+  "description": "Check YAML syntax and see the line and column of each error. Format YAML or convert it to JSON for Kubernetes, Docker Compose, and GitHub Actions files.",
   "url": "https://singhajit.com/tools/yaml-validator/",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Any",
+  "inLanguage": "en",
   "dateModified": "2026-12-22",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://singhajit.com/assets/img/tools/yaml-validator-thumbnail.png"
   },
   "author": {
     "@type": "Person",
     "name": "Ajit Singh",
-    "url": "https://singhajit.com"
-  },
-  "featureList": [
-    "Validate YAML syntax instantly",
-    "Format and beautify YAML with proper indentation",
-    "Convert YAML to JSON with one click",
-    "Detailed error messages with line and column numbers",
-    "Copy formatted YAML or JSON to clipboard",
-    "Multi-document YAML support",
-    "100% client-side. No data sent to servers",
-    "Works offline after loading",
-    "Free to use with no signup required"
-  ],
-  "screenshot": "https://singhajit.com/assets/img/tools/yaml-validator-thumbnail.png",
-  "softwareHelp": {
-    "@type": "CreativeWork",
-    "name": "YAML Syntax Reference",
-    "text": "YAML (YAML Ain't Markup Language) is a human-friendly data serialization format. It uses indentation for structure, supports scalars, sequences (lists), and mappings (key-value pairs). Commonly used for Kubernetes manifests, Docker Compose, CI/CD pipelines, and configuration files."
-  },
-  "keywords": "yaml validator, validate yaml online, yaml formatter, yaml lint, yaml checker, yaml parser, yaml to json, kubernetes yaml validator"
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Validate YAML Online",
-  "description": "Learn how to validate and format YAML data using this free online YAML validator tool.",
-  "step": [
-    {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "Paste your YAML data",
-      "text": "Copy your YAML data and paste it into the input area. The validator accepts any YAML including Kubernetes manifests, Docker Compose files, GitHub Actions workflows, and configuration files."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 2,
-      "name": "Click Validate or Format",
-      "text": "Click the Validate button to check if your YAML is valid, or click Format to validate and beautify the YAML with proper indentation. Use YAML → JSON to convert to JSON format."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Review results",
-      "text": "If valid, you'll see a success message and can copy the formatted output. If invalid, you'll see a detailed error message with the exact line and column where the error occurred."
-    }
-  ],
-  "tool": {
-    "@type": "HowToTool",
-    "name": "YAML Validator & Formatter"
+    "url": "https://singhajit.com/aboutme/"
   }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is YAML?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "YAML (YAML Ain't Markup Language) is a human-friendly data serialization format used for configuration files. It uses indentation to represent structure and is commonly used in Kubernetes, Docker Compose, Ansible, GitHub Actions, and many other DevOps tools."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I validate YAML online?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Paste your YAML data into the input area above and click the Validate button. The tool will instantly check your YAML syntax and show either a success message or a detailed error with the exact line and column number where the problem occurred."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What makes YAML invalid?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Common YAML errors include: inconsistent indentation (mixing tabs and spaces), incorrect nesting levels, missing colons after keys, improper use of special characters without quoting, duplicate keys, and malformed multi-line strings."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my data safe when using this YAML validator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, completely safe. This YAML validator runs entirely in your browser using JavaScript. Your data is never sent to any server. All processing happens locally on your device."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I convert YAML to JSON?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes! Click the YAML → JSON button to convert your YAML data to JSON format instantly. This is useful when you need to use YAML data in systems that only accept JSON, or when debugging complex YAML structures."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the difference between YAML and JSON?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "YAML and JSON are both data serialization formats. YAML uses indentation for structure and supports comments, making it more human-readable. JSON uses braces and brackets, is stricter, and is more widely supported by programming languages. YAML is a superset of JSON, meaning valid JSON is also valid YAML."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does YAML support comments?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, YAML supports single-line comments using the hash (#) symbol. Everything after a # on a line is treated as a comment. This is one of the key advantages of YAML over JSON, which does not support comments."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I validate Kubernetes YAML files?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, this tool validates the YAML syntax of Kubernetes manifests including Deployments, Services, ConfigMaps, Pods, and any other Kubernetes resource. While it checks YAML syntax, it does not validate Kubernetes-specific schema rules."
-      }
-    }
-  ]
 }
 </script>
 
@@ -201,7 +71,7 @@ css:
         <h1 class="tw-title"><i class="fas fa-file-alt" aria-hidden="true"></i> YAML Validator &amp; Formatter</h1>
         <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
       </div>
-      <p class="tw-subtitle">Validate YAML with line and column errors, format with consistent indentation, or convert to JSON. Works with Kubernetes, Docker Compose, and CI configs.</p>
+      <p class="tw-subtitle">Check YAML syntax with line and column errors, format it with 2-space indentation, or convert it to JSON.</p>
     </div>
     {% include tools-header-drawer.html chips="json-validator:JSON,toml-validator:TOML,csv-to-json:CSV to JSON" %}
   </header>
@@ -216,7 +86,7 @@ css:
         <button type="button" id="to-json-btn" class="tw-btn tw-btn--primary"><i class="fas fa-exchange-alt" aria-hidden="true"></i><span>YAML &rarr; JSON</span></button>
       </div>
 
-      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste YAML or open a file</button>
+      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste YAML or click Sample</button>
 
       <div class="tw-toolbar__group tw-toolbar__group--end">
         <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
@@ -257,9 +127,7 @@ spec:
             spellcheck="false"
             autocomplete="off"
             autocapitalize="off"
-            wrap="off"
           ></textarea>
-          <div class="drop-overlay" id="drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop your .yaml file</div>
           <button type="button" class="input-error-banner" id="input-error-banner" hidden></button>
         </div>
       </div>
@@ -285,83 +153,65 @@ spec:
   </section>
 
   <section class="tw-intro">
-    <p>
-      Paste YAML to check syntax and see errors with line and column numbers. Format with 2-space indentation, convert to JSON, or copy the result. Parsing runs in your browser for Kubernetes manifests, Docker Compose, GitHub Actions, and other config files.
-    </p>
+    <p>Paste a Kubernetes manifest, Docker Compose file, GitHub Actions workflow, or any other YAML and click <strong>Validate</strong>. If parsing fails, you see the line, the column, and the reason. Files with several documents separated by <code>---</code> work too. Your YAML stays in your browser.</p>
   </section>
 
   {% include ads/tool-square.html slot="7104139288" %}
 
   <section class="reference-section">
-    <h2 class="tw-section-title"><i class="fas fa-book" aria-hidden="true"></i> YAML Quick Reference</h2>
+    <h2 class="tw-section-title"><i class="fas fa-book" aria-hidden="true"></i> YAML quick reference</h2>
     <div class="reference-grid">
       <div class="reference-card">
-        <h4>Data Types</h4>
+        <h3>Data types</h3>
         <table>
           <tr><td><code>string</code></td><td>hello or "hello"</td></tr>
           <tr><td><code>number</code></td><td>42, 3.14, -17</td></tr>
-          <tr><td><code>boolean</code></td><td>true, false, yes, no</td></tr>
+          <tr><td><code>boolean</code></td><td>true, false</td></tr>
           <tr><td><code>null</code></td><td>null, ~, or empty</td></tr>
           <tr><td><code>list</code></td><td>- item1<br>- item2</td></tr>
           <tr><td><code>map</code></td><td>key: value</td></tr>
         </table>
       </div>
       <div class="reference-card">
-        <h4>Common Mistakes</h4>
+        <h3>Common mistakes</h3>
         <table>
-          <tr><td class="invalid">key:value</td><td>Add space &rarr; key: value</td></tr>
+          <tr><td class="invalid">key:value</td><td>Add a space: key: value</td></tr>
           <tr><td class="invalid">Tab indentation</td><td>Use spaces only</td></tr>
-          <tr><td class="invalid">- item<br>&nbsp;&nbsp;-item</td><td>Consistent indentation</td></tr>
-          <tr><td class="invalid">key: {a:1}</td><td>key: {a: 1} (add space)</td></tr>
-          <tr><td class="invalid">name: *special</td><td>name: "*special" (quote it)</td></tr>
+          <tr><td class="invalid">key: {a:1}</td><td>Add a space: key: {a: 1}</td></tr>
+          <tr><td class="invalid">name: *special</td><td>Quote it: name: "*special"</td></tr>
+          <tr><td class="invalid">a: b: c</td><td>Quote it: a: "b: c"</td></tr>
         </table>
       </div>
     </div>
   </section>
 
   <section class="syntax-guide-section">
-    <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> YAML Syntax Guide</h2>
+    <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Fixing YAML errors</h2>
     <div class="syntax-guide-content">
-
       <article class="guide-article">
-        <h3>What is YAML?</h3>
-        <p><strong>YAML (YAML Ain't Markup Language)</strong> is a human-friendly data serialization format designed for configuration files. It uses indentation instead of braces and is common in Kubernetes, Docker Compose, Ansible, and GitHub Actions.</p>
+        <h3>Tabs and indentation</h3>
+        <p>YAML does not allow tabs for indentation. An error such as <code>tab characters must not be used in indentation</code> means a tab got in, often from a paste. Replace it with spaces. Keys at the same level must start in the same column, but the number of spaces per level is up to you.</p>
       </article>
 
       <article class="guide-article">
-        <h3>YAML Structure</h3>
-        <p>YAML has scalars (strings, numbers, booleans), sequences (lists with <code>-</code>), and mappings (<code>key: value</code>). Use spaces only for indentation and keep each level consistent.</p>
+        <h3>Values that need quotes</h3>
+        <p>Quote a value if it contains a colon followed by a space, or starts with <code>*</code>, <code>&amp;</code>, <code>@</code>, <code>%</code>, or a backtick. For example, <code>title: Error: not found</code> fails, while <code>title: "Error: not found"</code> is fine.</p>
       </article>
 
       <article class="guide-article">
-        <h3>YAML vs JSON</h3>
-        <p>Valid JSON is valid YAML. YAML adds comments (<code>#</code>), multi-line blocks (<code>|</code> and <code>&gt;</code>), and anchors. JSON is stricter but more widely supported in APIs.</p>
+        <h3>Valid YAML with the wrong value</h3>
+        <p>Some mistakes pass validation, so check the JSON output when a config behaves oddly:</p><ul><li><code>version: 1.10</code> is the number 1.1. Write <code>"1.10"</code> to keep the text.</li><li><code>country: NO</code> is text in YAML 1.2 but <code>false</code> in YAML 1.1 parsers such as PyYAML. Quote it to be safe.</li><li><code>key:value</code> without a space is one string, not a key and a value.</li></ul>
       </article>
 
       <article class="guide-article">
-        <h3>Validation rules</h3>
-        <ul>
-          <li><strong>Spaces, not tabs</strong> for indentation</li>
-          <li><strong>Colon plus space</strong> after keys: <code>key: value</code></li>
-          <li><strong>Quote</strong> values that start with <code>*</code>, <code>&amp;</code>, or other special characters</li>
-          <li><strong>Separate documents</strong> with <code>---</code> when needed</li>
-        </ul>
-      </article>
-
-      <article class="guide-article">
-        <h3>Using this tool</h3>
-        <ul>
-          <li><strong>Validate</strong> checks syntax and shows formatted YAML when valid</li>
-          <li><strong>Format</strong> pretty-prints with 2-space indentation</li>
-          <li><strong>YAML &rarr; JSON</strong> converts for APIs and debugging. Hand-edited JSON can be checked with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>.</li>
-        </ul>
+        <h3>What Format changes</h3>
+        <p>Format parses the file and writes it again with 2-space indentation. <strong>Comments are removed</strong>, and anchors are expanded into full values. If you need to keep comments, use Validate to find the problem and fix it in your own editor.</p>
       </article>
 
       <article class="guide-article">
         <h3>Related tools</h3>
-        <p>Compare payloads with the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>, validate <a href="{{ '/tools/toml-validator/' | relative_url }}">TOML</a>, or read the <a href="{{ '/configuration-file-formats-comparison/' | relative_url }}">configuration formats comparison</a>.</p>
+        <p>Check converted output with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>, validate Rust and Python project files with the <a href="{{ '/tools/toml-validator/' | relative_url }}">TOML validator</a>, or compare two versions of a config in the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>. If you are still choosing a format, read the <a href="{{ '/configuration-file-formats-comparison/' | relative_url }}">comparison of configuration file formats</a>.</p>
       </article>
-
     </div>
   </section>
 
@@ -369,46 +219,32 @@ spec:
     <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
     <details class="faq-item" open>
-      <summary><h3>What is YAML?</h3></summary>
-      <p><strong>YAML (YAML Ain't Markup Language)</strong> is a human-friendly data serialization format. It uses indentation for structure and is widely used for configuration files in Kubernetes, Docker Compose, Ansible, GitHub Actions, and many more.</p>
+      <summary><h3>Is my YAML uploaded anywhere?</h3></summary>
+      <p>No. Everything runs in your browser and your YAML is not sent to a server. The page itself loads ads and analytics, and the editor is masked in session recordings.</p>
     </details>
 
     <details class="faq-item">
-      <summary><h3>How do I validate YAML online?</h3></summary>
-      <p>Paste your YAML into the input area and click <strong>Validate</strong>. You get either a success status or an error with the line and column where parsing failed.</p>
+      <summary><h3>Can I validate Kubernetes YAML?</h3></summary>
+      <p>Yes, for syntax. This tool does not know the Kubernetes schema, so it will not catch a misspelled field or a wrong <code>apiVersion</code>. For that, run <code>kubectl apply --dry-run=server -f file.yaml</code> against your cluster.</p>
     </details>
 
     <details class="faq-item">
-      <summary><h3>What makes YAML invalid?</h3></summary>
-      <p>Common issues include tabs instead of spaces, inconsistent indentation, missing space after colons, unquoted special characters, duplicate keys, and broken multi-line strings.</p>
+      <summary><h3>Does it support multiple documents in one file?</h3></summary>
+      <p>Yes. Documents separated by <code>---</code> are checked together. When you convert them to JSON, you get an array with one item per document.</p>
     </details>
 
     <details class="faq-item">
-      <summary><h3>Is my data safe?</h3></summary>
-      <p>Yes. Validation and formatting run entirely in your browser. Your YAML is not uploaded to a server. The page loads ads and analytics separately from your editor content.</p>
+      <summary><h3>Why does it report a duplicated mapping key?</h3></summary>
+      <p>The same key appears twice at the same level. Some parsers silently keep the last value, which hides mistakes, so this validator treats it as an error.</p>
     </details>
 
     <details class="faq-item">
-      <summary><h3>Can I convert YAML to JSON?</h3></summary>
-      <p>Click <strong>YAML &rarr; JSON</strong> to convert valid YAML to indented JSON in the output panel, then copy it.</p>
-    </details>
-
-    <details class="faq-item">
-      <summary><h3>YAML vs JSON?</h3></summary>
-      <p>YAML uses indentation and supports comments. JSON uses braces and is stricter but ubiquitous in APIs. Every valid JSON document is also valid YAML.</p>
-    </details>
-
-    <details class="faq-item">
-      <summary><h3>Does YAML support comments?</h3></summary>
-      <p>Yes. Lines starting with <code>#</code> or inline <code>#</code> after a value are comments. JSON does not support comments.</p>
-    </details>
-
-    <details class="faq-item">
-      <summary><h3>Kubernetes YAML files?</h3></summary>
-      <p>This tool checks YAML syntax for any Kubernetes manifest. It does not validate Kubernetes API schema; use <code>kubectl --dry-run=client</code> for that.</p>
+      <summary><h3>Is JSON valid YAML?</h3></summary>
+      <p>In practice, yes. YAML 1.2 was designed so that JSON documents are also valid YAML. The reverse is not true, because JSON has no comments, anchors, or indentation-based structure.</p>
     </details>
   </section>
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" integrity="sha512-CSBhVREyzHAjAFfBlIBakjoRUKp5h7VSweP0InR/pAJyptH7peuhCsqAI/snV+TwZmXZqoUklpXp6R6wMnYf5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script defer src="{{ '/assets/js/yaml-validator.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/tool-wrap-gutter.js' | relative_url }}"></script>
 </div>

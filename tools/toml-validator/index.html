@@ -21,7 +21,7 @@ css:
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "TOML Validator & Formatter",
-  "description": "Free online TOML validator and formatter with line and column errors. Format TOML and convert to JSON in your browser.",
+  "description": "Check TOML syntax with exact line and column errors. Format TOML, convert to JSON, and edit Cargo.toml or pyproject.toml in your browser. Free and private.",
   "url": "https://singhajit.com/tools/toml-validator/",
   "inLanguage": "en",
   "dateModified": "2026-12-22",
@@ -59,39 +59,6 @@ css:
       "position": 3,
       "name": "TOML Validator & Formatter",
       "item": "https://singhajit.com/tools/toml-validator/"
-    }
-  ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is TOML?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TOML (Tom's Obvious Minimal Language) is a minimal configuration file format designed to be easy to read. It maps unambiguously to a hash table and is used in Rust (Cargo.toml), Python (pyproject.toml), Hugo, and many other projects."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my data safe when using this TOML validator?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. This TOML validator runs entirely in your browser. Your data is never sent to a server. All processing happens locally on your device."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I convert TOML to JSON?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Click the TOML to JSON button to convert your TOML data to JSON format instantly."
-      }
     }
   ]
 }
@@ -158,7 +125,6 @@ debug = true"
             spellcheck="false"
             autocomplete="off"
             autocapitalize="off"
-            wrap="off"
           ></textarea>
           <button type="button" class="input-error-banner" id="input-error-banner" hidden></button>
         </div>
@@ -185,9 +151,7 @@ debug = true"
   </section>
 
   <section class="tw-intro">
-    <p>
-      Paste TOML to check syntax against the TOML v1.0 rules. If something is wrong, you get the line, the column, and a plain explanation. When it is valid, format the file, convert it to JSON, and copy the result. Processing stays in your browser, which makes this useful for <strong>Cargo.toml</strong>, <strong>pyproject.toml</strong>, and Hugo config files.
-    </p>
+    <p>Paste a <code>Cargo.toml</code>, <code>pyproject.toml</code>, Hugo config, or any other TOML file and click <strong>Validate</strong>. If something is wrong, you get the line, the column, and the reason. When it is valid, you can format it, convert it to JSON, and copy the result. Your file stays in your browser.</p>
   </section>
 
   {% include ads/tool-square.html slot="7104139288" %}
@@ -214,7 +178,6 @@ debug = true"
           <tr><td><code>[a]</code> twice</td><td>Redefining the same table</td></tr>
           <tr><td><code>val = "un\closed</code></td><td>Unclosed string literal</td></tr>
           <tr><td><code>name = bare val</code></td><td>Strings need quotes</td></tr>
-          <tr><td>Duplicate <code>[table]</code></td><td>Each table header can appear only once</td></tr>
         </table>
       </article>
     </div>
@@ -223,59 +186,35 @@ debug = true"
   <section class="syntax-guide-section">
     <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> TOML syntax guide</h2>
     <div class="syntax-guide-content">
-
       <article class="guide-article">
         <h3>What is TOML?</h3>
-        <p><strong>TOML (Tom's Obvious Minimal Language)</strong> is a minimal configuration file format that is easy to read due to its clear semantics. It maps unambiguously to a hash table and is used in <strong>Rust (Cargo.toml)</strong>, <strong>Python (pyproject.toml)</strong>, <strong>Hugo</strong>, and many application configuration files.</p>
+        <p>TOML (Tom's Obvious Minimal Language) is a configuration format built from key/value pairs and named tables. Rust uses it for <code>Cargo.toml</code>, Python for <code>pyproject.toml</code>, and Hugo for site config.</p>
       </article>
 
       <article class="guide-article">
-        <h3>TOML structure</h3>
-        <p>TOML is built on a few core concepts:</p>
-        <ul>
-          <li><strong>Key/value pairs:</strong> <code>key = "value"</code></li>
-          <li><strong>Tables:</strong> headers like <code>[table]</code>, with nesting via dotted names</li>
-          <li><strong>Arrays:</strong> <code>[1, "two", 3.0]</code> and arrays of tables <code>[[products]]</code></li>
-          <li><strong>Strings:</strong> basic, literal, and multi-line forms</li>
-        </ul>
-        <p>Unlike YAML, TOML does not rely on indentation for structure.</p>
+        <h3>Tables and arrays of tables</h3>
+        <p><code>[server]</code> starts a table, and every key below it belongs to that table until the next header. <code>[server.tls]</code> is a nested table. <code>[[products]]</code> adds one item to a list, so it can appear many times. A plain <code>[server]</code> header can appear only once.</p>
       </article>
 
       <article class="guide-article">
-        <h3>TOML vs YAML vs JSON</h3>
-        <ul>
-          <li><strong>TOML vs YAML:</strong> TOML uses explicit <code>=</code> and <code>[table]</code> headers. YAML uses indentation. Both support comments.</li>
-          <li><strong>TOML vs JSON:</strong> TOML supports comments and native date/time types. JSON is stricter and better for APIs.</li>
-          <li><strong>When to use TOML:</strong> human-edited configuration, especially in Rust and Python ecosystems.</li>
-        </ul>
+        <h3>TOML 1.0 and 1.1</h3>
+        <p>The parser follows TOML 1.1, which includes everything in 1.0. Version 1.1 also allows line breaks and trailing commas inside inline tables. Tools that only support 1.0 reject those, so avoid them if you are not sure which version your tool reads.</p>
       </article>
 
       <article class="guide-article">
-        <h3>Validation rules</h3>
-        <ul>
-          <li>Keys go on the left of <code>=</code>.</li>
-          <li>Strings need quotes unless they are a supported literal type.</li>
-          <li>No duplicate keys in the same table.</li>
-          <li>Each <code>[table]</code> header appears once (except <code>[[array_of_tables]]</code>).</li>
-          <li>Comments start with <code>#</code>.</li>
-        </ul>
+        <h3>What Format changes</h3>
+        <p>Format parses the file and writes it again with consistent spacing. <strong>Comments are removed</strong>, and inline tables may be written as full tables. If you need to keep comments, use Validate and fix the error in your own editor.</p>
       </article>
 
       <article class="guide-article">
-        <h3>Using this validator</h3>
-        <ul>
-          <li><strong>Validate:</strong> checks syntax and shows errors with line and column numbers.</li>
-          <li><strong>Format:</strong> validates and pretty-prints TOML.</li>
-          <li><strong>TOML → JSON:</strong> converts to JSON for APIs or debugging. Check hand-edited JSON with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>.</li>
-          <li><strong>Sample:</strong> loads a Cargo.toml-style example.</li>
-        </ul>
+        <h3>TOML compared with YAML and JSON</h3>
+        <p>TOML does not use indentation for structure, so it avoids a common source of YAML errors. Unlike JSON, it has comments and native dates. Deep nesting is where it gets awkward, and YAML or JSON is often easier to read there.</p>
       </article>
 
       <article class="guide-article">
         <h3>Related tools</h3>
-        <p>Compare payloads with the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>, validate YAML with the <a href="{{ '/tools/yaml-validator/' | relative_url }}">YAML validator</a>, or read the <a href="{{ '/configuration-file-formats-comparison/' | relative_url }}">comparison of configuration formats</a>.</p>
+        <p>Check converted output with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>, validate CI and Kubernetes files with the <a href="{{ '/tools/yaml-validator/' | relative_url }}">YAML validator</a>, or compare two versions in the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>. For a longer answer on which format to pick, read the <a href="{{ '/configuration-file-formats-comparison/' | relative_url }}">comparison of configuration file formats</a>.</p>
       </article>
-
     </div>
   </section>
 
@@ -284,34 +223,31 @@ debug = true"
 
     <details class="faq-item" open>
       <summary><h3>Is my TOML uploaded anywhere?</h3></summary>
-      <p>No. Parsing and formatting run in your browser and do not send your file to a server. The page loads ads and analytics, and the editor is masked in session recordings.</p>
+      <p>No. Everything runs in your browser and your TOML is not sent to a server. The page itself loads ads and analytics, and the editor is masked in session recordings.</p>
     </details>
 
     <details class="faq-item">
       <summary><h3>What makes TOML invalid?</h3></summary>
-      <p>Common errors include a missing <code>=</code>, unclosed strings, duplicate table headers, duplicate keys, and invalid date or array syntax.</p>
+      <p>The usual causes are text values without quotes, a missing <code>=</code>, an unclosed string, and a key or <code>[table]</code> header that is defined twice.</p>
     </details>
 
     <details class="faq-item">
       <summary><h3>Can I validate Cargo.toml or pyproject.toml?</h3></summary>
-      <p>Yes. This tool checks TOML v1.0 syntax for any TOML file, including Rust and Python project manifests and Hugo <code>config.toml</code>.</p>
+      <p>Yes, for TOML syntax. It does not check whether the fields are ones Cargo or your Python build tool accepts. For Cargo, run <code>cargo metadata</code> or <code>cargo check</code> to test the manifest itself.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can I convert TOML to JSON?</h3></summary>
+      <p>Yes. Click <strong>TOML → JSON</strong>. Dates become strings because JSON has no date type, and integers too large for JavaScript are also written as strings so no digits are lost.</p>
     </details>
 
     <details class="faq-item">
       <summary><h3>What is the difference between Validate and Format?</h3></summary>
-      <p>Both parse your input first. Validate shows formatted TOML when the document is valid. Format does the same and is also bound to Ctrl + Enter (Cmd + Enter on Mac). Use TOML → JSON when you need JSON output.</p>
-    </details>
-
-    <details class="faq-item">
-      <summary><h3>What is the difference between TOML and YAML?</h3></summary>
-      <p>TOML uses explicit <code>key = value</code> pairs and <code>[table]</code> headers. YAML uses indentation. TOML is less sensitive to whitespace. Both support comments.</p>
+      <p>Both check the syntax and show formatted output when the file is valid. Format also has a shortcut: <code>Ctrl</code> + <code>Enter</code>, or <code>Cmd</code> + <code>Enter</code> on a Mac.</p>
     </details>
   </section>
 </div>
 
-<script type="module">
-  import { parse, stringify } from 'https://cdn.jsdelivr.net/npm/@iarna/toml@2.2.5/+esm';
-  window.tomlLib = { parse: parse, stringify: stringify };
-  window.dispatchEvent(new CustomEvent('toml-lib-ready'));
-</script>
+<script defer src="{{ '/assets/js/vendor/smol-toml-1.9.1.min.js' | relative_url }}"></script>
 <script defer src="{{ '/assets/js/toml-validator.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/tool-wrap-gutter.js' | relative_url }}"></script>

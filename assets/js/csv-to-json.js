@@ -2,7 +2,6 @@
   'use strict';
 
   var MOBILE_QUERY = '(max-width: 767px)';
-  var ROW_H = 20;
 
   var SAMPLE_CSV = 'name,email,role,active\n' +
     'Ada Lovelace,ada@example.com,Engineer,true\n' +
@@ -112,6 +111,13 @@
     }
   }
 
+  // Wrapped lines are taller than one row, so read the position from the gutter
+  function lineTop(index) {
+    var first = elements.lineNumbers.children[0];
+    var row = elements.lineNumbers.children[index];
+    return first && row ? row.offsetTop - first.offsetTop : 0;
+  }
+
   function jumpToError() {
     if (!lastError || !lastError.position) {
       return;
@@ -134,7 +140,7 @@
     elements.csvInput.focus();
     var pos = offset + col;
     elements.csvInput.setSelectionRange(pos, pos);
-    elements.csvInput.scrollTop = Math.max(0, (line - 1) * ROW_H - 60);
+    elements.csvInput.scrollTop = Math.max(0, lineTop(line - 1) - 60);
   }
 
   function setTab(which) {
@@ -409,7 +415,13 @@
       return rows.slice();
     }
 
-    var headers = uniqueHeaders(rows[0]);
+    // Rows longer than the header keep their extra cells as column_N
+    var width = 0;
+    rows.forEach(function(r) { width = Math.max(width, r.length); });
+    var names = rows[0].slice();
+    while (names.length < width) names.push('');
+
+    var headers = uniqueHeaders(names);
     var data = [];
 
     for (var i = 1; i < rows.length; i++) {

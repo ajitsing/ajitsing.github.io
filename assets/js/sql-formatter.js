@@ -64,6 +64,23 @@
 
   const keywordSet = new Set(ALL_KEYWORDS.map(k => k.toUpperCase()));
 
+  // Function names in the keyword list. Without a following "(" they are
+  // usually aliases or columns (AS count), so their case is kept.
+  const FUNCTION_KEYWORDS = new Set([
+    'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'COALESCE', 'NULLIF', 'CAST', 'CONVERT',
+    'SUBSTRING', 'TRIM', 'UPPER', 'LOWER', 'CONCAT', 'LENGTH', 'REPLACE', 'ROUND',
+    'FLOOR', 'CEIL', 'NOW', 'ROW_NUMBER', 'RANK', 'DENSE_RANK', 'NTILE', 'LAG',
+    'LEAD', 'FIRST_VALUE', 'LAST_VALUE'
+  ]);
+
+  // Keywords written directly against "(": VARCHAR(50), LEFT(name, 3)
+  const TIGHT_PAREN_KEYWORDS = new Set([
+    ...FUNCTION_KEYWORDS, 'INT', 'INTEGER', 'BIGINT', 'SMALLINT', 'TINYINT',
+    'FLOAT', 'DOUBLE', 'DECIMAL', 'NUMERIC', 'CHAR', 'VARCHAR', 'TEXT', 'BLOB',
+    'DATE', 'TIME', 'TIMESTAMP', 'DATETIME', 'BIT', 'BINARY', 'LEFT', 'RIGHT',
+    'IF', 'FORMAT', 'CUBE', 'ROLLUP', 'CURRENT_TIMESTAMP', 'CURRENT_TIME'
+  ]);
+
   // =========================================================================
   // Tokenizer
   // =========================================================================
@@ -265,9 +282,15 @@
     let currentIndent = 0;
     let newline = true;
     let prevToken = null;
-    let parenDepth = 0;
-    let inlineParenDepth = -1;
-    let afterSelect = false;
+    let base = 0;             // indent of the current query's clauses
+    let caseDepth = 0;
+    let pendingBetween = false;
+    let tightNext = false;    // no space before the next token (unary minus)
+    let lastClause = '';
+    let parens = [];          // open parens: 'query', 'list', or 'inline'
+
+    const topParen = () => (parens.length ? parens[parens.length - 1].type : 'root');
+    const inQuery = () => topParen() === 'root' || topParen() === 'query';
 
     // Multi-word keyword matching
     const multiWordKeywords = [
@@ -328,6 +351,10 @@
     }
 
     function addSpace() {
+      if (tightNext) {
+        tightNext = false;
+        return;
+      }
       if (!newline && result.length > 0 && !result.endsWith(' ') && !result.endsWith('\n') && !result.endsWith('(') && !result.endsWith('.') && !result.endsWith('::')) {
         result += ' ';
       }
@@ -346,8 +373,15 @@
         continue;
       }
 
-      if (token.type === 'keyword') {
+      const isName = token.type === 'keyword' && (
+        (prevToken && prevToken.type === 'operator' && prevToken.value === '.') ||
+        (FUNCTION_KEYWORDS.has(tokenUpper) && !(nextToken && nextToken.type === 'open_paren'))
+      );
+
+      if (token.type === 'keyword' && !isName) {
         const kw = tokenUpper;
+        // FOR UPDATE and ON UPDATE are not the start of an UPDATE statement
+        const isLockOrAction = kw === 'UPDATE' && prevToken && /^(FOR|ON)$/i.test(prevToken.value);
 
         // Major clause keywords get newline (always left-aligned at top level)
         if (['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'ORDER BY', 'HAVING',
@@ -356,16 +390,15 @@
           'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE', 'CREATE INDEX',
           'CREATE VIEW', 'CREATE DATABASE', 'DROP DATABASE', 'TRUNCATE TABLE',
           'WITH', 'RETURNING', 'FETCH', 'MERGE', 'INTO'
-        ].includes(kw) && parenDepth === 0) {
+        ].includes(kw) && inQuery() && !isLockOrAction) {
 
-          currentIndent = 0;
-
-          if (kw === 'SELECT') afterSelect = true;
-          else afterSelect = false;
+          currentIndent = base;
+          lastClause = kw;
+          pendingBetween = false;
 
           addNewline();
           result += uppercase ? kw : token.value;
-          currentIndent = 1;
+          currentIndent = base + 1;
           newline = false;
 
           // Special: VALUES stays inline
@@ -382,8 +415,8 @@
         if (['INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'FULL JOIN',
           'FULL OUTER JOIN', 'LEFT OUTER JOIN', 'RIGHT OUTER JOIN',
           'CROSS JOIN', 'NATURAL JOIN', 'JOIN'
-        ].includes(kw) && parenDepth === 0) {
-          currentIndent = 1;
+        ].includes(kw) && inQuery()) {
+          currentIndent = base + 1;
           addNewline();
           result += uppercase ? kw : token.value;
           newline = false;
@@ -392,7 +425,7 @@
         }
 
         // ON keyword
-        if (kw === 'ON' && parenDepth === 0) {
+        if (kw === 'ON' && inQuery()) {
           addSpace();
           result += uppercase ? 'ON' : token.value;
           newline = false;
@@ -400,9 +433,14 @@
           continue;
         }
 
-        // AND/OR at top level
-        if ((kw === 'AND' || kw === 'OR') && parenDepth === 0) {
-          currentIndent = 1;
+        // The AND in BETWEEN x AND y stays on the same line
+        if (kw === 'BETWEEN' || kw === 'NOT BETWEEN') pendingBetween = true;
+        const isBetweenAnd = kw === 'AND' && pendingBetween;
+        if (isBetweenAnd) pendingBetween = false;
+
+        // AND/OR between conditions
+        if ((kw === 'AND' || kw === 'OR') && !isBetweenAnd && caseDepth === 0 && inQuery()) {
+          currentIndent = base + 1;
           addNewline();
           result += uppercase ? kw : token.value;
           newline = false;
@@ -415,6 +453,7 @@
           addSpace();
           result += uppercase ? 'CASE' : token.value;
           currentIndent++;
+          caseDepth++;
           newline = false;
           prevToken = token;
           continue;
@@ -434,6 +473,7 @@
           continue;
         }
         if (kw === 'END') {
+          caseDepth = Math.max(0, caseDepth - 1);
           currentIndent = Math.max(0, currentIndent - 1);
           addNewline();
           result += uppercase ? 'END' : token.value;
@@ -453,23 +493,40 @@
       // Open parenthesis
       if (token.type === 'open_paren') {
         // Check if this is a function call (prev token was a word/keyword)
-        const isFunction = prevToken && (prevToken.type === 'keyword' || prevToken.type === 'word');
+        const beforeName = merged[i - 2];
+        const isTableName = beforeName && parens.length === 0 &&
+          ['INSERT INTO', 'CREATE TABLE', 'IF NOT EXISTS'].includes(beforeName.upper);
+        const isCall = prevToken && !isTableName && (prevToken.type === 'word' ||
+          (prevToken.type === 'keyword' && TIGHT_PAREN_KEYWORDS.has(prevToken.upper)));
+        const nextUpper = nextToken ? (nextToken.upper || '') : '';
 
-        if (isFunction) {
-          result += '(';
-        } else {
-          addSpace();
-          result += '(';
-        }
-        parenDepth++;
+        let type = 'inline';
+        if (nextUpper === 'SELECT' || nextUpper === 'WITH') type = 'query';
+        else if (lastClause === 'CREATE TABLE' && parens.length === 0) type = 'list';
+
+        if (!isCall) addSpace();
+        tightNext = false;
+        result += '(';
         newline = false;
+        parens.push({ type, base, currentIndent, caseDepth, lastClause, pendingBetween });
+        pendingBetween = false;
+        if (type !== 'inline') {
+          base = currentIndent + 1;
+          currentIndent = base;
+          caseDepth = 0;
+          addNewline();
+        }
         prevToken = token;
         continue;
       }
 
       // Close parenthesis
       if (token.type === 'close_paren') {
-        parenDepth = Math.max(0, parenDepth - 1);
+        const open = parens.pop();
+        if (open) {
+          ({ base, currentIndent, caseDepth, lastClause, pendingBetween } = open);
+          if (open.type !== 'inline') addNewline();
+        }
         result += ')';
         newline = false;
         prevToken = token;
@@ -479,12 +536,12 @@
       // Comma
       if (token.type === 'punctuation' && token.value === ',') {
         result += ',';
-        if (parenDepth === 0) {
+        if (topParen() !== 'inline') {
           addNewline();
         } else {
           result += ' ';
+          newline = false;
         }
-        newline = false;
         prevToken = token;
         continue;
       }
@@ -493,6 +550,11 @@
       if (token.type === 'punctuation' && token.value === ';') {
         result += ';';
         currentIndent = 0;
+        base = 0;
+        caseDepth = 0;
+        pendingBetween = false;
+        lastClause = '';
+        parens = [];
         result += '\n';
         newline = true;
         prevToken = token;
@@ -506,8 +568,11 @@
         } else if (token.value === '::') {
           result += '::';
         } else {
+          const isUnary = (token.value === '-' || token.value === '+') && (!prevToken ||
+            ['operator', 'keyword', 'open_paren', 'punctuation'].includes(prevToken.type));
           addSpace();
           result += token.value;
+          tightNext = isUnary;
         }
         newline = false;
         prevToken = token;
@@ -607,6 +672,17 @@
     const allTokens = [];
     let pos = 0;
     const fullTokens = tokenizeWithWhitespace(sql);
+
+    // Mark words that are only keywords as part of a pair, such as ORDER BY
+    const solid = fullTokens.filter(t => t.value.trim() !== '');
+    solid.forEach((token, i) => {
+      const next = solid[i + 1];
+      if (!next || !/^(word|keyword)$/.test(token.type) || !/^(word|keyword)$/.test(next.type)) return;
+      if (keywordSet.has((token.value + ' ' + next.value).toUpperCase())) {
+        token.type = 'keyword';
+        next.type = 'keyword';
+      }
+    });
 
     for (const token of fullTokens) {
       const escaped = escapeHtml(token.value);

@@ -624,6 +624,7 @@
 
   var editorOpts = {
     ariaLabel: 'Input JSON',
+    lineWrapping: true,
     placeholder: els.input.getAttribute('placeholder') || '',
     onChange: onEditorChange,
     onSubmit: function () { runJob('format'); }

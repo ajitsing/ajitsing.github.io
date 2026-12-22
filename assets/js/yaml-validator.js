@@ -146,7 +146,7 @@
     elements.yamlInput.focus();
     elements.yamlInput.setSelectionRange(offset, offset);
     var row = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tw-row')) || 20;
-    elements.yamlInput.scrollTop = Math.max(0, (currentErrorLine - 3) * row);
+    elements.yamlInput.scrollTop = Math.max(0, (function(g, i) { var f = g.children[0], r = g.children[i]; return f && r ? r.offsetTop - f.offsetTop : 0; })(elements.lineNumbers, currentErrorLine - 1) - 2 * row);
     syncScroll();
   }
 
@@ -357,8 +357,14 @@
     }
 
     try {
-      var parsed = jsyaml.load(yamlString, { schema: jsyaml.DEFAULT_SCHEMA });
-      return { valid: true, parsed: parsed, error: null };
+      // Files with several documents separated by --- become an array
+      var docs = jsyaml.loadAll(yamlString, null, { schema: getSchema() });
+      return {
+        valid: true,
+        docs: docs,
+        parsed: docs.length > 1 ? docs : docs[0],
+        error: null
+      };
     } catch (e) {
       var position = null;
       if (e.mark) {
@@ -372,6 +378,47 @@
     }
   }
 
+  // Keep dates exactly as written instead of expanding them to timestamps
+  var cachedSchema = null;
+  function RawDate(raw) { this.raw = raw; }
+  RawDate.prototype.toJSON = RawDate.prototype.toISOString = RawDate.prototype.toString = function() {
+    return this.raw;
+  };
+
+  function getSchema() {
+    if (!cachedSchema) {
+      var t = jsyaml.types;
+      cachedSchema = jsyaml.CORE_SCHEMA.extend({
+        implicit: [new jsyaml.Type('tag:yaml.org,2002:timestamp', {
+          kind: 'scalar',
+          resolve: t.timestamp.resolve,
+          construct: function(raw) { return new RawDate(raw); },
+          instanceOf: RawDate,
+          represent: function(d) { return d.raw; }
+        }), t.merge],
+        explicit: [t.binary, t.omap, t.pairs, t.set]
+      });
+    }
+    return cachedSchema;
+  }
+
+  function dumpDocs(docs) {
+    return docs.map(function(doc) {
+      return doc === undefined ? '' : jsyaml.dump(doc, {
+        schema: getSchema(),
+        indent: 2,
+        lineWidth: -1,
+        noRefs: true,
+        sortKeys: false
+      }).trimEnd();
+    }).join('\n---\n');
+  }
+
+  function okText(result, suffix) {
+    var n = result.docs.length;
+    return 'Valid YAML' + (n > 1 ? ' · ' + n + ' documents' : '') + (suffix || '');
+  }
+
   function formatYAML(yamlString) {
     var result = validateYAML(yamlString);
     if (!result.valid) {
@@ -379,15 +426,8 @@
     }
 
     try {
-      var formatted = jsyaml.dump(result.parsed, {
-        indent: 2,
-        lineWidth: -1,
-        noRefs: true,
-        sortKeys: false,
-        quotingType: "'",
-        forceQuotes: false
-      });
-      return { valid: true, formatted: formatted.trimEnd(), parsed: result.parsed, error: null };
+      var formatted = dumpDocs(result.docs);
+      return { valid: true, formatted: formatted, docs: result.docs, parsed: result.parsed, error: null };
     } catch (e) {
       return { valid: false, error: e.message || 'Failed to format YAML', position: null };
     }
@@ -401,7 +441,7 @@
 
     try {
       var json = JSON.stringify(result.parsed, null, 2);
-      return { valid: true, json: json, parsed: result.parsed, error: null };
+      return { valid: true, json: json, docs: result.docs, parsed: json === undefined ? null : JSON.parse(json), error: null };
     } catch (e) {
       return { valid: false, error: e.message || 'Failed to convert to JSON', position: null };
     }
@@ -439,14 +479,9 @@
     trackEvent('validate', result.valid ? 'valid' : 'invalid');
 
     if (result.valid) {
-      var formatted = jsyaml.dump(result.parsed, {
-        indent: 2,
-        lineWidth: -1,
-        noRefs: true,
-        sortKeys: false
-      }).trimEnd();
+      var formatted = dumpDocs(result.docs);
       updateOutput(formatted, 'yaml');
-      showValidationResult(true, null, null, 'Valid YAML');
+      showValidationResult(true, null, null, okText(result));
       if (isMobile()) setTab('output');
     } else {
       updateOutput(null);
@@ -462,7 +497,7 @@
 
     if (result.valid) {
       updateOutput(result.formatted, 'yaml');
-      showValidationResult(true, null, null, 'Valid YAML');
+      showValidationResult(true, null, null, okText(result));
       if (isMobile()) setTab('output');
     } else {
       updateOutput(null);
@@ -478,7 +513,7 @@
 
     if (result.valid) {
       updateOutput(result.json, 'json', result.parsed);
-      showValidationResult(true, null, null, 'Valid YAML · Converted to JSON');
+      showValidationResult(true, null, null, okText(result, ' · Converted to JSON'));
       if (isMobile()) setTab('output');
     } else {
       updateOutput(null);
@@ -515,7 +550,7 @@
     updateOutput(null);
     updateInputMeta();
     if (elements.errorBanner) elements.errorBanner.hidden = true;
-    setStatus('idle', 'Paste YAML or open a file');
+    setStatus('idle', 'Paste YAML or click Sample');
     elements.yamlInput.focus();
   }
 

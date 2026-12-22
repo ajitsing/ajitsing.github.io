@@ -157,7 +157,7 @@
     elements.tomlInput.focus();
     elements.tomlInput.setSelectionRange(offset + col, offset + col);
     var lineHeight = parseFloat(getComputedStyle(elements.tomlInput).lineHeight) || 20;
-    elements.tomlInput.scrollTop = Math.max(0, lineIdx * lineHeight - elements.tomlInput.clientHeight / 3);
+    elements.tomlInput.scrollTop = Math.max(0, (function(g, i) { var f = g.children[0], r = g.children[i]; return f && r ? r.offsetTop - f.offsetTop : 0; })(elements.lineNumbers, lineIdx) - elements.tomlInput.clientHeight / 3);
     syncScroll();
   }
 
@@ -499,23 +499,29 @@
     }
 
     try {
-      var parsed = window.tomlLib.parse(tomlString);
+      var parsed = window.tomlLib.parse(tomlString, { integersAsBigInt: 'asNeeded' });
       return { valid: true, parsed: parsed, error: null };
     } catch (e) {
       var position = null;
       if (typeof e.line === 'number') {
         position = {
-          line: e.line + 1,
-          column: (typeof e.col === 'number') ? e.col + 1 : 1
+          line: e.line,
+          column: (typeof e.column === 'number') ? e.column : 1
         };
       }
       var message = e.message || 'Unknown TOML error';
       message = message
         .replace(/^Invalid TOML document:\s*/i, '')
         .replace(/^Invalid TOML:\s*/i, '')
-        .replace(/\s*at row \d+, col \d+, pos \d+:[\s\S]*$/, '');
+        .replace(/\n[\s\S]*$/, '');
       return { valid: false, error: message, position: position };
     }
+  }
+
+  // Integers are read as BigInt here so 1.0 stays a float and 1 stays an integer
+  function stringifyTOML(tomlString) {
+    var doc = window.tomlLib.parse(tomlString, { integersAsBigInt: true });
+    return window.tomlLib.stringify(doc, { numbersAsFloat: true });
   }
 
   function formatTOML(tomlString) {
@@ -525,7 +531,7 @@
     }
 
     try {
-      var formatted = window.tomlLib.stringify(result.parsed);
+      var formatted = stringifyTOML(tomlString);
       return { valid: true, formatted: formatted.trimEnd(), parsed: result.parsed, error: null };
     } catch (e) {
       return { valid: false, error: e.message || 'Failed to format TOML', position: null };
@@ -543,7 +549,7 @@
         if (typeof value === 'bigint') return value.toString();
         return value;
       }, 2);
-      return { valid: true, json: json, parsed: result.parsed, error: null };
+      return { valid: true, json: json, parsed: json === undefined ? null : JSON.parse(json), error: null };
     } catch (e) {
       return { valid: false, error: e.message || 'Failed to convert to JSON', position: null };
     }
@@ -571,7 +577,7 @@
 
     if (result.valid) {
       try {
-        var formatted = window.tomlLib.stringify(result.parsed).trimEnd();
+        var formatted = stringifyTOML(tomlString).trimEnd();
         updateOutput(formatted, 'toml');
         reportSuccess(formatted, 'toml');
       } catch (e) {

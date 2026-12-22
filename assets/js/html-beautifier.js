@@ -18,6 +18,15 @@
     u: 1, var: 1, wbr: 1, button: 1
   };
 
+  // Whitespace next to these never renders, so minify can drop it. Between
+  // anything else (<b>a</b> <i>b</i>) one space must stay.
+  var BLOCK_TAGS = {};
+  ('html head body title meta link base script style noscript template address article aside ' +
+    'blockquote center dd details dialog dir div dl dt fieldset figcaption figure footer form ' +
+    'h1 h2 h3 h4 h5 h6 header hgroup hr li main menu nav ol p pre search section summary ul ' +
+    'table caption colgroup col thead tbody tfoot tr td th option optgroup br'
+  ).split(' ').forEach(function (t) { BLOCK_TAGS[t] = 1; });
+
   var SAMPLE =
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Demo page</title>' +
     '<style>body{margin:0;font-family:sans-serif}h1{color:#292524}</style></head>' +
@@ -237,7 +246,7 @@
     var chunks = [];
 
     if (node.type === 'root') {
-      return serializeChildren(node.children, opts, 0).replace(/^\n+|\n+$/g, '');
+      return serializeChildren(node.children, opts, 0, true).replace(/^\n+|\n+$/g, '');
     }
 
     if (node.type === 'text') {
@@ -290,7 +299,7 @@
       }
 
       if (opts.minify) {
-        return openTag(node, opts, '') + serializeChildren(node.children, opts, 0) + closeTag(node);
+        return openTag(node, opts, '') + serializeChildren(node.children, opts, 0, isBlock(node)) + closeTag(node);
       }
 
       chunks.push(pad + openTag(node, opts, pad));
@@ -302,9 +311,21 @@
     return '';
   }
 
-  function serializeChildren(children, opts, depth) {
+  function isBlock(node) {
+    return node.type === 'declaration' ||
+      (node.type === 'element' && BLOCK_TAGS[node.name.toLowerCase()] === 1);
+  }
+
+  function serializeChildren(children, opts, depth, parentIsBlock) {
     var parts = [];
     for (var i = 0; i < children.length; i++) {
+      if (opts.minify && children[i].type === 'text' && !/\S/.test(children[i].value)) {
+        var prev = children[i - 1];
+        var next = children[i + 1];
+        var droppable = (prev ? isBlock(prev) : parentIsBlock) || (next ? isBlock(next) : parentIsBlock);
+        if (!droppable) parts.push(' ');
+        continue;
+      }
       var piece = serialize(children[i], opts, depth);
       if (piece) parts.push(piece);
     }

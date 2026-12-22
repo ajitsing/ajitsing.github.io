@@ -532,8 +532,7 @@ body.resizing * {
   background: #1c1917;
   border-right: 1px solid #44403c;
   color: #78716c;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .line-number {
@@ -778,7 +777,7 @@ body.resizing * {
   border-radius: 10px;
 }
 
-.reference-card h4 {
+.reference-card h3 {
   margin: 0 0 12px;
   padding-bottom: 8px;
   font-family: var(--tw-sans);

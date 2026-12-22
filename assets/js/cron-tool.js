@@ -1,86 +1,87 @@
 /**
- * Cron Expression Tool
- * 
- * A simple, clean cron expression parser and builder.
- * No external dependencies - pure vanilla JavaScript.
- * 
- * @author Ajit Singh
+ * Cron Expression Generator & Translator
+ * Unified split workbench (JSON-validator layout) — pure vanilla JS, zero dependencies.
  */
 
-(function() {
+(function () {
   'use strict';
 
-  // ==========================================================================
-  // Analytics Helper
-  // ==========================================================================
-
-  /**
-   * Track an event with Google Analytics
-   * @param {string} action - The action (e.g., 'click', 'parse', 'copy')
-   * @param {string} label - Additional label for the event
-   * @param {number} value - Optional numeric value
-   */
   function trackEvent(action, label, value) {
     if (typeof gtag === 'function') {
       gtag('event', action, {
-        'event_category': 'Cron Tool',
-        'event_label': label,
-        'value': value
+        event_category: 'Cron Tool',
+        event_label: label,
+        value: value
       });
     }
   }
 
-  // ==========================================================================
-  // Constants
-  // ==========================================================================
-
   const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 
-                  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const QUARTZ_CHARS = /[?LW#]/i;
 
-  // ==========================================================================
-  // DOM Elements
-  // ==========================================================================
+  const FIELD_META = [
+    { key: 'minute', label: 'Minute', range: '0–59', min: 0, max: 59, help: 'Minute of the hour' },
+    { key: 'hour', label: 'Hour', range: '0–23', min: 0, max: 23, help: 'Hour of the day (24-hour clock)' },
+    { key: 'day', label: 'Day of month', range: '1–31', min: 1, max: 31, help: 'Calendar day of the month' },
+    { key: 'month', label: 'Month', range: '1–12', min: 1, max: 12, help: 'Month of the year (1 = Jan, 12 = Dec)' },
+    { key: 'weekday', label: 'Weekday', range: '0–6', min: 0, max: 6, help: 'Day of week (0 = Sun, 6 = Sat)' }
+  ];
 
-  const elements = {
-    // Tabs
-    modeTabs: document.querySelectorAll('.mode-tab'),
-    modeContents: document.querySelectorAll('.mode-content'),
-    
-    // Parse mode
+  const SAMPLES = [
+    '0 9 * * 1-5',
+    '*/5 * * * *',
+    '0 2 * * *',
+    '0 0 1 * *',
+    '0 */6 * * *',
+    '0 8-18 * * 1-5',
+    '0 0 * * 0'
+  ];
+
+  const el = {
     cronInput: document.getElementById('cron-input'),
-    parseBtn: document.getElementById('parse-btn'),
-    cronFields: document.querySelectorAll('.cron-field'),
+    resultStatus: document.getElementById('result-status'),
+    tzSelect: document.getElementById('tz-select'),
+    tzIndicator: document.getElementById('tz-indicator'),
+    copyBtn: document.getElementById('copy-btn'),
+    shareBtn: document.getElementById('share-btn'),
+    sampleBtn: document.getElementById('sample-btn'),
+    resetBtn: document.getElementById('reset-btn'),
+    fieldButtons: document.querySelectorAll('.cron-field'),
+    fieldHintText: document.getElementById('field-hint-text'),
+    builderSelects: [
+      document.getElementById('minute-select'),
+      document.getElementById('hour-select'),
+      document.getElementById('day-select'),
+      document.getElementById('month-select'),
+      document.getElementById('weekday-select')
+    ],
+    presetBtns: document.querySelectorAll('.cron-preset-btn'),
     humanReadable: document.getElementById('human-readable'),
     nextRuns: document.getElementById('next-runs'),
-    
-    // Build mode
-    generatedCron: document.getElementById('generated-cron'),
-    generatedDescription: document.getElementById('generated-description'),
-    buildNextRuns: document.getElementById('build-next-runs'),
-    copyBtn: document.getElementById('copy-btn'),
-    
-    // Examples (support both button and table row formats)
-    exampleBtns: document.querySelectorAll('.example-btn'),
-    exampleRows: document.querySelectorAll('.example-row')
+    snippetTabs: document.querySelectorAll('.cron-snippet-tab'),
+    snippetCode: document.getElementById('cron-snippet'),
+    copySnippetBtn: document.getElementById('copy-snippet-btn'),
+    exampleRows: document.querySelectorAll('.example-row'),
+    filterBtns: document.querySelectorAll('.cron-filter-btn'),
+    mobileTabs: document.querySelectorAll('.tw-tab'),
+    inputPanel: document.getElementById('input-panel'),
+    outputPanel: document.getElementById('output-panel'),
+    editorPanels: document.getElementById('editor-panels'),
+    panelResizer: document.getElementById('panel-resizer')
   };
 
+  let activeFieldIndex = 1;
+  let activeSnippet = 'crontab';
+  let sampleCursor = 0;
+
   // ==========================================================================
-  // Cron Parser
+  // Parsing & Validation
   // ==========================================================================
 
-  /**
-   * Parse a cron expression into its components
-   * @param {string} expression - The cron expression (5 fields)
-   * @returns {object|null} Parsed fields or null if invalid
-   */
   function parseCron(expression) {
-    const parts = expression.trim().split(/\s+/);
-    
-    if (parts.length !== 5) {
-      return null;
-    }
-
+    const parts = expression.trim().split(/\s+/).filter(Boolean);
+    if (parts.length !== 5) return null;
     return {
       minute: parts[0],
       hour: parts[1],
@@ -90,285 +91,92 @@
     };
   }
 
-  /**
-   * Validate a cron field value
-   * @param {string} value - The field value
-   * @param {number} min - Minimum allowed value
-   * @param {number} max - Maximum allowed value
-   * @returns {boolean} Whether the field is valid
-   */
   function isValidField(value, min, max) {
     if (value === '*') return true;
-    
-    // Handle step values: */5, 0/10
-    if (value.includes('/')) {
-      const [range, step] = value.split('/');
-      if (range !== '*' && !isValidField(range, min, max)) return false;
-      const stepNum = parseInt(step, 10);
-      return !isNaN(stepNum) && stepNum > 0;
-    }
-    
-    // Handle ranges: 1-5, 0-23
-    if (value.includes('-')) {
-      const [start, end] = value.split('-').map(v => parseInt(v, 10));
-      return !isNaN(start) && !isNaN(end) && 
-             start >= min && end <= max && start <= end;
-    }
-    
-    // Handle lists: 1,3,5
+
     if (value.includes(',')) {
-      return value.split(',').every(v => isValidField(v, min, max));
+      return value.split(',').every(v => v.length > 0 && isValidField(v, min, max));
     }
-    
-    // Single number
+
+    if (value.includes('/')) {
+      const parts = value.split('/');
+      if (parts.length !== 2) return false;
+      const [range, step] = parts;
+      if (range !== '*' && !isValidField(range, min, max)) return false;
+      if (!/^\d+$/.test(step)) return false;
+      const stepNum = parseInt(step, 10);
+      return stepNum > 0;
+    }
+
+    if (value.includes('-')) {
+      const parts = value.split('-');
+      if (parts.length !== 2) return false;
+      if (!/^\d+$/.test(parts[0]) || !/^\d+$/.test(parts[1])) return false;
+      const start = parseInt(parts[0], 10);
+      const end = parseInt(parts[1], 10);
+      return start >= min && end <= max && start <= end;
+    }
+
+    if (!/^\d+$/.test(value)) return false;
     const num = parseInt(value, 10);
-    return !isNaN(num) && num >= min && num <= max;
+    return num >= min && num <= max;
   }
 
-  /**
-   * Quartz Scheduler special characters (not valid in standard cron)
-   */
-  const QUARTZ_CHARS = /[?LW#]/i;
-
-  /**
-   * Check if a single field value contains Quartz-specific characters
-   * @param {string} value - The field value
-   * @returns {boolean} Whether the field contains Quartz characters
-   */
   function hasQuartzChars(value) {
     return QUARTZ_CHARS.test(value);
   }
 
-  /**
-   * Detect Quartz-specific characters in a parsed expression.
-   * Returns an object with field names that contain Quartz chars, or null if none found.
-   * @param {object} parsed - Parsed cron fields
-   * @returns {object|null} Map of field name to true for fields with Quartz chars
-   */
   function detectQuartzFields(parsed) {
     if (!parsed) return null;
-
     const quartzFields = {};
     let found = false;
-
-    ['minute', 'hour', 'day', 'month', 'weekday'].forEach(field => {
-      if (hasQuartzChars(parsed[field])) {
-        quartzFields[field] = true;
+    FIELD_META.forEach(meta => {
+      if (hasQuartzChars(parsed[meta.key])) {
+        quartzFields[meta.key] = true;
         found = true;
       }
     });
-
     return found ? quartzFields : null;
   }
 
-  /**
-   * Validate an entire cron expression
-   * @param {object} parsed - Parsed cron fields
-   * @returns {boolean} Whether the expression is valid
-   */
-  function isValidCron(parsed) {
-    if (!parsed) return false;
-    
-    return isValidField(parsed.minute, 0, 59) &&
-           isValidField(parsed.hour, 0, 23) &&
-           isValidField(parsed.day, 1, 31) &&
-           isValidField(parsed.month, 1, 12) &&
-           isValidField(parsed.weekday, 0, 6);
+  function validateCron(parsed) {
+    if (!parsed) {
+      return { valid: false, errorField: null, message: 'Cron expression must have 5 space-separated fields' };
+    }
+    for (let i = 0; i < FIELD_META.length; i++) {
+      const meta = FIELD_META[i];
+      if (!isValidField(parsed[meta.key], meta.min, meta.max)) {
+        return {
+          valid: false,
+          errorField: meta.key,
+          message: `Invalid ${meta.label.toLowerCase()} "${parsed[meta.key]}" (expected ${meta.range})`
+        };
+      }
+    }
+    return { valid: true, errorField: null, message: '' };
   }
 
   // ==========================================================================
-  // Human-Readable Description
+  // Human-Readable Translation
   // ==========================================================================
 
-  /**
-   * Convert a cron expression to human-readable text
-   * @param {object} parsed - Parsed cron fields
-   * @returns {string} Human-readable description
-   */
-  function toHumanReadable(parsed) {
-    if (!parsed) return 'Invalid expression';
-
-    const parts = [];
-
-    // Time description
-    const timeDesc = describeTime(parsed.minute, parsed.hour);
-    parts.push(timeDesc);
-
-    // Day of month
-    if (parsed.day !== '*') {
-      parts.push(describeDayOfMonth(parsed.day));
-    }
-
-    // Month
-    if (parsed.month !== '*') {
-      parts.push(describeMonth(parsed.month));
-    }
-
-    // Day of week
-    if (parsed.weekday !== '*') {
-      parts.push(describeDayOfWeek(parsed.weekday));
-    }
-
-    return parts.join(', ');
-  }
-
-  /**
-   * Describe the time portion (minute and hour)
-   */
-  function describeTime(minute, hour) {
-    // Every minute
-    if (minute === '*' && hour === '*') {
-      return 'Every minute';
-    }
-
-    // Every X minutes
-    if (minute.startsWith('*/') && hour === '*') {
-      const interval = minute.split('/')[1];
-      return `Every ${interval} minutes`;
-    }
-
-    // Every minute during specific hour(s)
-    if (minute === '*' && hour !== '*') {
-      const hourVal = parseFieldValues(hour);
-      if (hourVal.length === 1) {
-        const h = hourVal[0] % 12 || 12;
-        const ampm = hourVal[0] < 12 ? 'AM' : 'PM';
-        return `Every minute from ${h}:00-${h}:59 ${ampm}`;
-      }
-      return `Every minute during hours ${hour}`;
-    }
-
-    // Every hour at specific minute
-    if (minute !== '*' && hour === '*') {
-      return `Every hour at minute ${minute}`;
-    }
-
-    // Every X hours
-    if (minute !== '*' && hour.startsWith('*/')) {
-      const interval = hour.split('/')[1];
-      return `Every ${interval} hours at minute ${minute}`;
-    }
-
-    // Specific time
-    if (minute !== '*' && hour !== '*') {
-      const hourVal = parseFieldValues(hour);
-      const minVal = parseFieldValues(minute);
-      
-      if (hourVal.length === 1 && minVal.length === 1) {
-        return `At ${formatTime(hourVal[0], minVal[0])}`;
-      }
-      
-      // Multiple hours
-      if (minVal.length === 1) {
-        const times = hourVal.map(h => formatTime(h, minVal[0]));
-        return `At ${times.join(', ')}`;
-      }
-    }
-
-    return `At ${hour}:${String(minute).padStart(2, '0')}`;
-  }
-
-  /**
-   * Describe day of month
-   */
-  function describeDayOfMonth(day) {
-    const values = parseFieldValues(day);
-    
-    if (values.length === 1) {
-      return `on day ${values[0]}`;
-    }
-    
-    return `on days ${values.join(', ')}`;
-  }
-
-  /**
-   * Describe month
-   */
-  function describeMonth(month) {
-    const values = parseFieldValues(month);
-    const names = values.map(m => MONTHS[m - 1]);
-    
-    if (names.length === 1) {
-      return `in ${names[0]}`;
-    }
-    
-    return `in ${names.join(', ')}`;
-  }
-
-  /**
-   * Describe day of week
-   */
-  function describeDayOfWeek(weekday) {
-    // Handle comma-separated values (which may include ranges)
-    const parts = weekday.split(',');
-    const daysList = [];
-    
-    parts.forEach(part => {
-      part = part.trim();
-      if (part.includes('-')) {
-        // Range like 1-5 or 4-5
-        const [start, end] = part.split('-').map(Number);
-        if (start === 1 && end === 5) {
-          daysList.push('Mon-Fri');
-        } else if (start === 0 && end === 6) {
-          daysList.push('every day');
-        } else {
-          daysList.push(`${WEEKDAYS[start]}-${WEEKDAYS[end]}`);
-        }
-      } else {
-        // Single value
-        const dayNum = parseInt(part, 10);
-        if (!isNaN(dayNum) && WEEKDAYS[dayNum]) {
-          daysList.push(WEEKDAYS[dayNum]);
-        }
-      }
-    });
-    
-    if (daysList.length === 0) {
-      return `on weekday ${weekday}`;
-    }
-    
-    if (daysList.length === 1) {
-      // Special case for common patterns
-      if (daysList[0] === 'Mon-Fri') {
-        return 'Monday through Friday';
-      }
-      return `on ${daysList[0]}`;
-    }
-    
-    // Join with commas for clarity
-    return `on ${daysList.join(', ')}`;
-  }
-
-  /**
-   * Parse field values into an array of numbers
-   */
   function parseFieldValues(value) {
     if (value === '*') return [];
-    
     const values = [];
-    
     value.split(',').forEach(part => {
       if (part.includes('-')) {
         const [start, end] = part.split('-').map(Number);
-        for (let i = start; i <= end; i++) {
-          values.push(i);
-        }
+        for (let i = start; i <= end; i++) values.push(i);
       } else if (part.includes('/')) {
-        // Step values - just return the base for display
-        const [range, step] = part.split('/');
+        const [, step] = part.split('/');
         values.push(parseInt(step, 10));
       } else {
         values.push(parseInt(part, 10));
       }
     });
-    
     return values;
   }
 
-  /**
-   * Format time as 12-hour format
-   */
   function formatTime(hour, minute) {
     const h = hour % 12 || 12;
     const ampm = hour < 12 ? 'AM' : 'PM';
@@ -376,257 +184,302 @@
     return `${h}:${m} ${ampm}`;
   }
 
-  // ==========================================================================
-  // Next Run Calculator
-  // ==========================================================================
+  function describeTime(minute, hour) {
+    if (minute === '*' && hour === '*') return 'Every minute';
 
-  /**
-   * Calculate the next N run times for a cron expression
-   * @param {object} parsed - Parsed cron fields
-   * @param {number} count - Number of runs to calculate
-   * @returns {Date[]} Array of next run dates
-   */
-  function getNextRuns(parsed, count = 3) {
-    if (!parsed) return [];
-
-    const runs = [];
-    const now = new Date();
-    let current = new Date(now);
-    
-    // Start from the next minute
-    current.setSeconds(0);
-    current.setMilliseconds(0);
-    current.setMinutes(current.getMinutes() + 1);
-
-    const maxIterations = 525600; // One year in minutes
-    let iterations = 0;
-
-    while (runs.length < count && iterations < maxIterations) {
-      if (matchesCron(current, parsed)) {
-        runs.push(new Date(current));
-      }
-      current.setMinutes(current.getMinutes() + 1);
-      iterations++;
+    if (minute.startsWith('*/') && hour === '*') {
+      return `Every ${minute.split('/')[1]} minutes`;
     }
 
-    return runs;
+    if (minute === '*' && hour !== '*') {
+      const hourVal = parseFieldValues(hour);
+      if (hourVal.length === 1) {
+        const h = hourVal[0] % 12 || 12;
+        const ampm = hourVal[0] < 12 ? 'AM' : 'PM';
+        return `Every minute from ${h}:00–${h}:59 ${ampm}`;
+      }
+      return `Every minute during hours ${hour}`;
+    }
+
+    if (minute !== '*' && hour === '*') {
+      return minute === '0' ? 'Every hour on the hour' : `Every hour at minute ${minute}`;
+    }
+
+    if (minute !== '*' && hour.startsWith('*/')) {
+      const interval = hour.split('/')[1];
+      return minute === '0'
+        ? `Every ${interval} hours`
+        : `Every ${interval} hours at minute ${minute}`;
+    }
+
+    if (minute !== '*' && hour !== '*') {
+      const hourVal = parseFieldValues(hour);
+      const minVal = parseFieldValues(minute);
+      if (hourVal.length === 1 && minVal.length === 1) {
+        return `At ${formatTime(hourVal[0], minVal[0])}`;
+      }
+      if (minVal.length === 1 && hour.includes('-') && !hour.includes(',')) {
+        const [startH, endH] = hour.split('-').map(Number);
+        return `Every hour from ${formatTime(startH, minVal[0])} to ${formatTime(endH, minVal[0])}`;
+      }
+      if (minVal.length === 1) {
+        return `At ${hourVal.map(h => formatTime(h, minVal[0])).join(', ')}`;
+      }
+    }
+
+    return `At minute ${minute}, hour ${hour}`;
   }
 
-  /**
-   * Check if a date matches the cron expression
-   */
-  function matchesCron(date, parsed) {
-    return matchesField(date.getMinutes(), parsed.minute, 0, 59) &&
-           matchesField(date.getHours(), parsed.hour, 0, 23) &&
-           matchesField(date.getDate(), parsed.day, 1, 31) &&
-           matchesField(date.getMonth() + 1, parsed.month, 1, 12) &&
-           matchesField(date.getDay(), parsed.weekday, 0, 6);
+  function describeDayOfMonth(day) {
+    const values = parseFieldValues(day);
+    if (values.length === 1) return `on day ${values[0]}`;
+    return `on days ${values.join(', ')}`;
   }
 
-  /**
-   * Check if a value matches a cron field
-   */
-  function matchesField(value, field, min, max) {
+  function describeMonth(month) {
+    if (month.startsWith('*/')) return `every ${month.split('/')[1]} months`;
+    const values = parseFieldValues(month);
+    const names = values.map(m => MONTHS[m - 1]).filter(Boolean);
+    if (names.length === 1) return `in ${names[0]}`;
+    return `in ${names.join(', ')}`;
+  }
+
+  function describeDayOfWeek(weekday) {
+    const parts = weekday.split(',');
+    const daysList = [];
+
+    parts.forEach(part => {
+      part = part.trim();
+      if (part.includes('-')) {
+        const [start, end] = part.split('-').map(Number);
+        if (start === 1 && end === 5) daysList.push('Mon-Fri');
+        else if (start === 0 && end === 6) daysList.push('every day');
+        else daysList.push(`${WEEKDAYS[start]}-${WEEKDAYS[end]}`);
+      } else {
+        const dayNum = parseInt(part, 10);
+        if (!isNaN(dayNum) && WEEKDAYS[dayNum]) daysList.push(WEEKDAYS[dayNum]);
+      }
+    });
+
+    if (daysList.length === 0) return `on weekday ${weekday}`;
+    if (daysList.length === 1) {
+      if (daysList[0] === 'Mon-Fri') return 'Monday through Friday';
+      return `on ${daysList[0]}`;
+    }
+    return `on ${daysList.join(', ')}`;
+  }
+
+  function toHumanReadable(parsed) {
+    if (!parsed) return 'Invalid expression';
+    const parts = [describeTime(parsed.minute, parsed.hour)];
+    if (parsed.day !== '*') parts.push(describeDayOfMonth(parsed.day));
+    if (parsed.month !== '*') parts.push(describeMonth(parsed.month));
+    if (parsed.weekday !== '*') parts.push(describeDayOfWeek(parsed.weekday));
+    return parts.join(', ');
+  }
+
+  // ==========================================================================
+  // Next 5 Runs Calculator (Local & UTC)
+  // ==========================================================================
+
+  function matchesField(value, field) {
     if (field === '*') return true;
-
-    // Step values
+    if (field.includes(',')) {
+      return field.split(',').some(v => matchesField(value, v));
+    }
     if (field.includes('/')) {
       const [range, step] = field.split('/');
       const stepNum = parseInt(step, 10);
-      
-      if (range === '*') {
-        return value % stepNum === 0;
-      }
-      
-      // Range with step
+      if (range === '*') return value % stepNum === 0;
       if (range.includes('-')) {
         const [start, end] = range.split('-').map(Number);
         return value >= start && value <= end && (value - start) % stepNum === 0;
       }
-      
       const start = parseInt(range, 10);
       return value >= start && (value - start) % stepNum === 0;
     }
-
-    // Range
     if (field.includes('-')) {
       const [start, end] = field.split('-').map(Number);
       return value >= start && value <= end;
     }
-
-    // List
-    if (field.includes(',')) {
-      return field.split(',').some(v => matchesField(value, v, min, max));
-    }
-
-    // Single value
     return value === parseInt(field, 10);
   }
 
-  /**
-   * Format a date for display
-   */
-  function formatRunDate(date) {
-    const options = { 
-      weekday: 'short', 
-      month: 'short', 
-      day: 'numeric', 
+  function matchesCron(date, parsed, useUtc) {
+    const min = useUtc ? date.getUTCMinutes() : date.getMinutes();
+    const hour = useUtc ? date.getUTCHours() : date.getHours();
+    const day = useUtc ? date.getUTCDate() : date.getDate();
+    const month = (useUtc ? date.getUTCMonth() : date.getMonth()) + 1;
+    const weekday = useUtc ? date.getUTCDay() : date.getDay();
+
+    if (!matchesField(min, parsed.minute)) return false;
+    if (!matchesField(hour, parsed.hour)) return false;
+    if (!matchesField(month, parsed.month)) return false;
+
+    const dayWild = parsed.day === '*';
+    const dowWild = parsed.weekday === '*';
+    if (dayWild && dowWild) return true;
+    if (dayWild) return matchesField(weekday, parsed.weekday);
+    if (dowWild) return matchesField(day, parsed.day);
+    return matchesField(day, parsed.day) || matchesField(weekday, parsed.weekday);
+  }
+
+  function getNextRuns(parsed, count, useUtc) {
+    if (!parsed) return [];
+    const runs = [];
+    const current = new Date();
+    current.setSeconds(0, 0);
+    current.setMinutes(current.getMinutes() + 1);
+
+    const maxIterations = 525600;
+    for (let i = 0; i < maxIterations && runs.length < count; i++) {
+      if (matchesCron(current, parsed, useUtc)) {
+        runs.push(new Date(current));
+      }
+      current.setMinutes(current.getMinutes() + 1);
+    }
+    return runs;
+  }
+
+  function formatRunDate(date, useUtc) {
+    const options = {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
       year: 'numeric',
       hour: 'numeric',
       minute: '2-digit',
       hour12: true
     };
-    return date.toLocaleDateString('en-US', options);
+    if (useUtc) options.timeZone = 'UTC';
+    const formatted = date.toLocaleString('en-US', options);
+    return useUtc ? `${formatted} UTC` : formatted;
   }
 
   // ==========================================================================
-  // UI Updates
+  // Snippets
   // ==========================================================================
 
-  /**
-   * Update the visual breakdown of cron fields.
-   * If quartzFields is provided, those fields get a special Quartz highlight.
-   */
-  function updateBreakdown(parsed, quartzFields) {
-    const fields = ['minute', 'hour', 'day', 'month', 'weekday'];
-    
-    fields.forEach(field => {
-      const element = document.querySelector(`.cron-field[data-field="${field}"]`);
-      const valueSpan = element.querySelector('.field-value');
-      
-      // Remove previous state classes
-      element.classList.remove('highlight', 'quartz-highlight');
+  function formatSnippet(expression, target) {
+    const expr = expression || '* * * * *';
+    if (target === 'k8s') {
+      return `apiVersion: batch/v1\nkind: CronJob\nspec:\n  schedule: "${expr}"\n  concurrencyPolicy: Forbid`;
+    }
+    if (target === 'github') {
+      return `on:\n  schedule:\n    - cron: '${expr}' # runs in UTC`;
+    }
+    return `${expr} /path/to/script.sh >> /var/log/myjob.log 2>&1`;
+  }
 
-      if (parsed && parsed[field]) {
-        valueSpan.textContent = parsed[field];
+  // ==========================================================================
+  // UI Rendering & Bidirectional Builder Sync
+  // ==========================================================================
 
-        if (quartzFields && quartzFields[field]) {
-          // Quartz-specific character detected in this field
-          element.classList.add('quartz-highlight');
-        } else {
-          element.classList.add('highlight');
-        }
+  function updateFieldHint(index) {
+    activeFieldIndex = index;
+    const meta = FIELD_META[index];
+    el.fieldButtons.forEach((btn, i) => {
+      btn.classList.toggle('is-selected', i === index);
+    });
+    if (el.fieldHintText && meta) {
+      el.fieldHintText.innerHTML = `<strong>${meta.label} (${meta.range}):</strong> ${meta.help}`;
+    }
+  }
+
+  function syncBuilderSelects(parsed) {
+    if (!parsed) return;
+    FIELD_META.forEach((meta, idx) => {
+      const select = el.builderSelects[idx];
+      if (!select) return;
+      const val = parsed[meta.key];
+      const existingCustom = select.querySelector('option[data-custom="true"]');
+      const hasOption = Array.from(select.options).some(opt => !opt.dataset.custom && opt.value === val);
+
+      if (hasOption) {
+        if (existingCustom) existingCustom.remove();
+        select.value = val;
       } else {
-        valueSpan.textContent = '*';
+        let customOpt = existingCustom;
+        if (!customOpt) {
+          customOpt = document.createElement('option');
+          customOpt.dataset.custom = 'true';
+          select.appendChild(customOpt);
+        }
+        customOpt.value = val;
+        customOpt.textContent = `Custom (${val})`;
+        select.value = val;
       }
     });
   }
 
-  /**
-   * Build the Quartz suggestion HTML with a link to the Quartz tool
-   * @param {string} inputVal - The raw expression to pass as a query param
-   * @param {string} reason - Short reason text (e.g. "6-7 fields" or specific chars)
-   * @returns {string} HTML string
-   */
+  function updateBreakdown(parsed, quartzFields, errorField) {
+    FIELD_META.forEach(meta => {
+      const btn = document.querySelector(`.cron-field[data-field="${meta.key}"]`);
+      if (!btn) return;
+      const valEl = btn.querySelector('.field-value');
+      btn.classList.remove('quartz-highlight', 'is-error');
+
+      if (parsed && parsed[meta.key]) {
+        valEl.textContent = parsed[meta.key];
+        if (quartzFields && quartzFields[meta.key]) {
+          btn.classList.add('quartz-highlight');
+        } else if (errorField === meta.key) {
+          btn.classList.add('is-error');
+        }
+      } else {
+        valEl.textContent = '*';
+      }
+    });
+  }
+
   function buildQuartzSuggestion(inputVal, reason) {
     return '<span class="quartz-suggestion">' +
-      '<i class="fas fa-info-circle"></i> ' +
+      '<i class="fas fa-info-circle" aria-hidden="true"></i> ' +
       'This looks like a <strong>Quartz Scheduler</strong> expression (' + reason + '). ' +
       '<a href="/tools/quartz-scheduler/?expr=' + encodeURIComponent(inputVal) +
       '" class="quartz-link" onclick="' +
-      "if(typeof gtag==='function'){gtag('event','cross_tool_switch',{'event_category':'Cron Tool','event_label':'to_quartz_from_suggestion','value':'" + reason + "'})}" +
-      '">Try the Quartz Scheduler Cron Tool instead →</a>' +
+      "if(typeof gtag==='function'){gtag('event','cross_tool_switch',{'event_category':'Cron Tool','event_label':'to_quartz_from_suggestion'})}" +
+      '">Open in Quartz Scheduler Cron Tool &rarr;</a>' +
       '</span>';
   }
 
-  /**
-   * Update the human-readable description
-   */
-  function updateHumanReadable(parsed, isValid, quartzFields) {
-    // Reset state classes
-    elements.humanReadable.classList.remove('error', 'quartz-info', 'valid');
-
-    if (!isValid) {
-      const inputVal = elements.cronInput.value.trim();
-      const fieldCount = inputVal.split(/\s+/).length;
-
-      if (fieldCount === 6 || fieldCount === 7) {
-        // 6 or 7 fields: clearly a Quartz expression
-        elements.humanReadable.innerHTML = buildQuartzSuggestion(inputVal, fieldCount + ' fields');
-        elements.humanReadable.classList.add('quartz-info');
-      } else if (quartzFields) {
-        // 5 fields but contains ?, L, W, or #
-        const chars = [];
-        if (inputVal.includes('?')) chars.push('?');
-        if (/L/i.test(inputVal)) chars.push('L');
-        if (/W/i.test(inputVal)) chars.push('W');
-        if (inputVal.includes('#')) chars.push('#');
-        const charList = chars.map(c => '<code>' + c + '</code>').join(', ');
-        elements.humanReadable.innerHTML = buildQuartzSuggestion(
-          inputVal,
-          'uses ' + charList + ' syntax'
-        );
-        elements.humanReadable.classList.add('quartz-info');
-      } else {
-        elements.humanReadable.textContent = 'Invalid cron expression';
-        elements.humanReadable.classList.add('error');
-      }
-    } else {
-      elements.humanReadable.innerHTML =
-        '<i class="fas fa-check-circle valid-icon"></i> ' + toHumanReadable(parsed);
-      elements.humanReadable.classList.add('valid');
-    }
+  function setStatus(kind, text) {
+    if (!el.resultStatus) return;
+    el.resultStatus.className = 'tw-status tw-status--' + kind;
+    el.resultStatus.textContent = text;
   }
 
-  /**
-   * Update the next runs list
-   */
-  function updateNextRuns(parsed, isValid, quartzFields) {
-    elements.nextRuns.innerHTML = '';
-
-    if (!isValid) {
-      const li = document.createElement('li');
-      li.className = 'placeholder';
-      if (quartzFields) {
-        li.textContent = 'Use the Quartz Scheduler tool to see next runs';
-      } else {
-        li.textContent = 'Fix the expression to see upcoming runs';
-      }
-      elements.nextRuns.appendChild(li);
-      return;
+  function render() {
+    const raw = el.cronInput.value.trim();
+    const useUtc = el.tzSelect && el.tzSelect.value === 'utc';
+    if (el.tzIndicator) {
+      el.tzIndicator.textContent = useUtc ? 'UTC' : 'Local time';
     }
 
-    const runs = getNextRuns(parsed, 3);
-
-    if (runs.length === 0) {
-      const li = document.createElement('li');
-      li.className = 'placeholder';
-      li.textContent = 'No runs found in the next year';
-      elements.nextRuns.appendChild(li);
-      return;
-    }
-
-    runs.forEach(run => {
-      const li = document.createElement('li');
-      li.innerHTML = `<i class="fas fa-check-circle"></i> ${formatRunDate(run)}`;
-      elements.nextRuns.appendChild(li);
+    el.presetBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.dataset.preset === raw ? 'true' : 'false');
     });
-  }
 
-  /**
-   * Parse the current input and update all displays
-   */
-  function parseAndUpdate() {
-    const expression = elements.cronInput.value.trim();
-    
-    if (!expression) {
-      updateBreakdown(null);
-      elements.humanReadable.textContent = 'Enter a cron expression above to see its description';
-      elements.humanReadable.classList.remove('error', 'quartz-info', 'valid');
-      elements.nextRuns.innerHTML = '<li class="placeholder">Parse an expression to see upcoming runs</li>';
+    if (!raw) {
+      updateBreakdown(null, null, null);
+      setStatus('idle', 'Enter a 5-field cron expression');
+      el.humanReadable.className = 'cron-translation';
+      el.humanReadable.textContent = 'Enter a cron expression to translate it to plain English';
+      el.nextRuns.innerHTML = '<li class="placeholder">Enter an expression to preview upcoming runs</li>';
+      el.snippetCode.textContent = formatSnippet('* * * * *', activeSnippet);
       return;
     }
 
-    const parts = expression.split(/\s+/);
-    const parsed = parseCron(expression);
-    const isValid = isValidCron(parsed);
+    const parts = raw.split(/\s+/);
+    const parsed = parseCron(raw);
     const quartzFields = detectQuartzFields(parsed);
+    const validation = validateCron(parsed);
 
-    // For 6/7 field expressions (Quartz), map fields onto the 5-field breakdown
-    // so users see the values highlighted. Quartz format: sec min hour dom month dow [year]
     let displayParsed = parsed;
-    let displayQuartzFields = quartzFields;
-    if (!parsed && (parts.length === 6 || parts.length === 7)) {
+    let displayQuartz = quartzFields;
+    const is6or7 = !parsed && (parts.length === 6 || parts.length === 7);
+
+    if (is6or7) {
       displayParsed = {
         minute: parts[1],
         hour: parts[2],
@@ -634,316 +487,278 @@
         month: parts[4],
         weekday: parts[5] || '*'
       };
-      // Highlight only the fields that contain Quartz-specific characters
-      displayQuartzFields = {};
+      displayQuartz = {};
       const fieldMap = { minute: 1, hour: 2, day: 3, month: 4, weekday: 5 };
-      Object.keys(fieldMap).forEach(field => {
-        if (hasQuartzChars(parts[fieldMap[field]])) {
-          displayQuartzFields[field] = true;
-        }
+      Object.keys(fieldMap).forEach(key => {
+        if (hasQuartzChars(parts[fieldMap[key]])) displayQuartz[key] = true;
       });
-      // If no specific Quartz chars found, it's still a Quartz expression (6/7 fields)
-      // Mark none as quartz-highlight but the suggestion will still show
     }
 
-    updateBreakdown(displayParsed, displayQuartzFields);
-    updateHumanReadable(parsed, isValid, quartzFields);
-    // Show Quartz-specific message in next runs if Quartz chars detected or 6/7 fields
-    const isQuartzLike = quartzFields || (parts.length === 6 || parts.length === 7);
-    updateNextRuns(parsed, isValid, isQuartzLike);
-  }
+    updateBreakdown(displayParsed, displayQuartz, validation.errorField);
 
-  // ==========================================================================
-  // Builder Mode
-  // ==========================================================================
+    if (validation.valid) {
+      const description = toHumanReadable(parsed);
+      syncBuilderSelects(parsed);
+      setStatus('ok', `Valid · ${description}`);
+      el.humanReadable.className = 'cron-translation valid';
+      el.humanReadable.innerHTML = `<i class="fas fa-check-circle valid-icon" aria-hidden="true"></i>${description}`;
+      el.snippetCode.textContent = formatSnippet(raw, activeSnippet);
 
-  /**
-   * Initialize the builder mode UI (compact dropdowns)
-   */
-  function initBuilder() {
-    const selects = document.querySelectorAll('.builder-col select');
-    selects.forEach(select => {
-      select.addEventListener('change', updateGeneratedCron);
-    });
-  }
-
-  /**
-   * Update the generated cron expression from builder dropdowns
-   */
-  function updateGeneratedCron() {
-    const minute = document.getElementById('minute-select')?.value || '*';
-    const hour = document.getElementById('hour-select')?.value || '*';
-    const day = document.getElementById('day-select')?.value || '*';
-    const month = document.getElementById('month-select')?.value || '*';
-    const weekday = document.getElementById('weekday-select')?.value || '*';
-
-    const expression = `${minute} ${hour} ${day} ${month} ${weekday}`;
-    
-    elements.generatedCron.textContent = expression;
-    
-    const parsed = parseCron(expression);
-    const isValid = isValidCron(parsed);
-    
-    elements.generatedDescription.textContent = toHumanReadable(parsed);
-    
-    // Update Next 5 Runs for build mode
-    updateBuildNextRuns(parsed, isValid);
-  }
-
-  /**
-   * Update the Next 5 Runs list for Build Mode
-   */
-  function updateBuildNextRuns(parsed, isValid) {
-    if (!elements.buildNextRuns) return;
-    
-    elements.buildNextRuns.innerHTML = '';
-
-    if (!isValid) {
-      const li = document.createElement('li');
-      li.className = 'placeholder';
-      li.textContent = 'Invalid expression';
-      elements.buildNextRuns.appendChild(li);
+      const runs = getNextRuns(parsed, 5, useUtc);
+      el.nextRuns.innerHTML = '';
+      if (runs.length === 0) {
+        el.nextRuns.innerHTML = '<li class="placeholder">No runs found in the next year</li>';
+      } else {
+        runs.forEach((run, idx) => {
+          const li = document.createElement('li');
+          li.innerHTML =
+            `<span><span class="run-index">${idx + 1}.</span>${formatRunDate(run, useUtc)}</span>` +
+            (idx === 0 ? '<span class="run-next-tag">Next</span>' : '');
+          el.nextRuns.appendChild(li);
+        });
+      }
       return;
     }
 
-    const runs = getNextRuns(parsed, 3);
-
-    if (runs.length === 0) {
-      const li = document.createElement('li');
-      li.className = 'placeholder';
-      li.textContent = 'No runs found in the next year';
-      elements.buildNextRuns.appendChild(li);
+    if (is6or7 || quartzFields) {
+      let reason = `${parts.length} fields`;
+      if (quartzFields) {
+        const chars = [];
+        if (raw.includes('?')) chars.push('?');
+        if (/L/i.test(raw)) chars.push('L');
+        if (/W/i.test(raw)) chars.push('W');
+        if (raw.includes('#')) chars.push('#');
+        reason = 'uses ' + chars.map(c => `<code>${c}</code>`).join(', ') + ' syntax';
+      }
+      setStatus('warn', 'Quartz syntax detected');
+      el.humanReadable.className = 'cron-translation quartz-info';
+      el.humanReadable.innerHTML = buildQuartzSuggestion(raw, reason);
+      el.nextRuns.innerHTML = '<li class="placeholder">Use the Quartz Scheduler tool to preview runs</li>';
+      el.snippetCode.textContent = formatSnippet(raw, activeSnippet);
       return;
     }
 
-    runs.forEach(run => {
-      const li = document.createElement('li');
-      li.innerHTML = `<i class="fas fa-check-circle"></i> ${formatRunDate(run)}`;
-      elements.buildNextRuns.appendChild(li);
-    });
+    setStatus('error', validation.message);
+    el.humanReadable.className = 'cron-translation error';
+    el.humanReadable.textContent = validation.message;
+    el.nextRuns.innerHTML = '<li class="placeholder">Fix the expression to preview upcoming runs</li>';
+    el.snippetCode.textContent = formatSnippet(raw, activeSnippet);
   }
 
   // ==========================================================================
-  // Event Handlers
+  // URL State & Clipboard
   // ==========================================================================
 
-  /**
-   * Handle tab switching
-   */
-  function handleTabClick(e) {
-    const mode = e.currentTarget.dataset.mode;
-    
-    // Track mode switch
-    trackEvent('mode_switch', mode);
-    
-    // Update tab states
-    elements.modeTabs.forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.mode === mode);
-    });
-    
-    // Update content visibility
-    elements.modeContents.forEach(content => {
-      content.classList.toggle('active', content.id === `${mode}-mode`);
-    });
-  }
-
-  /**
-   * Handle example button clicks
-   */
-  function handleExampleClick(e) {
-    const cron = e.currentTarget.dataset.cron;
-    
-    // Track example usage
-    trackEvent('example_click', cron);
-    
-    // Switch to parse mode
-    elements.modeTabs.forEach(tab => {
-      tab.classList.toggle('active', tab.dataset.mode === 'parse');
-    });
-    elements.modeContents.forEach(content => {
-      content.classList.toggle('active', content.id === 'parse-mode');
-    });
-    
-    // Set the expression and parse
-    elements.cronInput.value = cron;
-    parseAndUpdate();
-    
-    // Update URL with the example expression
-    updateURL(cron);
-    
-    // Scroll to top of tool
-    document.querySelector('.cron-tool').scrollIntoView({ behavior: 'smooth' });
-  }
-
-  /**
-   * Handle copy button click
-   */
-  function handleCopyClick() {
-    const text = elements.generatedCron.textContent;
-    
-    // Track copy action
-    trackEvent('copy_expression', text);
-    
-    navigator.clipboard.writeText(text).then(() => {
-      // Show success state
-      elements.copyBtn.classList.add('copied');
-      elements.copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-      
-      setTimeout(() => {
-        elements.copyBtn.classList.remove('copied');
-        elements.copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
-      }, 2000);
-    });
-  }
-
-  /**
-   * Handle share button click - copies shareable URL to clipboard
-   */
-  function handleShareClick() {
-    const expression = elements.generatedCron.textContent;
-    const url = new URL(window.location.origin + window.location.pathname);
-    url.searchParams.set('expr', expression);
-    const shareUrl = url.toString();
-    
-    // Track share action
-    trackEvent('share_expression', expression);
-    
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      // Show success state
-      const shareBtn = document.getElementById('share-btn');
-      shareBtn.classList.add('copied');
-      shareBtn.innerHTML = '<i class="fas fa-check"></i> Link Copied!';
-      
-      setTimeout(() => {
-        shareBtn.classList.remove('copied');
-        shareBtn.innerHTML = '<i class="fas fa-share-alt"></i> Share';
-      }, 2000);
-    });
-  }
-
-  // ==========================================================================
-  // URL State Management (for shareable links)
-  // ==========================================================================
-
-  /**
-   * Get cron expression from URL query parameter
-   * @returns {string|null} The cron expression or null
-   */
   function getExpressionFromURL() {
     const params = new URLSearchParams(window.location.search);
     const expr = params.get('expr');
-    if (expr) {
-      // URL decode and replace + with space (common URL encoding for spaces)
-      return decodeURIComponent(expr).replace(/\+/g, ' ');
-    }
-    return null;
+    return expr ? decodeURIComponent(expr).replace(/\+/g, ' ') : null;
   }
 
-  /**
-   * Update URL with current cron expression (without page reload)
-   * @param {string} expression - The cron expression to save in URL
-   */
   function updateURL(expression) {
-    if (!expression || expression.trim() === '') {
-      // Remove the parameter if empty
-      const url = new URL(window.location);
-      url.searchParams.delete('expr');
-      window.history.replaceState({}, '', url);
-      return;
-    }
-    
     const url = new URL(window.location);
-    url.searchParams.set('expr', expression.trim());
+    if (!expression || !expression.trim()) {
+      url.searchParams.delete('expr');
+    } else {
+      url.searchParams.set('expr', expression.trim());
+    }
     window.history.replaceState({}, '', url);
   }
 
-  /**
-   * Parse and update with URL state awareness
-   */
-  function parseAndUpdateWithURL() {
-    const expression = elements.cronInput.value.trim();
-    parseAndUpdate();
-    updateURL(expression);
+  function flashButton(btn, successHtml, originalHtml) {
+    btn.classList.add('copied');
+    btn.innerHTML = successHtml;
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = originalHtml;
+    }, 1800);
   }
 
   // ==========================================================================
-  // Initialize
+  // Panel Resizer (desktop)
+  // ==========================================================================
+
+  function initResizer() {
+    if (!el.panelResizer || !el.editorPanels || !el.inputPanel || !el.outputPanel) return;
+    let dragging = false;
+
+    el.panelResizer.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      dragging = true;
+      el.panelResizer.classList.add('dragging');
+      document.body.classList.add('resizing');
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      const rect = el.editorPanels.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      const clamped = Math.min(70, Math.max(30, pct));
+      el.inputPanel.style.flex = `0 0 ${clamped}%`;
+      el.outputPanel.style.flex = '1 1 0';
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false;
+      el.panelResizer.classList.remove('dragging');
+      document.body.classList.remove('resizing');
+    });
+  }
+
+  // ==========================================================================
+  // Init
   // ==========================================================================
 
   function init() {
-    // Check for expression in URL first
-    const urlExpression = getExpressionFromURL();
-    
-    // Tab switching
-    elements.modeTabs.forEach(tab => {
-      tab.addEventListener('click', handleTabClick);
+    el.cronInput.addEventListener('input', () => {
+      render();
+      updateURL(el.cronInput.value);
     });
 
-    // Parse mode
-    elements.parseBtn.addEventListener('click', () => {
-      const expression = elements.cronInput.value.trim();
-      if (expression) {
-        trackEvent('parse_expression', expression);
-      }
-      parseAndUpdateWithURL();
-    });
-    elements.cronInput.addEventListener('keyup', (e) => {
-      if (e.key === 'Enter') {
-        const expression = elements.cronInput.value.trim();
-        if (expression) {
-          trackEvent('parse_expression', expression);
-        }
-        parseAndUpdateWithURL();
-      }
-    });
-    
-    // Real-time parsing as user types (with URL update)
-    elements.cronInput.addEventListener('input', parseAndUpdateWithURL);
-
-    // Example buttons (legacy support)
-    elements.exampleBtns.forEach(btn => {
-      btn.addEventListener('click', handleExampleClick);
-    });
-
-    // Example table rows
-    elements.exampleRows.forEach(row => {
-      row.addEventListener('click', handleExampleClick);
-    });
-
-    // Copy button
-    elements.copyBtn.addEventListener('click', handleCopyClick);
-
-    // Share button
-    const shareBtn = document.getElementById('share-btn');
-    if (shareBtn) {
-      shareBtn.addEventListener('click', handleShareClick);
+    if (el.tzSelect) {
+      el.tzSelect.addEventListener('change', render);
     }
 
-    // Initialize builder
-    initBuilder();
-    
-    // Initialize build mode with default values
-    updateGeneratedCron();
-    
-    // Set expression: use URL param if available, otherwise use default
-    if (urlExpression) {
-      elements.cronInput.value = urlExpression;
-      trackEvent('url_load', urlExpression);
+    el.fieldButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => updateFieldHint(idx));
+    });
+
+    el.builderSelects.forEach((select, idx) => {
+      if (!select) return;
+      select.addEventListener('change', () => {
+        const parts = el.cronInput.value.trim().split(/\s+/).filter(Boolean);
+        const normalized = parts.length === 5 ? parts : ['*', '*', '*', '*', '*'];
+        normalized[idx] = select.value;
+        el.cronInput.value = normalized.join(' ');
+        updateFieldHint(idx);
+        render();
+        updateURL(el.cronInput.value);
+        trackEvent('builder_change', FIELD_META[idx].key);
+      });
+    });
+
+    el.presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        el.cronInput.value = btn.dataset.preset;
+        render();
+        updateURL(btn.dataset.preset);
+        trackEvent('preset_click', btn.dataset.preset);
+      });
+    });
+
+    el.snippetTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeSnippet = tab.dataset.snippet;
+        el.snippetTabs.forEach(t => {
+          t.setAttribute('aria-pressed', t === tab ? 'true' : 'false');
+        });
+        el.snippetCode.textContent = formatSnippet(el.cronInput.value.trim(), activeSnippet);
+      });
+    });
+
+    if (el.copySnippetBtn) {
+      const origSnippetHtml = el.copySnippetBtn.innerHTML;
+      el.copySnippetBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(el.snippetCode.textContent).then(() => {
+          flashButton(el.copySnippetBtn, '<i class="fas fa-check" aria-hidden="true"></i> Copied', origSnippetHtml);
+          trackEvent('copy_snippet', activeSnippet);
+        });
+      });
+    }
+
+    if (el.copyBtn) {
+      const origCopyHtml = el.copyBtn.innerHTML;
+      el.copyBtn.addEventListener('click', () => {
+        const text = el.cronInput.value.trim();
+        trackEvent('copy_expression', text);
+        navigator.clipboard.writeText(text).then(() => {
+          flashButton(el.copyBtn, '<i class="fas fa-check" aria-hidden="true"></i><span>Copied</span>', origCopyHtml);
+        });
+      });
+    }
+
+    if (el.shareBtn) {
+      const origShareHtml = el.shareBtn.innerHTML;
+      el.shareBtn.addEventListener('click', () => {
+        const expression = el.cronInput.value.trim();
+        const url = new URL(window.location.origin + window.location.pathname);
+        if (expression) url.searchParams.set('expr', expression);
+        trackEvent('share_expression', expression);
+        navigator.clipboard.writeText(url.toString()).then(() => {
+          flashButton(el.shareBtn, '<i class="fas fa-check" aria-hidden="true"></i><span>Link copied</span>', origShareHtml);
+        });
+      });
+    }
+
+    if (el.sampleBtn) {
+      el.sampleBtn.addEventListener('click', () => {
+        sampleCursor = (sampleCursor + 1) % SAMPLES.length;
+        el.cronInput.value = SAMPLES[sampleCursor];
+        render();
+        updateURL(SAMPLES[sampleCursor]);
+      });
+    }
+
+    if (el.resetBtn) {
+      el.resetBtn.addEventListener('click', () => {
+        el.cronInput.value = '* * * * *';
+        render();
+        updateURL('* * * * *');
+      });
+    }
+
+    el.exampleRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const cron = row.dataset.cron;
+        el.cronInput.value = cron;
+        render();
+        updateURL(cron);
+        trackEvent('example_click', cron);
+        document.getElementById('cron-workbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    el.filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.category;
+        el.filterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        el.exampleRows.forEach(row => {
+          row.hidden = cat !== 'all' && row.dataset.category !== cat;
+        });
+      });
+    });
+
+    el.mobileTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('aria-controls');
+        el.mobileTabs.forEach(t => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        el.inputPanel.classList.toggle('is-active', target === 'input-panel');
+        el.outputPanel.classList.toggle('is-active', target === 'output-panel');
+      });
+    });
+
+    initResizer();
+    updateFieldHint(activeFieldIndex);
+
+    const urlExpr = getExpressionFromURL();
+    if (urlExpr) {
+      el.cronInput.value = urlExpr;
+      trackEvent('url_load', urlExpr);
     } else {
-      elements.cronInput.value = '0 9 * * 1-5';
+      el.cronInput.value = '0 9 * * 1-5';
     }
-    parseAndUpdate();
-    
-    // Track tool load
+    render();
     trackEvent('tool_load', 'cron_expression_tool');
   }
 
-  // Start when DOM is ready
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-
 })();
-

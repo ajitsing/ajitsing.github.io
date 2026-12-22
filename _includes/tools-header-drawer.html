@@ -6,7 +6,8 @@
   <ul class="thd-chips">
     {%- for chip in thd_chips -%}
     {%- assign chip_parts = chip | split: ":" -%}
-    {%- assign chip_tool = site.data.tools[chip_parts[0]] -%}
+    {%- assign chip_key = chip_parts[0] | strip -%}
+    {%- assign chip_tool = site.data.tools[chip_key] -%}
     {%- if chip_tool -%}
     <li><a class="thd-chip" href="{{ chip_tool.link | relative_url }}" title="{{ chip_tool.title }}">{{ chip_parts[1] | default: chip_tool.title }}</a></li>
     {%- endif -%}

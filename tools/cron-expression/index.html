@@ -5,16 +5,18 @@ subtitle: "Free online cron expression generator. Build, generate, validate, and
 seo: true
 description: "Free online cron expression generator and translator. Generate and build cron expressions visually, convert cron jobs to plain English, validate syntax, and check next run times for Linux, Kubernetes CronJobs, GitHub Actions, and CI/CD pipeline schedules."
 keywords: "cron expression generator, cron generator, cron generate, generate crontab, cron expression creator, cronjob schedule generator, cron schedule generator, online cron generator, crontab generator, cron builder, cron expression, cron expression translator, cron expressions, cron job expression, cron schedule translator, cronjob translator, crontab translator, cron translator, cron job translator, crontab expression, cronexpression, cron syntax checker, cron expression online, cron job expression evaluator, cron parser, cron job scheduler, crontab guru alternative, cron expression examples, cron checker, kubernetes cronjob, kubernetes cronjob schedule, github actions cron, gitlab ci pipeline schedule, azure devops cron schedule, aws eventbridge cron, ci/cd pipeline schedule, cron concurrencypolicy"
+last_modified_at: 2026-12-22
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 thumbnail: /assets/img/tools/cron-expression-thumbnail.png
 share-img: /assets/img/tools/cron-expression-thumbnail.png
 permalink: /tools/cron-expression/
 social-share: true
 hide-explore-posts: true
 css:
-  - /assets/css/tools-sidebar.css
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
   - /assets/css/cron-tool.css
 ---
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:locale" content="en_US">
 
 <!-- Structured Data: WebPage -->
@@ -36,20 +38,18 @@ css:
   "author": {
     "@type": "Person",
     "name": "Ajit Singh",
-    "url": "https://singhajit.com"
+    "url": "https://singhajit.com/aboutme/"
   },
   "featureList": [
     "Cron expression generator to build cron schedules from dropdowns",
-    "Generate a ready-to-use crontab line and copy it instantly",
+    "Generate a ready-to-use crontab line, Kubernetes CronJob, or GitHub Actions schedule",
     "Translate cron expressions to human-readable text",
     "Cron checker to validate and check cron syntax for errors",
-    "Calculate next 5 execution times",
+    "Calculate next 5 execution times in local time or UTC",
     "Visual cron expression builder, generator, and creator",
-    "Cron job translator for evaluating expressions online",
     "Common cron examples library",
     "Works offline. No server required",
-    "Compatible with Linux crontab, Kubernetes CronJobs, GitHub Actions, GitLab CI, and Azure DevOps",
-    "Production scheduling guidance for CI/CD pipelines and Kubernetes CronJobs"
+    "Compatible with Linux crontab, Kubernetes CronJobs, GitHub Actions, GitLab CI, and Azure DevOps"
   ],
   "screenshot": "https://singhajit.com/assets/img/tools/cron-expression-thumbnail.png",
   "softwareHelp": {
@@ -61,7 +61,7 @@ css:
 }
 </script>
 
-<!-- Structured Data: HowTo for Featured Snippets -->
+<!-- Structured Data: HowTo -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,17 +85,17 @@ css:
       "@type": "HowToStep",
       "position": 3,
       "name": "Use the cron checker and translator to validate",
-      "text": "Enter your cron expression or crontab expression in the cron checker above. The cron job translator will validate your expression, translate it to human-readable text, and show the next scheduled run times."
+      "text": "Enter your cron expression or build one with the visual dropdowns above. The tool validates your expression, translates it to plain English, and previews the next 5 scheduled run times."
     }
   ],
   "tool": {
     "@type": "HowToTool",
-    "name": "Cron Expression Checker & Translator"
+    "name": "Cron Expression Generator & Translator"
   }
 }
 </script>
 
-<!-- Structured Data: FAQPage for Rich Snippets -->
+<!-- Structured Data: FAQPage -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -114,7 +114,7 @@ css:
       "name": "How do I generate a cron expression?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Open the Cron Expression Generator tab above and choose your schedule using the Minute, Hour, Day, Month, and Weekday dropdowns. The cron generator instantly creates the matching expression (for example, '0 9 * * 1-5' for 9 AM on weekdays), shows a plain-English description, and lists the next run times. Click Copy to use the generated expression."
+        "text": "Choose your schedule using the Minute, Hour, Day, Month, and Weekday dropdowns in the builder above, or type directly into the expression input. The cron generator instantly creates the matching expression (for example, '0 9 * * 1-5' for 9 AM on weekdays), shows a plain-English description, and lists the next 5 run times. Click Copy to use the generated expression."
       }
     },
     {
@@ -146,7 +146,7 @@ css:
       "name": "What is a cron job translator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A cron job translator (also called cron expression translator) is a tool that converts cron expressions into human-readable text. Instead of reading '0 9 * * 1-5' and trying to decode it manually, a cron expression translator instantly tells you it means 'At 9:00 AM, Monday through Friday'. This helps developers understand and verify their cron schedules."
+        "text": "A cron job translator (also called cron expression translator) is a tool that converts cron expressions into human-readable text. Instead of reading '0 9 * * 1-5' and trying to decode it manually, a cron expression translator instantly tells you it means 'At 9:00 AM, Monday through Friday'."
       }
     },
     {
@@ -154,7 +154,7 @@ css:
       "name": "How do I translate a cron expression to human-readable text?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use an online cron expression translator tool. Enter your cron expression and it will instantly convert it to plain English, showing you exactly when your cron job will run next. This works for any valid crontab expression."
+        "text": "Enter your cron expression in the workbench above and it will instantly convert it to plain English, showing you exactly when your cron job will run next."
       }
     },
     {
@@ -162,7 +162,7 @@ css:
       "name": "How do I check if my cron syntax is correct?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use a cron syntax checker tool. Paste your cron expression, and the tool will validate it, highlight any errors, and translate it to human-readable format. If your crontab expression is valid, you'll see the next scheduled run times."
+        "text": "Paste your cron expression into the input above. The tool validates every field, highlights any syntax error, translates it to human-readable format, and lists the next 5 scheduled run times."
       }
     },
     {
@@ -202,7 +202,7 @@ css:
       "name": "How do I run a cron job on the first day of every month?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To schedule a task for the first day of each month, use '0 0 1 * *'. This runs at midnight on day 1 of every month. Change the time fields if you need a different time."
+        "text": "To schedule a task for the first day of each month, use '0 0 1 * *'. This runs at midnight on day 1 of every month."
       }
     },
     {
@@ -210,7 +210,7 @@ css:
       "name": "What is the difference between cron and crontab?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cron is the daemon (background service) that executes scheduled tasks. Crontab is the file where you define those scheduled tasks using cron expressions. You edit your crontab with 'crontab -e' command."
+        "text": "Cron is the daemon (background service) that executes scheduled tasks. Crontab is the file where you define those scheduled tasks using cron expressions. You edit your crontab with 'crontab -e'."
       }
     },
     {
@@ -234,7 +234,7 @@ css:
       "name": "Does this tool work with Kubernetes CronJobs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! This tool uses standard 5-field cron syntax which is compatible with Linux crontab, Kubernetes CronJobs, GitHub Actions schedules, AWS EventBridge, and most scheduling systems."
+        "text": "Yes. This tool uses standard 5-field cron syntax which is compatible with Linux crontab, Kubernetes CronJobs, GitHub Actions schedules, GitLab CI, and Azure DevOps."
       }
     },
     {
@@ -250,7 +250,7 @@ css:
       "name": "How do I run a cron job every Sunday?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "To run a job every Sunday, set the weekday field (last field) to 0. For example, '0 2 * * 0' runs every Sunday at 2 AM. Note: Some systems also accept 7 as Sunday."
+        "text": "To run a job every Sunday, set the weekday field (last field) to 0. For example, '0 2 * * 0' runs every Sunday at 2 AM. Some systems also accept 7 as Sunday."
       }
     },
     {
@@ -258,7 +258,7 @@ css:
       "name": "Does this tool work with GitLab CI/CD pipeline schedules?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. GitLab pipeline schedules use standard 5-field cron syntax. Generate the expression here and paste it into the Interval Pattern field when creating a pipeline schedule under Build, Pipeline schedules, or via the API. Each GitLab schedule has its own timezone setting, so you are not limited to UTC."
+        "text": "Yes. GitLab pipeline schedules use standard 5-field cron syntax. Generate the expression here and paste it into the Interval Pattern field when creating a pipeline schedule under Build, Pipeline schedules, or via the API."
       }
     },
     {
@@ -266,7 +266,7 @@ css:
       "name": "How is Azure DevOps cron different from Linux crontab?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Azure DevOps uses the same 5-field cron syntax as Linux crontab, but you place it in pipeline YAML under 'schedules: - cron:' instead of a crontab file, and it is interpreted in UTC by default. The expression itself is identical, so an expression you build here works in both, just account for the timezone offset."
+        "text": "Azure DevOps uses the same 5-field cron syntax as Linux crontab, placed in pipeline YAML under 'schedules: - cron:', and it is interpreted in UTC by default."
       }
     },
     {
@@ -274,7 +274,7 @@ css:
       "name": "How do I stop a cron job from overlapping with itself?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If a job runs longer than its interval, a second copy can start before the first finishes. On Linux, wrap the command in flock, for example 'flock -n /tmp/myjob.lock /path/to/script.sh'. In a Kubernetes CronJob, set concurrencyPolicy to Forbid so the scheduler skips a run while the previous one is still active. This is essential for jobs that write to a database or shared files."
+        "text": "On Linux, wrap the command in flock, for example 'flock -n /tmp/myjob.lock /path/to/script.sh'. In a Kubernetes CronJob, set concurrencyPolicy to Forbid so the scheduler skips a run while the previous one is still active."
       }
     }
   ]
@@ -302,14 +302,14 @@ css:
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Cron Expression Generator, Translator & Checker",
+      "name": "Cron Expression Generator & Translator",
       "item": "https://singhajit.com/tools/cron-expression/"
     }
   ]
 }
 </script>
 
-<!-- Structured Data: Table for Rich Snippets in Search Results -->
+<!-- Structured Data: Table -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -363,565 +363,522 @@ css:
 }
 </script>
 
-<div class="tools-layout">
-{% include tools-sidebar.html %}
-<div class="tools-main">
-<div class="cron-page-wrapper">
-  <!-- Main Content -->
-  <div class="cron-tool">
-<header class="tool-header">
-    <h1 class="tool-title">
-      <i class="fas fa-clock"></i>
-      Cron Expression Generator & Translator
-    </h1>
-    <p class="tool-subtitle">Free cron expression generator. Build, generate, validate, and translate cron expressions</p>
+<div class="tw-page cron-page" id="cron-page">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fas fa-clock" aria-hidden="true"></i> Cron Expression Generator &amp; Translator</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="tw-subtitle">Build, validate, and translate 5-field cron expressions for Linux crontab, Kubernetes CronJobs, and GitHub Actions.</p>
+    </div>
+    {% include tools-header-drawer.html chips="quartz-scheduler:Quartz,aws-cron-expression:AWS EventBridge,epoch-converter:Epoch" %}
   </header>
 
-  <p class="tool-intro">
-    Use this free <strong>cron expression generator</strong> to build and generate cron expressions visually, no syntax memorizing required. Pick a schedule and the <strong>cron generator</strong> instantly creates a valid <strong>crontab</strong> expression you can copy. It also works as a <strong>cron expression translator</strong> and <strong>cron checker</strong>: paste any cron job expression to translate it to plain English, validate the syntax, and preview the next run times. Compatible with Linux crontab, Kubernetes CronJobs, and GitHub Actions. No server required.
-  </p>
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
 
-<div class="cross-tool-banner" style="display:flex;align-items:center;gap:10px;padding:12px 18px;margin-bottom:24px;background:#f5f0e8;border:2px solid #e7e0d5;border-radius:10px;font-size:0.9rem;color:#44403c;line-height:1.5;">
-  <i class="fas fa-info-circle" style="color:#78716c;font-size:1.1rem;flex-shrink:0;"></i>
-  <span>Using Quartz (Java/Spring)? Try <a href="/tools/quartz-scheduler/" style="color:#44403c;font-weight:600;text-decoration:underline;" onclick="if(typeof gtag==='function'){gtag('event','cross_tool_switch',{'event_category':'Cron Tool','event_label':'to_quartz_from_banner'})}">Quartz Scheduler Cron Tool</a>. Building Amazon EventBridge schedules? Try <a href="/tools/aws-cron-expression/" style="color:#44403c;font-weight:600;text-decoration:underline;" onclick="if(typeof gtag==='function'){gtag('event','cross_tool_switch',{'event_category':'Cron Tool','event_label':'to_aws_from_banner'})}">AWS EventBridge Cron Generator</a> for 6-field <code style="background:#292524;color:#fef3c7;padding:1px 5px;border-radius:3px;font-size:0.85rem;">cron(...)</code> and <code style="background:#292524;color:#fef3c7;padding:1px 5px;border-radius:3px;font-size:0.85rem;">rate(...)</code> expressions.</span>
-</div>
+  <section class="tw-workbench" id="cron-workbench" data-clarity-mask="true" aria-label="Cron expression generator and translator">
+    <div class="tw-toolbar">
+      <div class="tw-toolbar__group">
+        <button type="button" id="copy-btn" class="tw-btn tw-btn--primary" title="Copy cron expression"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="share-btn" class="tw-btn" title="Copy shareable link"><i class="fas fa-share-alt" aria-hidden="true"></i><span>Share</span></button>
+        <label class="tw-select">
+          <span class="sr-only">Timezone</span>
+          <select id="tz-select" aria-label="Timezone for next runs">
+            <option value="local">Local time</option>
+            <option value="utc">UTC</option>
+          </select>
+        </label>
+      </div>
 
-{% include ads/tool-banner.html %}
+      <span id="result-status" class="tw-status tw-status--idle" aria-live="polite">Enter a 5-field cron expression</span>
 
-<p class="tool-mode-lead">Choose <strong>Cron Expression Generator</strong> to build a cron schedule from dropdowns and generate a ready-to-use crontab line, or use <strong>Cron Checker &amp; Translator</strong> to paste an existing expression and translate it to plain English.</p>
-
-<div class="mode-tabs">
-    <button class="mode-tab active" data-mode="parse">
-      <i class="fas fa-search"></i>
-      Cron Checker & Translator
-    </button>
-    <button class="mode-tab" data-mode="build">
-      <i class="fas fa-wrench"></i>
-      Cron Expression Generator
-    </button>
-  </div>
-
-<section id="parse-mode" class="mode-content active">
-    <div class="input-section">
-      <div class="input-wrapper">
-        <input 
-          type="text" 
-          id="cron-input" 
-          placeholder="0 9 * * 1-5"
-          autocomplete="off"
-          spellcheck="false"
-        >
-        <button id="parse-btn" class="btn-primary">
-          <i class="fas fa-play"></i>
-          Parse
-        </button>
+      <div class="tw-toolbar__group tw-toolbar__group--end">
+        <button type="button" id="sample-btn" class="tw-btn"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="reset-btn" class="tw-btn"><i class="fas fa-undo" aria-hidden="true"></i><span>Reset</span></button>
       </div>
     </div>
 
-<div class="breakdown-section">
-      <div class="cron-fields-compact">
-        <div class="cron-field" data-field="minute" title="0-59">
-          <span class="field-value">*</span>
-          <span class="field-label">min</span>
-        </div>
-        <div class="cron-field" data-field="hour" title="0-23">
-          <span class="field-value">*</span>
-          <span class="field-label">hour</span>
-        </div>
-        <div class="cron-field" data-field="day" title="1-31">
-          <span class="field-value">*</span>
-          <span class="field-label">day</span>
-        </div>
-        <div class="cron-field" data-field="month" title="1-12">
-          <span class="field-value">*</span>
-          <span class="field-label">month</span>
-        </div>
-        <div class="cron-field" data-field="weekday" title="0-6 (Sun-Sat)">
-          <span class="field-value">*</span>
-          <span class="field-label">weekday</span>
-        </div>
-      </div>
+    <div class="tw-tabs" role="tablist" aria-label="Cron view">
+      <button type="button" class="tw-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Builder</button>
+      <button type="button" class="tw-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Schedule &amp; Runs</button>
     </div>
 
-<div class="result-section">
-      <div class="result-card human-readable">
-        <h3><i class="fas fa-comment-alt"></i> Translation (Human Readable)</h3>
-        <p id="human-readable">Enter a cron expression above to translate it to plain English</p>
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="cron-input">Cron Expression &amp; Visual Builder</label>
+          <div class="panel-header__meta">
+            <span class="char-count">5-field standard</span>
+          </div>
+        </div>
+
+        <div class="cron-input-surface">
+          <div class="cron-expression-box">
+            <input
+              type="text"
+              id="cron-input"
+              placeholder="0 9 * * 1-5"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            >
+
+            <div class="cron-fields-compact" role="group" aria-label="Cron fields breakdown">
+              <button type="button" class="cron-field" data-field="minute" title="Minute (0-59)">
+                <span class="field-value">0</span>
+                <span class="field-label">min</span>
+              </button>
+              <button type="button" class="cron-field is-selected" data-field="hour" title="Hour (0-23)">
+                <span class="field-value">9</span>
+                <span class="field-label">hour</span>
+              </button>
+              <button type="button" class="cron-field" data-field="day" title="Day of month (1-31)">
+                <span class="field-value">*</span>
+                <span class="field-label">day</span>
+              </button>
+              <button type="button" class="cron-field" data-field="month" title="Month (1-12)">
+                <span class="field-value">*</span>
+                <span class="field-label">month</span>
+              </button>
+              <button type="button" class="cron-field" data-field="weekday" title="Weekday (0-6, Sun-Sat)">
+                <span class="field-value">1-5</span>
+                <span class="field-label">weekday</span>
+              </button>
+            </div>
+
+            <div class="cron-field-hint">
+              <span id="field-hint-text"><strong>Hour (0–23):</strong> Hour of the day (24-hour clock)</span>
+              <span class="cron-field-hint__chars">* , - /</span>
+            </div>
+          </div>
+
+          <div class="cron-builder-section">
+            <div class="cron-sub-header">
+              <span class="cron-sub-label">Visual Schedule Pickers</span>
+              <span class="cron-sub-meta">Synced live with input</span>
+            </div>
+            <div class="builder-row">
+              <div class="builder-col">
+                <label for="minute-select">Minute</label>
+                <select id="minute-select">
+                  <option value="*">Every (*)</option>
+                  <option value="0">0 (:00)</option>
+                  <option value="5">5 (:05)</option>
+                  <option value="10">10 (:10)</option>
+                  <option value="15">15 (:15)</option>
+                  <option value="20">20 (:20)</option>
+                  <option value="30">30 (:30)</option>
+                  <option value="45">45 (:45)</option>
+                  <option value="*/5">Every 5</option>
+                  <option value="*/10">Every 10</option>
+                  <option value="*/15">Every 15</option>
+                  <option value="*/30">Every 30</option>
+                </select>
+              </div>
+              <div class="builder-col">
+                <label for="hour-select">Hour</label>
+                <select id="hour-select">
+                  <option value="*">Every (*)</option>
+                  <option value="0">0 (12 AM)</option>
+                  <option value="1">1 AM</option>
+                  <option value="2">2 AM</option>
+                  <option value="3">3 AM</option>
+                  <option value="4">4 AM</option>
+                  <option value="5">5 AM</option>
+                  <option value="6">6 AM</option>
+                  <option value="7">7 AM</option>
+                  <option value="8">8 AM</option>
+                  <option value="9">9 AM</option>
+                  <option value="10">10 AM</option>
+                  <option value="11">11 AM</option>
+                  <option value="12">12 PM</option>
+                  <option value="13">1 PM</option>
+                  <option value="14">2 PM</option>
+                  <option value="15">3 PM</option>
+                  <option value="16">4 PM</option>
+                  <option value="17">5 PM</option>
+                  <option value="18">6 PM</option>
+                  <option value="19">7 PM</option>
+                  <option value="20">8 PM</option>
+                  <option value="21">9 PM</option>
+                  <option value="22">10 PM</option>
+                  <option value="23">11 PM</option>
+                  <option value="*/2">Every 2 hrs</option>
+                  <option value="*/3">Every 3 hrs</option>
+                  <option value="*/6">Every 6 hrs</option>
+                  <option value="*/12">Every 12 hrs</option>
+                </select>
+              </div>
+              <div class="builder-col">
+                <label for="day-select">Day</label>
+                <select id="day-select">
+                  <option value="*">Every (*)</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                  <option value="13">13</option>
+                  <option value="14">14</option>
+                  <option value="15">15</option>
+                  <option value="16">16</option>
+                  <option value="17">17</option>
+                  <option value="18">18</option>
+                  <option value="19">19</option>
+                  <option value="20">20</option>
+                  <option value="21">21</option>
+                  <option value="22">22</option>
+                  <option value="23">23</option>
+                  <option value="24">24</option>
+                  <option value="25">25</option>
+                  <option value="26">26</option>
+                  <option value="27">27</option>
+                  <option value="28">28</option>
+                  <option value="29">29</option>
+                  <option value="30">30</option>
+                  <option value="31">31</option>
+                  <option value="1,15">1st &amp; 15th</option>
+                </select>
+              </div>
+              <div class="builder-col">
+                <label for="month-select">Month</label>
+                <select id="month-select">
+                  <option value="*">Every (*)</option>
+                  <option value="1">Jan</option>
+                  <option value="2">Feb</option>
+                  <option value="3">Mar</option>
+                  <option value="4">Apr</option>
+                  <option value="5">May</option>
+                  <option value="6">Jun</option>
+                  <option value="7">Jul</option>
+                  <option value="8">Aug</option>
+                  <option value="9">Sep</option>
+                  <option value="10">Oct</option>
+                  <option value="11">Nov</option>
+                  <option value="12">Dec</option>
+                  <option value="1,4,7,10">Quarterly</option>
+                </select>
+              </div>
+              <div class="builder-col">
+                <label for="weekday-select">Weekday</label>
+                <select id="weekday-select">
+                  <option value="*">Every (*)</option>
+                  <option value="1-5">Mon–Fri</option>
+                  <option value="0,6">Sat–Sun</option>
+                  <option value="0">Sunday</option>
+                  <option value="1">Monday</option>
+                  <option value="2">Tuesday</option>
+                  <option value="3">Wednesday</option>
+                  <option value="4">Thursday</option>
+                  <option value="5">Friday</option>
+                  <option value="6">Saturday</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="cron-presets-section">
+            <span class="cron-sub-label">Quick Presets</span>
+            <div class="cron-presets" role="group" aria-label="Quick cron presets">
+              <button type="button" class="cron-preset-btn" data-preset="*/5 * * * *" aria-pressed="false">Every 5 min</button>
+              <button type="button" class="cron-preset-btn" data-preset="0 * * * *" aria-pressed="false">Every hour</button>
+              <button type="button" class="cron-preset-btn" data-preset="0 2 * * *" aria-pressed="false">Daily 2 AM</button>
+              <button type="button" class="cron-preset-btn" data-preset="0 9 * * 1-5" aria-pressed="true">Weekdays 9 AM</button>
+              <button type="button" class="cron-preset-btn" data-preset="0 0 1 * *" aria-pressed="false">1st of month</button>
+              <button type="button" class="cron-preset-btn" data-preset="0 3 * * 0" aria-pressed="false">Sundays 3 AM</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="result-card next-runs">
-        <h3><i class="fas fa-calendar-alt"></i> Next 3 Scheduled Runs</h3>
-        <ul id="next-runs">
-          <li class="placeholder">Enter a cron expression to evaluate upcoming runs</li>
-        </ul>
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label">Translation &amp; Next Runs</span>
+          <div class="output-controls">
+            <span id="tz-indicator" class="char-count">Local time</span>
+          </div>
+        </div>
+
+        <div class="output-container cron-output-surface">
+          <div class="cron-output-block">
+            <p class="cron-output-kicker">Human Readable</p>
+            <p id="human-readable" class="cron-translation">Enter a cron expression to translate it to plain English</p>
+          </div>
+
+          <div class="cron-output-divider"></div>
+
+          <div class="cron-output-block">
+            <p class="cron-output-kicker"><span>Next 5 Scheduled Runs</span></p>
+            <ul id="next-runs" class="cron-next-runs">
+              <li class="placeholder">Enter an expression to preview upcoming runs</li>
+            </ul>
+          </div>
+
+          <div class="cron-output-divider"></div>
+
+          <div class="cron-output-block">
+            <div class="cron-snippet-header">
+              <div class="cron-snippet-tabs" role="group" aria-label="Snippet format">
+                <button type="button" class="btn-mini cron-snippet-tab" data-snippet="crontab" aria-pressed="true">Crontab</button>
+                <button type="button" class="btn-mini cron-snippet-tab" data-snippet="k8s" aria-pressed="false">Kubernetes</button>
+                <button type="button" class="btn-mini cron-snippet-tab" data-snippet="github" aria-pressed="false">GitHub Actions</button>
+              </div>
+              <button type="button" id="copy-snippet-btn" class="btn-mini"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+            </div>
+            <pre id="cron-snippet" class="cron-snippet-code">0 9 * * 1-5 /path/to/script.sh >> /var/log/myjob.log 2>&1</pre>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-<section id="build-mode" class="mode-content">
-    <div class="builder-compact">
-      <div class="builder-row">
-        <div class="builder-col">
-          <label>Minute</label>
-          <select id="minute-select">
-            <option value="*">Every</option>
-            <option value="0">0</option>
-            <option value="5">5</option>
-            <option value="10">10</option>
-            <option value="15">15</option>
-            <option value="20">20</option>
-            <option value="30">30</option>
-            <option value="45">45</option>
-            <option value="*/5">Every 5</option>
-            <option value="*/10">Every 10</option>
-            <option value="*/15">Every 15</option>
-            <option value="*/30">Every 30</option>
-          </select>
-        </div>
-        <div class="builder-col">
-          <label>Hour</label>
-          <select id="hour-select">
-            <option value="*">Every</option>
-            <option value="0">0 (12 AM)</option>
-            <option value="1">1 AM</option>
-            <option value="2">2 AM</option>
-            <option value="3">3 AM</option>
-            <option value="4">4 AM</option>
-            <option value="5">5 AM</option>
-            <option value="6">6 AM</option>
-            <option value="7">7 AM</option>
-            <option value="8">8 AM</option>
-            <option value="9">9 AM</option>
-            <option value="10">10 AM</option>
-            <option value="11">11 AM</option>
-            <option value="12">12 PM</option>
-            <option value="13">1 PM</option>
-            <option value="14">2 PM</option>
-            <option value="15">3 PM</option>
-            <option value="16">4 PM</option>
-            <option value="17">5 PM</option>
-            <option value="18">6 PM</option>
-            <option value="19">7 PM</option>
-            <option value="20">8 PM</option>
-            <option value="21">9 PM</option>
-            <option value="22">10 PM</option>
-            <option value="23">11 PM</option>
-            <option value="*/2">Every 2 hrs</option>
-            <option value="*/3">Every 3 hrs</option>
-            <option value="*/6">Every 6 hrs</option>
-            <option value="*/12">Every 12 hrs</option>
-          </select>
-        </div>
-        <div class="builder-col">
-          <label>Day</label>
-          <select id="day-select">
-            <option value="*">Every</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
-            <option value="11">11</option>
-            <option value="12">12</option>
-            <option value="13">13</option>
-            <option value="14">14</option>
-            <option value="15">15</option>
-            <option value="16">16</option>
-            <option value="17">17</option>
-            <option value="18">18</option>
-            <option value="19">19</option>
-            <option value="20">20</option>
-            <option value="21">21</option>
-            <option value="22">22</option>
-            <option value="23">23</option>
-            <option value="24">24</option>
-            <option value="25">25</option>
-            <option value="26">26</option>
-            <option value="27">27</option>
-            <option value="28">28</option>
-            <option value="29">29</option>
-            <option value="30">30</option>
-            <option value="31">31</option>
-            <option value="1,15">1st & 15th</option>
-          </select>
-        </div>
-        <div class="builder-col">
-          <label>Month</label>
-          <select id="month-select">
-            <option value="*">Every</option>
-            <option value="1">Jan</option>
-            <option value="2">Feb</option>
-            <option value="3">Mar</option>
-            <option value="4">Apr</option>
-            <option value="5">May</option>
-            <option value="6">Jun</option>
-            <option value="7">Jul</option>
-            <option value="8">Aug</option>
-            <option value="9">Sep</option>
-            <option value="10">Oct</option>
-            <option value="11">Nov</option>
-            <option value="12">Dec</option>
-            <option value="1,4,7,10">Quarterly</option>
-          </select>
-        </div>
-        <div class="builder-col">
-          <label>Weekday</label>
-          <select id="weekday-select">
-            <option value="*">Every</option>
-            <option value="1-5">Mon-Fri</option>
-            <option value="0,6">Sat-Sun</option>
-            <option value="0">Sunday</option>
-            <option value="1">Monday</option>
-            <option value="2">Tuesday</option>
-            <option value="3">Wednesday</option>
-            <option value="4">Thursday</option>
-            <option value="5">Friday</option>
-            <option value="6">Saturday</option>
-          </select>
-        </div>
-      </div>
-    </div>
-
-<div class="generated-section">
-      <div class="generated-output">
-        <code id="generated-cron">* * * * *</code>
-        <button id="copy-btn" class="btn-secondary" title="Copy to clipboard">
-          <i class="fas fa-copy"></i>
-          Copy
-        </button>
-        <button id="share-btn" class="btn-secondary" title="Copy shareable link">
-          <i class="fas fa-share-alt"></i>
-          Share
-        </button>
-      </div>
-    </div>
-
-<div class="result-section build-results">
-      <div class="result-card human-readable">
-        <h3><i class="fas fa-comment-alt"></i> Human Readable</h3>
-        <p id="generated-description">Every minute</p>
-      </div>
-      <div class="result-card next-runs">
-        <h3><i class="fas fa-calendar-alt"></i> Next 3 Runs</h3>
-        <ul id="build-next-runs">
-          <li class="placeholder">Build an expression to see upcoming runs</li>
-        </ul>
-      </div>
-    </div>
+  <section class="tw-intro">
+    <p>
+      Use this free <strong>cron expression generator</strong> to build and validate 5-field schedules visually or edit expressions directly. The workbench translates any <strong>crontab</strong> expression to plain English, previews the next 5 run times in local time or UTC, and generates ready-to-paste snippets for Linux crontab, Kubernetes CronJobs, and GitHub Actions. Using Java/Spring Quartz or AWS? Switch to the <a href="{{ '/tools/quartz-scheduler/' | relative_url }}">Quartz Scheduler Cron Tool</a> or <a href="{{ '/tools/aws-cron-expression/' | relative_url }}">AWS EventBridge Cron Generator</a>.
+    </p>
   </section>
 
-<section class="reference-section">
-    <h3><i class="fas fa-book"></i> Quick Reference</h3>
+  {% include ads/tool-square.html slot="7104139288" %}
+
+  <section class="reference-section">
+    <h2 class="tw-section-title"><i class="fas fa-book" aria-hidden="true"></i> Quick Reference</h2>
     <div class="reference-grid">
       <div class="reference-card">
-        <h4>Field Values</h4>
+        <h3>Field Values</h3>
         <table>
-          <tr><td>Minute</td><td>0-59</td></tr>
-          <tr><td>Hour</td><td>0-23</td></tr>
-          <tr><td>Day</td><td>1-31</td></tr>
-          <tr><td>Month</td><td>1-12</td></tr>
-          <tr><td>Weekday</td><td>0-6 (Sun-Sat)</td></tr>
+          <tr><td>Minute</td><td>0–59</td></tr>
+          <tr><td>Hour</td><td>0–23</td></tr>
+          <tr><td>Day of month</td><td>1–31</td></tr>
+          <tr><td>Month</td><td>1–12</td></tr>
+          <tr><td>Day of week</td><td>0–6 (Sun–Sat)</td></tr>
         </table>
       </div>
       <div class="reference-card">
-        <h4>Special Characters</h4>
+        <h3>Special Characters</h3>
         <table>
           <tr><td><code>*</code></td><td>Any value</td></tr>
-          <tr><td><code>,</code></td><td>List separator</td></tr>
-          <tr><td><code>-</code></td><td>Range</td></tr>
-          <tr><td><code>/</code></td><td>Step values</td></tr>
+          <tr><td><code>,</code></td><td>List separator (e.g. <code>1,15</code>)</td></tr>
+          <tr><td><code>-</code></td><td>Range of values (e.g. <code>1-5</code>)</td></tr>
+          <tr><td><code>/</code></td><td>Step values (e.g. <code>*/15</code>)</td></tr>
         </table>
       </div>
     </div>
   </section>
 
-<section class="generator-guide-section">
-    <h2><i class="fas fa-wrench"></i> How to Generate a Cron Expression</h2>
-    <p>If you don't want to write cron syntax by hand, use the <strong>cron expression generator</strong> above. The generator turns a plain-language schedule into a valid <strong>crontab</strong> line in seconds, so you never have to memorize the five-field format. Here is how to <strong>generate a cron expression</strong> step by step:</p>
-    <ol class="generator-steps">
-      <li><strong>Open the Cron Expression Generator tab.</strong> Switch to the "Cron Expression Generator" tab to reveal the visual builder. This is where the <strong>cron generator</strong> assembles the expression for you.</li>
-      <li><strong>Pick when the job should run.</strong> Use the Minute, Hour, Day, Month, and Weekday dropdowns to describe your schedule. As soon as you change a field, the <strong>cron expression creator</strong> regenerates the output live.</li>
-      <li><strong>Read the generated crontab line.</strong> The tool shows the generated cron expression (for example <code>0 9 * * 1-5</code>) along with a plain-English description and the next scheduled runs, so you can confirm the schedule before you use it.</li>
-      <li><strong>Copy or share the result.</strong> Click <em>Copy</em> to grab the generated expression for your crontab, Kubernetes CronJob, or GitHub Actions workflow, or <em>Share</em> to send a link to the exact schedule.</li>
-    </ol>
-    <p>Because this <strong>cron generator</strong> produces standard 5-field syntax, the expressions you generate work with Linux <code>crontab -e</code>, Kubernetes CronJobs, GitHub Actions, and most other schedulers. Need to <strong>generate a crontab</strong> for a less common interval? Build it once here, validate it with the checker, and reuse it anywhere.</p>
-  </section>
+  <section class="reference-section">
+    <h2 class="tw-section-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> Cron Expression Examples</h2>
+    <p class="tw-section-lead">Click any row below to load the expression into the workbench above, translate it, and preview its next 5 run times.</p>
 
-<section class="reference-section examples-table-section">
-    <h3><i class="fas fa-lightbulb"></i> Cron Expression Generator Examples</h3>
-    <p class="examples-intro">Each row below is a ready-to-use <strong>cron expression</strong> you can generate with the tool above. Click any expression to load it into the <strong>cron expression generator</strong> and translate it to human-readable text. All generated expressions work with Linux crontab, Kubernetes CronJobs, and GitHub Actions.</p>
-      
+    <div class="cron-examples-filters" role="group" aria-label="Filter examples by category">
+      <button type="button" class="cron-filter-btn" data-category="all" aria-pressed="true">All (36)</button>
+      <button type="button" class="cron-filter-btn" data-category="Time-based" aria-pressed="false">Time-based</button>
+      <button type="button" class="cron-filter-btn" data-category="Daily" aria-pressed="false">Daily</button>
+      <button type="button" class="cron-filter-btn" data-category="Weekday" aria-pressed="false">Weekday</button>
+      <button type="button" class="cron-filter-btn" data-category="Monthly" aria-pressed="false">Monthly</button>
+      <button type="button" class="cron-filter-btn" data-category="Yearly" aria-pressed="false">Yearly</button>
+      <button type="button" class="cron-filter-btn" data-category="DevOps" aria-pressed="false">DevOps</button>
+    </div>
+
+    <div class="cron-table-wrap" tabindex="0" role="region" aria-label="Common cron expression examples">
       <table class="cron-examples-table" id="cron-examples-table">
         <thead>
           <tr>
-            <th>Cron Expression</th>
-            <th>Description</th>
-            <th>Category</th>
+            <th scope="col">Cron Expression</th>
+            <th scope="col">Description</th>
+            <th scope="col">Category</th>
           </tr>
         </thead>
         <tbody>
-<tr class="example-row" data-cron="* * * * *"><td><code>* * * * *</code></td><td>Every minute</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="*/5 * * * *"><td><code>*/5 * * * *</code></td><td>Every 5 minutes</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="*/10 * * * *"><td><code>*/10 * * * *</code></td><td>Every 10 minutes</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="*/15 * * * *"><td><code>*/15 * * * *</code></td><td>Every 15 minutes</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="*/30 * * * *"><td><code>*/30 * * * *</code></td><td>Every 30 minutes</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="0 * * * *"><td><code>0 * * * *</code></td><td>Every hour</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="0 */2 * * *"><td><code>0 */2 * * *</code></td><td>Every 2 hours</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="0 */6 * * *"><td><code>0 */6 * * *</code></td><td>Every 6 hours</td><td>Time-based</td></tr>
-          <tr class="example-row" data-cron="0 */12 * * *"><td><code>0 */12 * * *</code></td><td>Every 12 hours (twice daily)</td><td>Time-based</td></tr>
-<tr class="example-row" data-cron="0 0 * * *"><td><code>0 0 * * *</code></td><td>Daily at midnight</td><td>Daily</td></tr>
-          <tr class="example-row" data-cron="0 6 * * *"><td><code>0 6 * * *</code></td><td>Daily at 6 AM</td><td>Daily</td></tr>
-          <tr class="example-row" data-cron="0 9 * * *"><td><code>0 9 * * *</code></td><td>Daily at 9 AM</td><td>Daily</td></tr>
-          <tr class="example-row" data-cron="0 12 * * *"><td><code>0 12 * * *</code></td><td>Daily at noon</td><td>Daily</td></tr>
-          <tr class="example-row" data-cron="0 18 * * *"><td><code>0 18 * * *</code></td><td>Daily at 6 PM</td><td>Daily</td></tr>
-          <tr class="example-row" data-cron="0 9,18 * * *"><td><code>0 9,18 * * *</code></td><td>Twice daily (9 AM and 6 PM)</td><td>Daily</td></tr>
-<tr class="example-row" data-cron="0 9 * * 1-5"><td><code>0 9 * * 1-5</code></td><td>Weekdays at 9 AM</td><td>Weekday</td></tr>
-          <tr class="example-row" data-cron="0 17 * * 1-5"><td><code>0 17 * * 1-5</code></td><td>Weekdays at 5 PM</td><td>Weekday</td></tr>
-          <tr class="example-row" data-cron="0 8-18 * * 1-5"><td><code>0 8-18 * * 1-5</code></td><td>Business hours (Mon-Fri 8AM-6PM)</td><td>Weekday</td></tr>
-          <tr class="example-row" data-cron="0 10 * * 0,6"><td><code>0 10 * * 0,6</code></td><td>Weekends at 10 AM</td><td>Weekday</td></tr>
-          <tr class="example-row" data-cron="0 0 * * 0"><td><code>0 0 * * 0</code></td><td>Every Sunday at midnight</td><td>Weekday</td></tr>
-          <tr class="example-row" data-cron="0 0 * * 1"><td><code>0 0 * * 1</code></td><td>Every Monday at midnight</td><td>Weekday</td></tr>
-          <tr class="example-row" data-cron="0 15 * * 5"><td><code>0 15 * * 5</code></td><td>Every Friday at 3 PM</td><td>Weekday</td></tr>
-<tr class="example-row" data-cron="0 0 1 * *"><td><code>0 0 1 * *</code></td><td>First day of month at midnight</td><td>Monthly</td></tr>
-          <tr class="example-row" data-cron="0 0 15 * *"><td><code>0 0 15 * *</code></td><td>15th of month at midnight</td><td>Monthly</td></tr>
-          <tr class="example-row" data-cron="0 0 1,15 * *"><td><code>0 0 1,15 * *</code></td><td>1st and 15th of month</td><td>Monthly</td></tr>
-          <tr class="example-row" data-cron="0 6 1-7 * 1"><td><code>0 6 1-7 * 1</code></td><td>First Monday of month at 6 AM</td><td>Monthly</td></tr>
-<tr class="example-row" data-cron="0 0 1 1 *"><td><code>0 0 1 1 *</code></td><td>New Year's Day at midnight</td><td>Yearly</td></tr>
-          <tr class="example-row" data-cron="0 0 1 1,4,7,10 *"><td><code>0 0 1 1,4,7,10 *</code></td><td>Quarterly (Jan, Apr, Jul, Oct)</td><td>Yearly</td></tr>
-          <tr class="example-row" data-cron="0 0 1 */3 *"><td><code>0 0 1 */3 *</code></td><td>Every 3 months</td><td>Yearly</td></tr>
-          <tr class="example-row" data-cron="0 0 1 */6 *"><td><code>0 0 1 */6 *</code></td><td>Every 6 months (semi-annual)</td><td>Yearly</td></tr>
-<tr class="example-row" data-cron="0 2 * * *"><td><code>0 2 * * *</code></td><td>Database backup (daily at 2 AM)</td><td>DevOps</td></tr>
-          <tr class="example-row" data-cron="0 3 * * 0"><td><code>0 3 * * 0</code></td><td>Weekly maintenance (Sunday 3 AM)</td><td>DevOps</td></tr>
-          <tr class="example-row" data-cron="0 4 * * *"><td><code>0 4 * * *</code></td><td>Log rotation (daily at 4 AM)</td><td>DevOps</td></tr>
-          <tr class="example-row" data-cron="0 8 * * 1"><td><code>0 8 * * 1</code></td><td>Weekly report (Monday 8 AM)</td><td>DevOps</td></tr>
-          <tr class="example-row" data-cron="0 1 1 * *"><td><code>0 1 1 * *</code></td><td>Monthly billing (1st at 1 AM)</td><td>DevOps</td></tr>
-          <tr class="example-row" data-cron="0 */4 * * *"><td><code>0 */4 * * *</code></td><td>Cache clear (every 4 hours)</td><td>DevOps</td></tr>
+          <tr class="example-row" data-cron="* * * * *" data-category="Time-based"><td><code>* * * * *</code></td><td>Every minute</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="*/5 * * * *" data-category="Time-based"><td><code>*/5 * * * *</code></td><td>Every 5 minutes</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="*/10 * * * *" data-category="Time-based"><td><code>*/10 * * * *</code></td><td>Every 10 minutes</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="*/15 * * * *" data-category="Time-based"><td><code>*/15 * * * *</code></td><td>Every 15 minutes</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="*/30 * * * *" data-category="Time-based"><td><code>*/30 * * * *</code></td><td>Every 30 minutes</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="0 * * * *" data-category="Time-based"><td><code>0 * * * *</code></td><td>Every hour</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="0 */2 * * *" data-category="Time-based"><td><code>0 */2 * * *</code></td><td>Every 2 hours</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="0 */6 * * *" data-category="Time-based"><td><code>0 */6 * * *</code></td><td>Every 6 hours</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="0 */12 * * *" data-category="Time-based"><td><code>0 */12 * * *</code></td><td>Every 12 hours (twice daily)</td><td>Time-based</td></tr>
+          <tr class="example-row" data-cron="0 0 * * *" data-category="Daily"><td><code>0 0 * * *</code></td><td>Daily at midnight</td><td>Daily</td></tr>
+          <tr class="example-row" data-cron="0 6 * * *" data-category="Daily"><td><code>0 6 * * *</code></td><td>Daily at 6 AM</td><td>Daily</td></tr>
+          <tr class="example-row" data-cron="0 9 * * *" data-category="Daily"><td><code>0 9 * * *</code></td><td>Daily at 9 AM</td><td>Daily</td></tr>
+          <tr class="example-row" data-cron="0 12 * * *" data-category="Daily"><td><code>0 12 * * *</code></td><td>Daily at noon</td><td>Daily</td></tr>
+          <tr class="example-row" data-cron="0 18 * * *" data-category="Daily"><td><code>0 18 * * *</code></td><td>Daily at 6 PM</td><td>Daily</td></tr>
+          <tr class="example-row" data-cron="0 9,18 * * *" data-category="Daily"><td><code>0 9,18 * * *</code></td><td>Twice daily (9 AM and 6 PM)</td><td>Daily</td></tr>
+          <tr class="example-row" data-cron="0 9 * * 1-5" data-category="Weekday"><td><code>0 9 * * 1-5</code></td><td>Weekdays at 9 AM</td><td>Weekday</td></tr>
+          <tr class="example-row" data-cron="0 17 * * 1-5" data-category="Weekday"><td><code>0 17 * * 1-5</code></td><td>Weekdays at 5 PM</td><td>Weekday</td></tr>
+          <tr class="example-row" data-cron="0 8-18 * * 1-5" data-category="Weekday"><td><code>0 8-18 * * 1-5</code></td><td>Business hours (Mon–Fri 8 AM–6 PM)</td><td>Weekday</td></tr>
+          <tr class="example-row" data-cron="0 10 * * 0,6" data-category="Weekday"><td><code>0 10 * * 0,6</code></td><td>Weekends at 10 AM</td><td>Weekday</td></tr>
+          <tr class="example-row" data-cron="0 0 * * 0" data-category="Weekday"><td><code>0 0 * * 0</code></td><td>Every Sunday at midnight</td><td>Weekday</td></tr>
+          <tr class="example-row" data-cron="0 0 * * 1" data-category="Weekday"><td><code>0 0 * * 1</code></td><td>Every Monday at midnight</td><td>Weekday</td></tr>
+          <tr class="example-row" data-cron="0 15 * * 5" data-category="Weekday"><td><code>0 15 * * 5</code></td><td>Every Friday at 3 PM</td><td>Weekday</td></tr>
+          <tr class="example-row" data-cron="0 0 1 * *" data-category="Monthly"><td><code>0 0 1 * *</code></td><td>First day of month at midnight</td><td>Monthly</td></tr>
+          <tr class="example-row" data-cron="0 0 15 * *" data-category="Monthly"><td><code>0 0 15 * *</code></td><td>15th of month at midnight</td><td>Monthly</td></tr>
+          <tr class="example-row" data-cron="0 0 1,15 * *" data-category="Monthly"><td><code>0 0 1,15 * *</code></td><td>1st and 15th of month</td><td>Monthly</td></tr>
+          <tr class="example-row" data-cron="0 6 1-7 * 1" data-category="Monthly"><td><code>0 6 1-7 * 1</code></td><td>First Monday of month at 6 AM</td><td>Monthly</td></tr>
+          <tr class="example-row" data-cron="0 0 1 1 *" data-category="Yearly"><td><code>0 0 1 1 *</code></td><td>New Year's Day at midnight</td><td>Yearly</td></tr>
+          <tr class="example-row" data-cron="0 0 1 1,4,7,10 *" data-category="Yearly"><td><code>0 0 1 1,4,7,10 *</code></td><td>Quarterly (Jan, Apr, Jul, Oct)</td><td>Yearly</td></tr>
+          <tr class="example-row" data-cron="0 0 1 */3 *" data-category="Yearly"><td><code>0 0 1 */3 *</code></td><td>Every 3 months</td><td>Yearly</td></tr>
+          <tr class="example-row" data-cron="0 0 1 */6 *" data-category="Yearly"><td><code>0 0 1 */6 *</code></td><td>Every 6 months (semi-annual)</td><td>Yearly</td></tr>
+          <tr class="example-row" data-cron="0 2 * * *" data-category="DevOps"><td><code>0 2 * * *</code></td><td>Database backup (daily at 2 AM)</td><td>DevOps</td></tr>
+          <tr class="example-row" data-cron="0 3 * * 0" data-category="DevOps"><td><code>0 3 * * 0</code></td><td>Weekly maintenance (Sunday 3 AM)</td><td>DevOps</td></tr>
+          <tr class="example-row" data-cron="0 4 * * *" data-category="DevOps"><td><code>0 4 * * *</code></td><td>Log rotation (daily at 4 AM)</td><td>DevOps</td></tr>
+          <tr class="example-row" data-cron="0 8 * * 1" data-category="DevOps"><td><code>0 8 * * 1</code></td><td>Weekly report (Monday 8 AM)</td><td>DevOps</td></tr>
+          <tr class="example-row" data-cron="0 1 1 * *" data-category="DevOps"><td><code>0 1 1 * *</code></td><td>Monthly billing (1st at 1 AM)</td><td>DevOps</td></tr>
+          <tr class="example-row" data-cron="0 */4 * * *" data-category="DevOps"><td><code>0 */4 * * *</code></td><td>Cache clear (every 4 hours)</td><td>DevOps</td></tr>
         </tbody>
       </table>
+    </div>
   </section>
 
-
-<section class="syntax-guide-section">
-    <h3><i class="fas fa-graduation-cap"></i> Cron Expression & Crontab Syntax Guide</h3>
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Cron Syntax &amp; Production Guide</h2>
     <div class="syntax-guide-content">
-      
       <article class="guide-article">
-        <h2>Understanding Cron Expressions and Crontab Format</h2>
-        <p>A <strong>cron expression</strong> (also called <strong>crontab expression</strong> or <strong>cron job expression</strong>) is a string consisting of five fields separated by spaces. Each field represents a specific time unit that determines when your scheduled task will run. Use this <strong>cron expression translator</strong> to convert any expression to plain English. The standard cron format used in Linux, macOS, Kubernetes CronJobs, and GitHub Actions follows this pattern:</p>
-        <p>New to scheduling? Read our guide on <a href="/explainer/cron-jobs-explained/">how cron jobs work</a> for a beginner-friendly walkthrough of the crontab, then come back here to generate your expression.</p>
-        
+        <h3>Understanding 5-Field Crontab Syntax</h3>
+        <p>A standard <strong>cron expression</strong> has five space-separated fields controlling when a task runs. New to scheduling? Read <a href="{{ '/explainer/cron-jobs-explained/' | relative_url }}">how cron jobs work</a> for a beginner-friendly walkthrough.</p>
         <div class="syntax-diagram">
-          <code>┌───────────── minute (0-59)</code><br>
-          <code>│ ┌───────────── hour (0-23)</code><br>
-          <code>│ │ ┌───────────── day of month (1-31)</code><br>
-          <code>│ │ │ ┌───────────── month (1-12)</code><br>
-          <code>│ │ │ │ ┌───────────── day of week (0-6, Sunday=0)</code><br>
-          <code>│ │ │ │ │</code><br>
+          <code>┌───────────── minute (0-59)</code>
+          <code>│ ┌───────────── hour (0-23)</code>
+          <code>│ │ ┌───────────── day of month (1-31)</code>
+          <code>│ │ │ ┌───────────── month (1-12)</code>
+          <code>│ │ │ │ ┌───────────── day of week (0-6, Sun=0)</code>
+          <code>│ │ │ │ │</code>
           <code>* * * * *  command_to_execute</code>
         </div>
+        <p>Combine <code>*</code> (every), <code>,</code> (list), <code>-</code> (range), and <code>/</code> (step) — for example, <code>0-30/5</code> runs every 5 minutes during the first half hour.</p>
       </article>
 
       <article class="guide-article">
-        <h2>Cron Special Characters Explained</h2>
-        
-        <h3>Asterisk (*). Every Value</h3>
-        <p>The asterisk matches every possible value for a field. For example, <code>*</code> in the hour field means "every hour," and <code>*</code> in the day of month field means "every day."</p>
-        
-        <h3>Comma (,). List of Values</h3>
-        <p>Use commas to specify multiple discrete values. For example, <code>1,15</code> in the day field runs the task on the 1st and 15th of each month. Similarly, <code>0,6</code> in the weekday field targets Saturday and Sunday.</p>
-        
-        <h3>Hyphen (-). Range of Values</h3>
-        <p>The hyphen creates a range of values. For example, <code>9-17</code> in the hour field means "every hour from 9 AM to 5 PM," and <code>1-5</code> in the weekday field means "Monday through Friday."</p>
-        
-        <h3>Slash (/). Step Values</h3>
-        <p>The slash defines step values (intervals). <code>*/15</code> in the minute field means "every 15 minutes," while <code>*/2</code> in the hour field means "every 2 hours." You can combine this with ranges: <code>0-30/5</code> means "every 5 minutes during the first half hour."</p>
+        <h3>How to Generate a Cron Expression</h3>
+        <ol>
+          <li><strong>Pick fields or type directly:</strong> Use the Minute, Hour, Day, Month, and Weekday dropdowns, or paste an existing expression into the input box. Both stay synced live.</li>
+          <li><strong>Verify the schedule:</strong> Check the plain-English translation and the next 5 scheduled runs in your local timezone or UTC.</li>
+          <li><strong>Copy for your platform:</strong> Grab the raw expression, a full Linux crontab line, a Kubernetes <code>CronJob</code> block, or a GitHub Actions <code>schedule</code> trigger.</li>
+        </ol>
+        <p>Need a link for a PR or runbook? Click <strong>Share</strong> to copy a URL with your exact expression preloaded.</p>
       </article>
 
       <article class="guide-article">
-        <h2>Cron Across Different Platforms</h2>
-        
-        <h3>Linux Crontab</h3>
-        <p>The original cron implementation on Linux and Unix systems. Edit your personal crontab with <code>crontab -e</code> and view scheduled jobs with <code>crontab -l</code>. System-wide cron jobs are typically stored in <code>/etc/cron.d/</code>.</p>
-        
-        <h3>Kubernetes CronJobs</h3>
-        <p>Kubernetes uses the same 5-field cron syntax to schedule Jobs. You set it in the <code>spec.schedule</code> field of a <strong>Kubernetes CronJob</strong>, which is ideal for scheduled batch processing, database backups, and periodic cleanups in a containerized environment. In production, pair the schedule with <code>concurrencyPolicy</code> (use <code>Forbid</code> to stop overlapping runs) and <code>startingDeadlineSeconds</code> so missed runs after a cluster outage do not trigger a burst of catch-up jobs. On Kubernetes 1.27 and later you can also set a <code>timeZone</code> field instead of converting to UTC by hand. For a quick command reference, see our <a href="/kubernetes-cheat-sheet/">Kubernetes cheat sheet</a>.</p>
-        
-        <h3>GitHub Actions</h3>
-        <p>GitHub Actions workflows can be triggered on a schedule using cron syntax. Note that GitHub schedules run in UTC timezone, and there may be delays during high-load periods. The syntax is placed in your workflow YAML under <code>on: schedule: - cron:</code>. If you are setting up a scheduled CI/CD pipeline, our <a href="/github-actions-basics-cicd-automation/">GitHub Actions guide</a> walks through the full workflow file.</p>
-        
-        <h3>GitLab CI/CD Pipeline Schedules</h3>
-        <p>GitLab uses standard 5-field cron syntax for <strong>pipeline schedules</strong>. You can create them in the UI under Build, Pipeline schedules, or through the API, and each schedule has its own timezone setting so you are not locked to UTC. Generate the expression here, then paste it into the schedule's Interval Pattern field to run nightly builds, scheduled security scans, or cleanup pipelines.</p>
-        
-        <h3>Azure DevOps Scheduled Triggers</h3>
-        <p>Azure Pipelines also use 5-field cron expressions, placed in YAML under <code>schedules: - cron:</code>. Azure DevOps interprets the expression in UTC by default, so account for the offset when scheduling for a local business window. The same expression you build above drops straight into the <code>cron</code> key.</p>
-        
-        <h3>AWS EventBridge Scheduler</h3>
-        <p>AWS is the main exception: its scheduler uses a 6-field cron format (with a year field) and slightly different syntax for the day-of-week and day-of-month fields. Use our dedicated <a href="/tools/aws-cron-expression/" onclick="if(typeof gtag==='function'){gtag('event','cross_tool_switch',{'event_category':'Cron Tool','event_label':'to_aws_from_guide'})}">AWS EventBridge Cron Generator</a> to build and validate <code>cron(...)</code> and <code>rate(...)</code> expressions for EventBridge Rules, EventBridge Scheduler, and Lambda.</p>
-      </article>
-
-      <article class="guide-article">
-        <h2>Common Cron Mistakes to Avoid</h2>
+        <h3>Cron Across Platforms</h3>
         <ul>
-          <li><strong>Timezone confusion:</strong> Cron typically uses the server's timezone. Always verify which timezone your cron daemon uses, especially on cloud servers that may default to UTC.</li>
-          <li><strong>Overlapping day constraints:</strong> When you specify both day-of-month and day-of-week, cron runs when <em>either</em> matches, not both. This can lead to unexpected executions.</li>
-          <li><strong>Missing path environment:</strong> Cron runs with a minimal environment. Always use absolute paths for scripts and binaries, or set PATH at the beginning of your crontab.</li>
-          <li><strong>No output handling:</strong> By default, cron emails output to the user. Redirect output to a log file or <code>/dev/null</code> to prevent mail buildup.</li>
-          <li><strong>Permission issues:</strong> Ensure scripts are executable (<code>chmod +x</code>) and the cron user has permission to access all required files.</li>
+          <li><strong>Linux Crontab:</strong> Edit with <code>crontab -e</code>, list with <code>crontab -l</code>, or place system jobs in <code>/etc/cron.d/</code>.</li>
+          <li><strong>Kubernetes CronJobs:</strong> Set <code>spec.schedule</code>. On Kubernetes 1.27+, set <code>spec.timeZone</code> instead of converting to UTC by hand. See our <a href="{{ '/kubernetes-cheat-sheet/' | relative_url }}">Kubernetes cheat sheet</a>.</li>
+          <li><strong>GitHub Actions &amp; Azure DevOps:</strong> Both accept 5-field cron under <code>schedule: - cron:</code> and evaluate in <strong>UTC</strong>. See our <a href="{{ '/github-actions-basics-cicd-automation/' | relative_url }}">GitHub Actions guide</a>.</li>
+          <li><strong>GitLab CI/CD:</strong> Paste into Build → Pipeline schedules → Interval Pattern; each schedule supports its own timezone.</li>
+          <li><strong>AWS EventBridge &amp; Quartz:</strong> These use 6-field formats with <code>?</code>, <code>L</code>, <code>W</code>, and <code>#</code>. Use our <a href="{{ '/tools/aws-cron-expression/' | relative_url }}">AWS EventBridge</a> or <a href="{{ '/tools/quartz-scheduler/' | relative_url }}">Quartz Scheduler</a> tools.</li>
         </ul>
       </article>
 
       <article class="guide-article">
-        <h2>Cron Best Practices</h2>
+        <h3>Production Safeguards &amp; Common Pitfalls</h3>
         <ul>
-          <li><strong>Log everything:</strong> Redirect output to log files for debugging. Example: <code>0 2 * * * /path/to/script.sh >> /var/log/myjob.log 2>&1</code></li>
-          <li><strong>Use lock files:</strong> Prevent overlapping executions with flock: <code>flock -n /tmp/myjob.lock /path/to/script.sh</code></li>
-          <li><strong>Test expressions:</strong> Use this tool to verify your cron expressions before deploying them to production.</li>
-          <li><strong>Stagger execution times:</strong> Avoid scheduling multiple jobs at exactly :00 minutes. Spread them out to reduce system load spikes.</li>
-          <li><strong>Monitor job execution:</strong> Use monitoring tools to alert when scheduled jobs fail or don't run as expected.</li>
+          <li><strong>Overlapping runs:</strong> Guard Linux jobs with <code>flock -n /tmp/myjob.lock /path/to/script.sh</code>. In Kubernetes, set <code>concurrencyPolicy: Forbid</code>.</li>
+          <li><strong>Missed fires:</strong> Set <code>startingDeadlineSeconds</code> in Kubernetes so cluster outages do not trigger a backfill stampede.</li>
+          <li><strong>Day-of-month + weekday OR rule:</strong> Specifying both runs the job when <em>either</em> matches, not both.</li>
+          <li><strong>Minimal environment &amp; logging:</strong> Use absolute paths and redirect output (<code>&gt;&gt; /var/log/job.log 2&gt;&amp;1</code>) to avoid mail buildup.</li>
+          <li><strong>Stagger start times:</strong> Avoid putting every job at <code>:00</code> to reduce CPU and database spikes.</li>
         </ul>
       </article>
-
-      <article class="guide-article">
-        <h2>Running Cron Jobs in Production (Kubernetes and CI/CD)</h2>
-        <p>Once a schedule leaves your laptop and runs in a cluster or CI/CD pipeline, the cron expression is the easy part. These are the failure modes that catch teams out, with the settings that prevent them:</p>
-        <ul>
-          <li><strong>Overlapping runs:</strong> A job that takes longer than its interval can start a second copy on top of the first, which corrupts shared state and doubles writes. On Linux, guard with <code>flock</code>. In a <strong>Kubernetes CronJob</strong>, set <code>concurrencyPolicy: Forbid</code> for any job that touches a database or files.</li>
-          <li><strong>Missed and catch-up fires:</strong> If the scheduler is down when a run is due, it may backfill every missed run at once when it recovers. Set <code>startingDeadlineSeconds</code> so old runs are skipped instead of stampeding the cluster.</li>
-          <li><strong>Runaway jobs:</strong> Cap runtime with <code>activeDeadlineSeconds</code> and retries with <code>backoffLimit</code>, and clean up finished jobs with <code>ttlSecondsAfterFinished</code> so they do not pile up.</li>
-          <li><strong>Silent failures and observability:</strong> A backup job that has failed for weeks is only discovered when you need the backup. Track the last successful run and alert when a job misses its expected cadence, rather than assuming green means healthy.</li>
-          <li><strong>Timezone drift:</strong> Most CI/CD schedulers (GitHub Actions, Azure DevOps) default to UTC. Confirm the timezone before scheduling anything tied to a local business window.</li>
-        </ul>
-      </article>
-
     </div>
   </section>
 
-{% include ads/tool-dokira.html %}
+  {% include ads/tool-dokira.html %}
 
-<section class="faq-section">
-    <h2><i class="fas fa-question-circle"></i> Cron Expression FAQ. Common Questions Answered</h2>
-    
-    <div class="faq-item">
-      <h3>What is a cron generator?</h3>
-      <p>A <strong>cron generator</strong> (also called a <strong>cron expression generator</strong> or <strong>cron expression creator</strong>) is an online tool that builds a valid cron expression from a schedule you describe. Instead of writing the 5-field syntax by hand, you pick the minute, hour, day, month, and weekday, and the generator produces a ready-to-use <strong>crontab</strong> line you can copy into Linux crontab, Kubernetes CronJobs, or GitHub Actions.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I generate a cron expression?</h3>
-      <p>Open the <strong>Cron Expression Generator</strong> tab above and choose your schedule using the Minute, Hour, Day, Month, and Weekday dropdowns. The <strong>cron generator</strong> instantly creates the matching expression (for example, <code>0 9 * * 1-5</code> for 9 AM on weekdays), shows a plain-English description, and lists the next run times. Click <em>Copy</em> to use the generated expression.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I generate a crontab entry?</h3>
-      <p>Use the generator to <strong>generate the cron expression</strong>, then append the command you want to run. For example, the generated expression <code>0 2 * * *</code> becomes the crontab entry <code>0 2 * * * /path/to/script.sh</code>. Add it to your crontab by running <code>crontab -e</code> and pasting the line.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>What is a cron expression?</h3>
-      <p>A <strong>cron expression</strong> (also called <strong>crontab expression</strong> or <strong>cron job expression</strong>) is a string of 5 (or 6) fields that define a schedule for running tasks. The fields represent: minute, hour, day of month, month, and day of week. For example, <code>0 9 * * 1-5</code> means "at 9:00 AM, Monday through Friday". Use our <strong>cron expression translator</strong> above to convert any expression to plain English.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>What is a cron checker?</h3>
-      <p>A <strong>cron checker</strong> (also called cron validator or cron syntax checker) is an online tool that validates your <strong>cron expression</strong> syntax, checks for errors, and confirms your cron job will run when expected. Use a <strong>cron checker</strong> before deploying scheduled tasks to production to avoid scheduling mistakes. Our free cron checker above instantly validates any crontab expression.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>What is a cron job translator?</h3>
-      <p>A <strong>cron job translator</strong> is a tool that converts <strong>cron expressions</strong> into human-readable text. Instead of reading <code>0 9 * * 1-5</code> and trying to decode it manually, a <strong>cron job translator</strong> instantly tells you it means "At 9:00 AM, Monday through Friday". This helps developers understand and verify their cron schedules quickly.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I translate a cron expression to human-readable text?</h3>
-      <p>Enter your <strong>cron expression</strong> in the translator tool at the top of this page. The <strong>cron expression translator</strong> will instantly convert it to plain English and show you exactly when your cron job will run next. This works for any valid crontab expression.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I check if my cron syntax is correct?</h3>
-      <p>Use our <strong>cron syntax checker</strong> above. Simply paste your cron expression, and the tool will validate it, highlight any errors, and translate it to human-readable format. If your crontab expression is valid, you'll see the next scheduled run times.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>What does * mean in cron?</h3>
-      <p>The asterisk (*) in a cron expression means "any value" or "every". For example, <code>*</code> in the minute field means "every minute", and <code>*</code> in the day field means "every day".</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I run a cron job every 5 minutes?</h3>
-      <p>To run a cron job every 5 minutes, use the expression <code>*/5 * * * *</code>. The <code>*/5</code> in the minute field means "every 5 minutes", and the asterisks mean "every hour, every day, every month, every day of the week".</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I run a cron job at midnight every day?</h3>
-      <p>To run a cron job at midnight (12:00 AM) every day, use <code>0 0 * * *</code>. The first <code>0</code> is the minute (0), the second <code>0</code> is the hour (midnight), and the asterisks mean every day of every month.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I schedule a cron job for weekdays only?</h3>
-      <p>To run a cron job only on weekdays (Monday-Friday), set the day of week field to <code>1-5</code>. For example, <code>0 9 * * 1-5</code> runs at 9 AM every weekday. Days are numbered 0-6 where 0 is Sunday.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I run a cron job on the first day of every month?</h3>
-      <p>To schedule a task for the first day of each month, use <code>0 0 1 * *</code>. This runs at midnight on day 1 of every month. Change the time fields if you need a different time, for example <code>0 9 1 * *</code> for 9 AM.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>What is the difference between cron and crontab?</h3>
-      <p>Cron is the daemon (background service) that executes scheduled tasks. Crontab is the file where you define those scheduled tasks using cron expressions. You edit your crontab with <code>crontab -e</code> command.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I run a cron job every hour?</h3>
-      <p>To run a cron job every hour at the start of the hour, use <code>0 * * * *</code>. The <code>0</code> in the minute field runs the job at minute 0, and the <code>*</code> in the hour field means every hour.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I run a cron job twice a day?</h3>
-      <p>To run a job twice daily, specify two hours separated by a comma. For example, <code>0 9,18 * * *</code> runs at 9 AM and 6 PM every day. You can also use <code>0 */12 * * *</code> to run every 12 hours.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>Does this tool work with Kubernetes CronJobs?</h3>
-      <p>Yes! This tool uses standard 5-field cron syntax which is compatible with Linux crontab, Kubernetes CronJobs, GitHub Actions schedules, AWS EventBridge, and most scheduling systems.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>What timezone does cron use?</h3>
-      <p>Cron typically uses the system's local timezone. For Linux servers, check with <code>timedatectl</code>. Cloud services like GitHub Actions run in UTC. Always verify your server's timezone to avoid scheduling surprises.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I run a cron job every Sunday?</h3>
-      <p>To run a job every Sunday, set the weekday field (last field) to 0. For example, <code>0 2 * * 0</code> runs every Sunday at 2 AM. Note: Some systems also accept 7 as Sunday.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>Does this tool work with GitLab CI/CD pipeline schedules?</h3>
-      <p>Yes. <strong>GitLab pipeline schedules</strong> use standard 5-field cron syntax. Generate the expression here and paste it into the Interval Pattern field when creating a pipeline schedule under Build, Pipeline schedules, or via the API. Each GitLab schedule has its own timezone setting, so you are not limited to UTC.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How is Azure DevOps cron different from Linux crontab?</h3>
-      <p><strong>Azure DevOps</strong> uses the same 5-field cron syntax as Linux crontab, but you place it in pipeline YAML under <code>schedules: - cron:</code> instead of a crontab file, and it is interpreted in UTC by default. The expression itself is identical, so an expression you build here works in both, just account for the timezone offset.</p>
-    </div>
-    
-    <div class="faq-item">
-      <h3>How do I stop a cron job from overlapping with itself?</h3>
-      <p>If a job runs longer than its interval, a second copy can start before the first finishes. On Linux, wrap the command in <code>flock</code>, for example <code>flock -n /tmp/myjob.lock /path/to/script.sh</code>. In a <strong>Kubernetes CronJob</strong>, set <code>concurrencyPolicy</code> to <code>Forbid</code> so the scheduler skips a run while the previous one is still active. This is essential for jobs that write to a database or shared files.</p>
-    </div>
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Frequently Asked Questions</h2>
+
+    <details class="faq-item" open>
+      <summary><h3>What is a cron generator?</h3></summary>
+      <p>A <strong>cron generator</strong> (also called a cron expression generator) builds a valid 5-field cron expression from a schedule you describe. Pick the minute, hour, day, month, and weekday above to generate a ready-to-use crontab line for Linux, Kubernetes CronJobs, or GitHub Actions.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I generate a cron expression?</h3></summary>
+      <p>Use the Minute, Hour, Day, Month, and Weekday dropdowns in the visual builder above, or type directly into the expression field. The tool updates the expression (for example, <code>0 9 * * 1-5</code> for 9 AM on weekdays), translates it to plain English, and previews the next 5 runs live.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I generate a crontab entry?</h3></summary>
+      <p>Build the 5-field expression, then switch to the <strong>Crontab</strong> snippet tab to copy a ready-to-use line like <code>0 2 * * * /path/to/script.sh &gt;&gt; /var/log/myjob.log 2&gt;&amp;1</code>. Add it to your crontab with <code>crontab -e</code>.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What is a cron expression?</h3></summary>
+      <p>A <strong>cron expression</strong> is a string of 5 fields — minute, hour, day of month, month, and day of week — that defines a recurring schedule. For example, <code>0 9 * * 1-5</code> means "At 9:00 AM, Monday through Friday."</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What is a cron checker and translator?</h3></summary>
+      <p>A <strong>cron checker</strong> validates syntax and flags out-of-range fields, while a <strong>cron translator</strong> converts the 5-field expression into plain English and computes upcoming run dates so you can verify schedules before deploying.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What does * mean in cron?</h3></summary>
+      <p>The asterisk (<code>*</code>) means "every" or "any value." For example, <code>*</code> in the minute field means every minute, and <code>*</code> in the day field means every day.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I run a cron job every 5 minutes?</h3></summary>
+      <p>Use <code>*/5 * * * *</code>. The <code>*/5</code> in the minute field runs the job every 5 minutes across every hour and day.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I run a cron job at midnight every day?</h3></summary>
+      <p>Use <code>0 0 * * *</code>. The first <code>0</code> is minute 0, the second <code>0</code> is hour 0 (midnight), and the asterisks mean every day of every month.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I schedule a cron job for weekdays only?</h3></summary>
+      <p>Set the weekday field (5th field) to <code>1-5</code>. For example, <code>0 9 * * 1-5</code> runs at 9:00 AM Monday through Friday (0 is Sunday).</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I run a cron job on the first day of every month?</h3></summary>
+      <p>Use <code>0 0 1 * *</code> to run at midnight on the 1st of every month, or <code>0 9 1 * *</code> for 9:00 AM.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What is the difference between cron and crontab?</h3></summary>
+      <p><strong>Cron</strong> is the background daemon that runs scheduled tasks. <strong>Crontab</strong> is the table file where you define those schedules, edited with <code>crontab -e</code>.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I run a cron job every hour or twice a day?</h3></summary>
+      <p>Use <code>0 * * * *</code> for every hour on the hour. For twice daily, list two hours separated by a comma like <code>0 9,18 * * *</code> (9 AM and 6 PM) or use <code>0 */12 * * *</code>.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does this work with Kubernetes CronJobs, GitHub Actions, GitLab CI, and Azure DevOps?</h3></summary>
+      <p>Yes. All four use standard 5-field cron syntax. Note that GitHub Actions and Azure DevOps evaluate schedules in UTC by default — use the <strong>UTC</strong> option in the toolbar above to preview exact UTC run times.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What timezone does cron use?</h3></summary>
+      <p>Linux cron uses the server's local timezone (check with <code>timedatectl</code>). Cloud CI/CD schedulers like GitHub Actions and Azure DevOps default to UTC.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I run a cron job every Sunday?</h3></summary>
+      <p>Set the weekday field to <code>0</code> — for example, <code>0 2 * * 0</code> runs every Sunday at 2:00 AM. Some systems also accept <code>7</code> for Sunday.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I stop a cron job from overlapping with itself?</h3></summary>
+      <p>On Linux, wrap the command in <code>flock</code>: <code>flock -n /tmp/myjob.lock /path/to/script.sh</code>. In Kubernetes, set <code>concurrencyPolicy: Forbid</code> so a new run is skipped while the previous one is still active.</p>
+    </details>
   </section>
-
 </div>
-</div>
-
 
 <script defer src="{{ '/assets/js/cron-tool.js' | relative_url }}"></script>
-</div>
-{% include tool-sidebar-ad.html %}
-</div>

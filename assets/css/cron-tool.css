@@ -1,1272 +1,641 @@
-/**
- * Cron Expression Tool Styles
- * Matches the explainer theme: clean, professional, developer-focused
- */
+/* Cron Expression Tool — layered on top of /assets/css/tool-workbench.css */
 
-/* Page Layout */
-.cron-page-wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 15px 40px;
-  background: #faf8f5;
-  min-height: 100vh;
+.cron-page .editor-panels {
+  height: auto;
+  min-height: 360px;
 }
 
-/* ==========================================================================
-   Dedicated Ad Section (Below Examples)
-   ========================================================================== */
-
-.dedicated-ad-section {
-  margin: 32px 0;
-  padding: 16px 0;
+.cron-page .tw-status--warn {
+  color: #78350f;
+  background: #fef3c7;
+  border-color: #fcd34d;
 }
 
-/* Advertisement label styling */
-.ad-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
+/* Left Panel: Expression Input, 5-Field Breakdown, Visual Builder & Presets */
 
-.ad-label::before,
-.ad-label::after {
-  content: '';
+.cron-input-surface {
   flex: 1;
-  max-width: 120px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #d1d5db, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  background: #fffdf9;
+  border: 1px solid #e7e0d5;
+  border-radius: 8px;
 }
 
-.ad-label-text {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #9ca3af;
+.cron-expression-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* ==========================================================================
-   Bottom Ad Section
-   ========================================================================== */
-
-.bottom-ad-section {
-  margin: 40px 0 20px 0;
-  padding: 16px 0;
-}
-
-.top-ad-section {
-  margin: 0 0 24px 0;
-}
-
-/* ==========================================================================
-   Layout & Container
-   ========================================================================== */
-
-.cron-tool {
-  max-width: 1200px;
+#cron-input {
   width: 100%;
-  padding: 0;
-  background: #faf8f5;
-}
-
-/* Override page background for cron tool */
-body:has(.cron-tool) {
-  background: #faf8f5 !important;
-}
-
-.cron-tool .main-content {
-  background: #faf8f5;
-}
-
-/* ==========================================================================
-   Header
-   ========================================================================== */
-
-.tool-header {
-  text-align: center;
-  margin-bottom: 16px;
-  padding: 16px 20px;
-  background: linear-gradient(135deg, #292524 0%, #44403c 100%);
-  border-radius: 12px;
-  color: #faf8f5;
-  box-shadow: 0 2px 12px rgba(41, 37, 36, 0.15);
-}
-
-/* Tool Introduction - SEO-rich paragraph */
-.tool-intro {
-  text-align: center;
-  color: #57534e;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin: 0 auto 24px;
-  padding: 0 16px;
-}
-
-.tool-intro strong {
-  color: #44403c;
-}
-
-.tool-title {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1.3;
-  min-height: 1.82rem;
-  margin: 0 0 4px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.tool-title i {
+  box-sizing: border-box;
+  padding: 11px 14px;
+  font-family: var(--tw-mono);
   font-size: 1.2rem;
-  width: 1.2rem;
-  text-align: center;
-  color: #fef3c7;
-  flex-shrink: 0;
-}
-
-.tool-subtitle {
-  font-size: 0.85rem;
-  margin: 0;
-  opacity: 0.75;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  color: #d6d3d1;
-}
-
-/* ==========================================================================
-   Mode Tabs
-   ========================================================================== */
-
-.mode-tabs {
-  display: flex;
-  margin-bottom: 24px;
-  background: #f5f0e8;
-  border-radius: 8px;
-  padding: 4px;
-}
-
-.mode-tab {
-  flex: 1;
-  padding: 10px 20px;
-  border: none;
-  background: transparent;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #78716c;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 6px;
-}
-
-.mode-tab:hover {
-  color: #44403c;
-}
-
-.mode-tab.active {
-  background: #fffdf9;
-  color: #292524;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.mode-tab i {
-  font-size: 0.85rem;
-}
-
-/* ==========================================================================
-   Mode Content
-   ========================================================================== */
-
-.mode-content {
-  display: none;
-}
-
-.mode-content.active {
-  display: block;
-}
-
-/* ==========================================================================
-   Input Section (Parse Mode)
-   ========================================================================== */
-
-.input-section {
-  margin-bottom: 24px;
-}
-
-.input-section label {
-  display: block;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 8px;
-  font-size: 0.9rem;
-}
-
-.input-wrapper {
-  display: flex;
-  gap: 10px;
-}
-
-.input-wrapper input {
-  flex: 1;
-  padding: 12px 16px;
-  font-size: 1.1rem;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   color: #1c1917;
-  border: 2px solid #e7e0d5;
-  border-radius: 8px;
+  background: #faf8f5;
+  border: 1px solid #d6cfc4;
+  border-radius: 6px;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#cron-input:focus {
+  border-color: #292524;
   background: #fffdf9;
 }
 
-.input-wrapper input:focus {
-  border-color: #a8a29e;
-}
-
-.input-wrapper input::placeholder {
+#cron-input::placeholder {
   color: #a8a29e;
-}
-
-/* ==========================================================================
-   Buttons
-   ========================================================================== */
-
-.btn-primary,
-.btn-secondary {
-  padding: 12px 24px;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.btn-primary {
-  background: #292524;
-  color: #faf8f5;
-  box-shadow: 0 2px 8px rgba(41, 37, 36, 0.2);
-}
-
-.btn-primary:hover {
-  background: #44403c;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(41, 37, 36, 0.25);
-}
-
-.btn-secondary {
-  background: #fffdf9;
-  color: #44403c;
-  border: 2px solid #e7e0d5;
-}
-
-.btn-secondary:hover {
-  background: #f5f0e8;
-  border-color: #d6cfc4;
-}
-
-.btn-secondary.copied {
-  background: #166534;
-  color: white;
-  border-color: #166534;
-}
-
-/* ==========================================================================
-   Cron Fields Breakdown (Parse Mode)
-   ========================================================================== */
-
-.breakdown-section {
-  margin-bottom: 24px;
+  font-weight: 500;
 }
 
 .cron-fields-compact {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  background: #f5f0e8 !important;
-  border: 2px solid #e7e0d5;
-  border-radius: 8px;
-  padding: 8px 4px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
 }
 
-.cron-fields-compact .cron-field {
-  text-align: center;
-  padding: 4px 2px;
-  background: transparent !important;
+.cron-field {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 3px;
+  padding: 8px 4px;
+  font-family: var(--tw-sans);
+  background: #f5f0e8;
+  border: 1px solid #e7e0d5;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.cron-fields-compact .field-value {
-  display: block;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #292524 !important;
-  background: transparent !important;
-  line-height: 1;
+.cron-field:hover {
+  background: #ede6da;
+  border-color: #d6cfc4;
 }
 
-.cron-fields-compact .field-label {
-  display: block;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: #78716c !important;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  margin-top: 2px;
-}
-
-/* Quartz character highlighting for fields containing ?, L, W, # */
-.cron-fields-compact .cron-field.quartz-highlight .field-value {
-  color: #b45309 !important;
-}
-
-.cron-fields-compact .cron-field.quartz-highlight .field-label {
-  color: #b45309 !important;
-  font-weight: 700;
-}
-
-.cron-fields-compact .cron-field.quartz-highlight .field-label::after {
-  content: ' · QUARTZ';
-  font-size: 0.5rem;
-  font-weight: 700;
-  color: #92400e;
-  letter-spacing: 0.3px;
-}
-
-/* ==========================================================================
-   Result Cards
-   ========================================================================== */
-
-.result-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.result-card {
+.cron-field.is-selected {
   background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 12px;
-  padding: 20px;
+  border-color: #292524;
 }
 
-.result-card h3 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.75rem;
+.cron-field .field-value {
+  font-family: var(--tw-mono);
+  font-size: 1rem;
   font-weight: 700;
-  color: #78716c;
-  margin: 0 0 12px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.result-card h3 i {
-  color: #78716c;
-}
-
-.result-card.human-readable p {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1.1rem;
-  font-weight: 600;
   color: #292524;
-  margin: 0;
-  line-height: 1.4;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.result-card.human-readable p.error {
+.cron-field .field-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #78716c;
+}
+
+.cron-field.is-error {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.cron-field.is-error .field-value,
+.cron-field.is-error .field-label {
   color: #991b1b;
 }
 
-.result-card.human-readable p.valid {
-  color: #166534;
+.cron-field.quartz-highlight {
+  background: #fffbeb;
+  border-color: #fcd34d;
 }
 
-.result-card.human-readable p.valid .valid-icon {
-  color: #16a34a;
-  margin-right: 6px;
-  font-size: 0.95rem;
+.cron-field.quartz-highlight .field-value,
+.cron-field.quartz-highlight .field-label {
+  color: #b45309;
 }
 
-.result-card.human-readable p.quartz-info {
-  color: #78350f;
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-
-.result-card.next-runs ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.result-card.next-runs li {
-  padding: 8px 0;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  font-size: 0.85rem;
-  color: #44403c;
-  border-bottom: 1px solid #f5f0e8;
+.cron-field-hint {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  color: #57534e;
+  background: #faf8f5;
+  border: 1px solid #f0e9de;
+  border-radius: 6px;
+}
+
+.cron-field-hint strong {
+  color: #292524;
+}
+
+.cron-field-hint__chars {
+  font-family: var(--tw-mono);
+  font-size: 0.72rem;
+  color: #78716c;
+  white-space: nowrap;
+}
+
+/* Visual Builder Dropdowns */
+
+.cron-builder-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #f0e9de;
+}
+
+.cron-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
 }
 
-.result-card.next-runs li:last-child {
-  border-bottom: none;
-}
-
-.result-card.next-runs li i {
-  color: #166534;
-  font-size: 0.75rem;
-}
-
-.result-card.next-runs li.placeholder {
-  color: #a8a29e;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-style: italic;
-}
-
-/* Quartz suggestion message in human-readable card */
-.quartz-suggestion {
-  display: block;
-  line-height: 1.6;
-}
-
-.quartz-suggestion i.fa-info-circle {
-  color: #b45309;
-  margin-right: 2px;
-}
-
-.quartz-suggestion code {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  background: #292524;
-  padding: 2px 7px;
-  border-radius: 4px;
-  font-size: 0.8em;
-  color: #fef3c7;
-  font-weight: 600;
-}
-
-.quartz-link {
-  display: inline-block;
-  margin-top: 4px;
-  color: #92400e;
+.cron-sub-label {
+  font-size: 0.7rem;
   font-weight: 700;
-  text-decoration: none;
-  border-bottom: 2px solid #fde68a;
-  padding-bottom: 1px;
-  transition: all 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #78716c;
 }
 
-.quartz-link:hover {
-  color: #78350f;
-  border-bottom-color: #b45309;
-}
-
-/* ==========================================================================
-   Builder Section (Compact Dropdowns)
-   ========================================================================== */
-
-.builder-compact {
-  margin-bottom: 24px;
+.cron-sub-meta {
+  font-size: 0.72rem;
+  color: #a8a29e;
 }
 
 .builder-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-  padding: 20px;
-  background: #f5f0e8;
-  border: 2px solid #e7e0d5;
-  border-radius: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .builder-col {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .builder-col label {
-  display: block;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: #78716c;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  color: #57534e;
 }
 
 .builder-col select {
   width: 100%;
-  padding: 10px 8px;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.85rem;
+  height: 32px;
+  padding: 0 6px;
+  font-family: var(--tw-sans);
+  font-size: 0.78rem;
   font-weight: 500;
-  border: 2px solid #e7e0d5;
-  border-radius: 8px;
-  background: #fffdf9;
   color: #292524;
+  background: #faf8f5;
+  border: 1px solid #d6cfc4;
+  border-radius: 6px;
   cursor: pointer;
-  text-align: center;
-  text-align-last: center;
-  transition: all 0.2s ease;
-}
-
-.builder-col select:focus {
-  outline: none;
-  border-color: #a8a29e;
 }
 
 .builder-col select:hover {
-  border-color: #d6cfc4;
+  border-color: #a8a29e;
 }
 
-/* ==========================================================================
-   Generated Expression
-   ========================================================================== */
-
-.generated-section {
-  margin-bottom: 24px;
+.builder-col select:focus {
+  outline: 2px solid #292524;
+  outline-offset: 1px;
 }
 
-.generated-output {
+/* Quick Presets */
+
+.cron-presets-section {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
-  background: #292524;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(41, 37, 36, 0.2);
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #f0e9de;
 }
 
-.generated-output code {
-  flex: 1;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: #fef3c7;
-  background: none;
-  border: none;
-  padding: 0;
+.cron-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-/* ==========================================================================
-   Quick Reference
-   ========================================================================== */
-
-.reference-section {
-  margin-bottom: 32px;
-}
-
-.reference-section h3 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
+.cron-preset-btn {
+  padding: 4px 10px;
+  font-family: var(--tw-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: #44403c;
-  margin: 0 0 16px 0;
+  background: #f5f0e8;
+  border: 1px solid #e7e0d5;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cron-preset-btn:hover {
+  background: #ede6da;
+  border-color: #d6cfc4;
+  color: #292524;
+}
+
+.cron-preset-btn[aria-pressed="true"] {
+  color: #faf8f5;
+  background: #292524;
+  border-color: #292524;
+}
+
+/* Right Panel: Dark Output Surface (Translation, Next 5 Runs, Snippets) */
+
+.cron-output-surface {
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  color: #faf8f5;
+  overflow-y: auto;
+}
+
+.cron-output-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cron-output-kicker {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-}
-
-.reference-section h3 i {
-  color: #78716c;
-}
-
-.reference-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.reference-card {
-  background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 10px;
-  padding: 16px 20px;
-}
-
-.reference-card h4 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.7rem;
+  margin: 0;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: #78716c;
-  margin: 0 0 12px 0;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #e7e0d5;
+  letter-spacing: 0.06em;
+  color: #a8a29e;
 }
 
-.reference-card table {
+.cron-output-divider {
+  height: 1px;
+  background: #44403c;
+  flex: none;
+}
+
+.cron-translation {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fef3c7;
+}
+
+.cron-translation.valid .valid-icon {
+  color: #4ade80;
+  margin-right: 6px;
+  font-size: 0.95rem;
+}
+
+.cron-translation.error {
+  color: #fca5a5;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.cron-translation.quartz-info {
+  color: #fde68a;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.quartz-suggestion code {
+  padding: 1px 6px;
+  font-family: var(--tw-mono);
+  font-size: 0.8rem;
+  color: #fef3c7;
+  background: #44403c;
+  border-radius: 4px;
+}
+
+.quartz-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: #fde68a;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.quartz-link:hover {
+  color: #fff;
+}
+
+/* Next 5 Runs List */
+
+.cron-next-runs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cron-next-runs li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  font-family: var(--tw-mono);
+  font-size: 0.8rem;
+  color: #e7e5e4;
+  border-radius: 5px;
+}
+
+.cron-next-runs li:first-child:not(.placeholder) {
+  background: #3a3532;
+  color: #faf8f5;
+}
+
+.cron-next-runs li .run-index {
+  color: #a8a29e;
+  margin-right: 6px;
+}
+
+.cron-next-runs li .run-next-tag {
+  font-family: var(--tw-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #292524;
+  background: #fde68a;
+}
+
+.cron-next-runs li.placeholder {
+  padding: 6px 0;
+  font-family: var(--tw-sans);
+  font-style: italic;
+  color: #a8a29e;
+}
+
+/* Platform Snippets */
+
+.cron-snippet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cron-snippet-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cron-snippet-code {
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  font-family: var(--tw-mono);
+  font-size: 0.78rem !important;
+  line-height: 1.5 !important;
+  color: #a5f3fc !important;
+  background: #1c1917 !important;
+  border: 1px solid #44403c !important;
+  border-radius: 6px !important;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Below-the-Fold: Examples Table & Filter Pills */
+
+.cron-examples-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.cron-filter-btn {
+  padding: 4px 10px;
+  font-family: var(--tw-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #44403c;
+  background: #f5f0e8;
+  border: 1px solid #e7e0d5;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cron-filter-btn:hover {
+  background: #ede6da;
+}
+
+.cron-filter-btn[aria-pressed="true"] {
+  color: #faf8f5;
+  background: #292524;
+  border-color: #292524;
+}
+
+.cron-table-wrap {
+  overflow-x: auto;
+  background: #fffdf9;
+  border: 1px solid #e7e0d5;
+  border-radius: 10px;
+}
+
+.cron-examples-table {
+  display: table;
   width: 100%;
+  margin: 0;
   font-size: 0.85rem;
   border-collapse: collapse;
   background: transparent;
 }
 
-.reference-card tr {
-  border: none;
+.cron-examples-table th,
+.cron-examples-table td {
+  padding: 9px 14px;
+  text-align: left;
+  vertical-align: middle;
+  color: #44403c;
   background: transparent;
-}
-
-.reference-card td {
-  padding: 6px 0;
-  color: #44403c;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   border: none;
-  background: transparent;
-}
-
-.reference-card td:first-child {
-  font-weight: 600;
-  color: #292524;
-}
-
-.reference-card td:last-child {
-  text-align: right;
-  color: #78716c;
-  font-size: 0.8rem;
-}
-
-.reference-card code {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  background: #f5f0e8;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  color: #44403c;
-  font-weight: 600;
-  border: 1px solid #e7e0d5;
-}
-
-/* ==========================================================================
-   Examples Section (Collapsible)
-   ========================================================================== */
-
-.examples-section {
-  margin-bottom: 32px;
-}
-
-.examples-toggle {
-  width: 100%;
-  padding: 16px 20px;
-  background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 12px;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #44403c;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: all 0.2s ease;
-}
-
-.examples-toggle:hover {
-  background: #f5f0e8;
-  border-color: #d6cfc4;
-}
-
-.examples-toggle span {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.examples-toggle i.fa-lightbulb {
-  color: #b45309;
-}
-
-.examples-toggle .toggle-icon {
-  color: #78716c;
-  transition: transform 0.3s ease;
-}
-
-.examples-toggle.open .toggle-icon,
-.examples-toggle.expanded .toggle-icon {
-  transform: rotate(180deg);
-}
-
-.examples-table-section {
-  margin-bottom: 32px;
-}
-
-.examples-table-section h3 i.fa-lightbulb {
-  color: #b45309;
-}
-
-.examples-intro {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  color: #78716c;
-  margin: 0 0 16px 0;
-  line-height: 1.5;
-}
-
-/* Cron Examples Table - SEO optimized */
-.cron-examples-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 12px;
-  overflow: hidden;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-.cron-examples-table thead tr {
-  background: #292524 !important;
+  border-bottom: 1px solid #f0e9de;
 }
 
 .cron-examples-table th {
-  padding: 14px 16px;
-  text-align: left;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #faf8f5 !important;
-  background: #292524 !important;
-  border: none !important;
+  letter-spacing: 0.04em;
+  color: #57534e;
+  background: #f5f0e8;
 }
 
 .cron-examples-table tbody tr {
-  border-bottom: 1px solid #e7e0d5;
   cursor: pointer;
-  transition: all 0.15s ease;
-  background: #fffdf9;
-}
-
-.cron-examples-table tbody tr:nth-child(even) {
-  background: #faf8f5;
-}
-
-.cron-examples-table tbody tr:last-child {
-  border-bottom: none;
+  transition: background 0.12s ease;
 }
 
 .cron-examples-table tbody tr:hover {
-  background: #f5f0e8 !important;
+  background: #f5f0e8;
 }
 
-.cron-examples-table tbody tr:active {
-  background: #e7e0d5 !important;
+.cron-examples-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
-.cron-examples-table td {
-  padding: 10px 16px;
-  font-size: 0.9rem;
-  color: #44403c;
-  vertical-align: middle;
-  border: none !important;
-  background: transparent !important;
+.cron-examples-table tbody tr[hidden] {
+  display: none;
 }
 
 .cron-examples-table td:first-child {
-  width: 160px;
+  width: 170px;
+  white-space: nowrap;
 }
 
 .cron-examples-table td:first-child code {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  background: #292524 !important;
-  color: #fef3c7 !important;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  display: inline-block;
-  border: none !important;
-  font-weight: 500;
-}
-
-.cron-examples-table td:nth-child(2) {
-  font-weight: 500;
-  color: #292524;
+  padding: 3px 8px;
+  font-family: var(--tw-mono);
+  font-size: 0.78rem;
+  color: #fef3c7;
+  background: #292524;
+  border-radius: 4px;
 }
 
 .cron-examples-table td:last-child {
-  color: #a8a29e;
-  font-size: 0.75rem;
-  width: 90px;
+  width: 100px;
   text-align: right;
-}
-
-/* Legacy grid support for backwards compatibility */
-.examples-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.example-btn {
-  padding: 12px 16px;
-  background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 8px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.2s ease;
-}
-
-.example-btn:hover {
-  border-color: #a8a29e;
-  background: #f5f0e8;
-  transform: translateY(-1px);
-}
-
-.example-btn .example-name {
-  display: block;
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #44403c;
-  margin-bottom: 4px;
-}
-
-.example-btn code {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: #78716c;
-  background: none;
 }
 
-/* ==========================================================================
-   Syntax Guide Section
-   ========================================================================== */
-
-.syntax-guide-section {
-  margin-bottom: 32px;
-}
-
-.syntax-guide-section > h3 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #44403c;
-  margin: 0 0 16px 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.syntax-guide-section > h3 i.fa-graduation-cap {
-  color: #7c3aed;
-}
-
-.syntax-guide-content {
-  background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.guide-article {
-  padding: 24px 28px;
-  border-bottom: 1px solid #e7e0d5;
-}
-
-.guide-article:last-child {
-  border-bottom: none;
-}
-
-.guide-article h2 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #292524;
-  margin: 0 0 12px 0;
-}
-
-.guide-article h3 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #44403c;
-  margin: 16px 0 8px 0;
-}
-
-.guide-article h3:first-of-type {
-  margin-top: 0;
-}
-
-.guide-article p {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  color: #57534e;
-  margin: 0 0 12px 0;
-  line-height: 1.7;
-}
-
-.guide-article p:last-child {
-  margin-bottom: 0;
-}
-
-.guide-article ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.guide-article ul li {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  color: #57534e;
-  line-height: 1.7;
-  padding: 8px 0 8px 20px;
-  position: relative;
-  border-bottom: 1px solid #f5f0e8;
-}
-
-.guide-article ul li:last-child {
-  border-bottom: none;
-}
-
-.guide-article ul li::before {
-  content: "•";
-  color: #7c3aed;
-  font-weight: bold;
-  position: absolute;
-  left: 0;
-}
-
-.guide-article code {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  background: #292524;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  color: #fef3c7;
-}
+/* Syntax Diagram inside Guide Article */
 
 .syntax-diagram {
+  margin: 12px 0;
+  padding: 14px 16px;
+  font-family: var(--tw-mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #d6d3d1;
   background: #292524;
-  color: #a8a29e;
-  padding: 20px;
   border-radius: 8px;
-  margin: 16px 0;
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  font-size: 0.8rem;
-  line-height: 1.6;
   overflow-x: auto;
 }
 
 .syntax-diagram code {
-  background: transparent;
-  padding: 0;
-  color: inherit;
   display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
 }
 
-/* ==========================================================================
-   Generator lead + How to Generate section
-   ========================================================================== */
-.tool-mode-lead {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  color: #57534e;
-  line-height: 1.6;
-  margin: 0 0 16px 0;
-}
-
-.tool-mode-lead strong {
-  color: #44403c;
-}
-
-.generator-guide-section {
-  background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 12px;
-  padding: 24px 28px;
-  margin-bottom: 32px;
-}
-
-.generator-guide-section h2 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1.15rem;
+.guide-article h4 {
+  margin: 14px 0 6px;
+  font-family: var(--tw-sans);
+  font-size: 0.88rem;
   font-weight: 700;
   color: #292524;
-  margin: 0 0 12px 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
-.generator-guide-section h2 i {
-  color: #7c3aed;
+.guide-article ol {
+  margin: 0 0 10px;
+  padding-left: 20px;
 }
 
-.generator-guide-section p {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  color: #57534e;
-  margin: 0 0 12px 0;
-  line-height: 1.7;
+.guide-article ol li {
+  margin-bottom: 6px;
 }
 
-.generator-guide-section p:last-child {
-  margin-bottom: 0;
-}
+/* Responsive adjustments */
 
-.generator-steps {
-  margin: 0 0 12px 0;
-  padding-left: 22px;
-}
-
-.generator-steps li {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  color: #57534e;
-  line-height: 1.7;
-  margin-bottom: 8px;
-}
-
-.generator-steps li strong {
-  color: #44403c;
-}
-
-.generator-guide-section code {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  background: #292524;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  color: #fef3c7;
-}
-
-/* ==========================================================================
-   FAQ Section
-   ========================================================================== */
-
-.faq-section {
-  margin-bottom: 40px;
-  padding: 30px;
-  background: #f5f0e8;
-  border-radius: 16px;
-  border: 2px solid #e7e0d5;
-}
-
-.faq-section h2 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #44403c;
-  margin: 0 0 24px 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.faq-section h2 i {
-  color: #78716c;
-}
-
-.faq-item {
-  background: #fffdf9;
-  border: 2px solid #e7e0d5;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 12px;
-}
-
-.faq-item:last-child {
-  margin-bottom: 0;
-}
-
-.faq-item h3 {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #292524;
-  margin: 0 0 10px 0;
-}
-
-.faq-item p {
-  font-family: 'Open Sans', 'Open Sans Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 0.9rem;
-  color: #78716c;
-  margin: 0;
-  line-height: 1.6;
-}
-
-.faq-item code {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
-  background: #292524;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  color: #fef3c7;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .cron-page-wrapper {
-    padding: 15px 12px 30px;
-  }
-
-  .dedicated-ad-section,
-  .bottom-ad-section {
-    margin: 24px 0;
-    padding: 12px 0;
-  }
-
-  .tool-header {
-    padding: 14px 16px;
-    border-radius: 10px;
-  }
-
-  .tool-title {
-    font-size: 1.2rem;
-  }
-
-  .input-wrapper {
-    flex-direction: column;
-  }
-
-  .btn-primary {
-    justify-content: center;
-  }
-
-  .cron-fields-compact {
-    grid-template-columns: repeat(5, 1fr);
-    padding: 12px 4px;
-  }
-
-  .cron-fields-compact .field-value {
-    font-size: 1.2rem;
-  }
-
-  .result-section {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 1023px) {
   .builder-row {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    padding: 16px;
-  }
-
-  .reference-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .examples-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cron-examples-table td:last-child,
-  .cron-examples-table th:last-child {
-    display: none;
-  }
-
-  .cron-examples-table td {
-    padding: 8px 12px;
-    font-size: 0.85rem;
-  }
-
-  .cron-examples-table th {
-    padding: 10px 12px;
-    font-size: 0.7rem;
-  }
-
-  .cron-examples-table td:first-child {
-    width: 130px;
-  }
-
-  .cron-examples-table td:first-child code {
-    font-size: 0.7rem;
-    padding: 5px 8px;
-  }
-
-  .generated-output {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .generated-output code {
-    width: 100%;
-    text-align: center;
-  }
-
-  .faq-section {
-    padding: 20px;
-  }
-
-  .guide-article {
-    padding: 20px;
-  }
-
-  .syntax-diagram {
-    font-size: 0.7rem;
-    padding: 15px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 480px) {
-  .tool-title {
-    font-size: 1.1rem;
+@media (max-width: 767px) {
+  .cron-page .editor-panels {
+    height: auto;
+    min-height: 0;
   }
 
-  .mode-tab {
-    padding: 10px 12px;
-    font-size: 0.85rem;
+  .cron-page .tw-select {
+    display: inline-flex;
   }
 
-  .cron-fields-compact .field-value {
-    font-size: 1rem;
-  }
-
-  .cron-fields-compact .field-label {
-    font-size: 0.55rem;
-  }
-
-  .builder-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .builder-col select {
-    font-size: 0.8rem;
-    padding: 8px 4px;
-  }
-
-  .examples-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .cron-examples-table td:first-child {
-    width: 110px;
-  }
-
-  .cron-examples-table td:first-child code {
-    font-size: 0.65rem;
+  .cron-page .tw-tab {
+    min-height: 30px;
+    height: auto;
     padding: 4px 6px;
   }
 
-  .cron-examples-table td:nth-child(2) {
-    font-size: 0.8rem;
+  .cron-page .tw-toolbar > .tw-status {
+    justify-content: flex-start;
+    font-size: 0.72rem;
+  }
+
+  .cron-input-surface {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  #cron-input {
+    font-size: 1.05rem;
+    padding: 9px 11px;
+  }
+
+  .cron-field {
+    padding: 6px 2px;
+  }
+
+  .cron-field .field-value {
+    font-size: 0.85rem;
+  }
+
+  .cron-field .field-label {
+    font-size: 0.54rem;
+    letter-spacing: 0;
+  }
+
+  .builder-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cron-output-surface {
+    padding: 12px;
+  }
+
+  .cron-examples-table th:last-child,
+  .cron-examples-table td:last-child {
+    display: none;
   }
 }

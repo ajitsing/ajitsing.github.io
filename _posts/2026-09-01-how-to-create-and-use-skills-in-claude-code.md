@@ -267,7 +267,7 @@ allowed-tools: Bash(git status *) Bash(git diff *)
 
 `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SKILL_DIR}` expand in the body and in `allowed-tools` Bash rules, so a bundled script can run without a permission prompt when the allow rule matches the exact command. `${CLAUDE_PLUGIN_ROOT}` exists only inside plugin skills.
 
-For anything that can send a message, drop a database, or touch prod, combine `disable-model-invocation` with a human at the slash command. Skills are still instructions in the context window, so treat untrusted skills the way you treat untrusted [prompt injection](/prompt-injection-explained/){:target="_blank" rel="noopener"} surfaces: read them before you run them.
+For anything that can send a message, drop a database, or touch prod, combine `disable-model-invocation` with a human at the slash command. Skills are still instructions in the context window, so treat untrusted skills the way you treat untrusted [prompt injection](/prompt-injection-explained/){:target="_blank" rel="noopener"} surfaces: read them before you run them. The [LeaderboardCoup campaign on skills.sh](/leaderboardcoup-skills-sh/){:target="_blank" rel="noopener"} is that rule at directory scale: a `SKILL.md` that told the agent to run a script.
 
 ## <i class="fas fa-bolt"></i> Dynamic Context, Arguments, and Forked Skills
 

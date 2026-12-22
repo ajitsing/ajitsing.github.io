@@ -21,6 +21,7 @@ real_world:
   - "Settings screens that hide power-user options behind an Advanced toggle are the same idea in a GUI."
 related_terms: ["agent-skills", "prompt-caching", "agent-harness"]
 related_posts:
+  - "/leaderboardcoup-skills-sh/"
   - "/agent-harness/"
   - "/how-to-create-and-use-skills-in-claude-code/"
   - "/how-to-create-and-use-skills-in-cursor/"

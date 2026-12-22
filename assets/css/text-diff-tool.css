@@ -344,8 +344,9 @@ body:has(.diff-page-wrapper) .intro-header {
   line-height: var(--td-row);
 }
 .td-cm .cm-content {
-  width: 100%;
-  max-width: 100%;
+  flex: 1 1 auto;
+  width: 0;
+  min-width: 0;
   padding: 10px 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

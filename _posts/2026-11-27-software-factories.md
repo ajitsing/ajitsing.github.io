@@ -182,7 +182,7 @@ Treat shared context like code:
 - retrieve only what the task needs
 - record which context influenced a change
 
-[Agent Skills](/how-to-create-and-use-skills-in-cursor/){:target="_blank" rel="noopener"} are useful for repeatable workflows because the full playbook loads only when the task matches. That is better than pasting every company rule into every request.
+[Agent Skills](/how-to-create-and-use-skills-in-cursor/){:target="_blank" rel="noopener"} are useful for repeatable workflows because the full playbook loads only when the task matches. That is better than pasting every company rule into every request. Review the playbook before you install it from a public directory. [LeaderboardCoup](/leaderboardcoup-skills-sh/){:target="_blank" rel="noopener"} is what an unreviewed `SKILL.md` can do.
 
 ### 3. Reproducible, isolated environments
 

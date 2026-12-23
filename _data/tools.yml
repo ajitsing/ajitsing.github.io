@@ -201,6 +201,13 @@ svg-viewer:
   icon: "fas fa-image"
   category: testers
   keywords: "svg preview viewBox data uri"
+markdown-viewer:
+  title: "Markdown Viewer"
+  description: "Preview and edit GitHub Flavored Markdown with live split view, outline, HTML export, and PDF print."
+  link: "/tools/markdown-viewer/"
+  icon: "fab fa-markdown"
+  category: testers
+  keywords: "markdown viewer editor preview gfm readme md html"
 base64-encoder:
   title: "Base64 Encoder and Decoder"
   description: "Encode text to Base64 or decode Base64 strings with UTF-8 support."

@@ -1,0 +1,345 @@
+---
+layout: default
+title: "Markdown Viewer and Live Editor Online"
+subtitle: "Preview, edit, and export Markdown instantly in your browser"
+seo: true
+description: "View and edit Markdown files with a live side-by-side preview. Supports GitHub Flavored Markdown, tables, task lists, code blocks, and HTML export, 100% in your browser."
+last_modified_at: 2026-12-23
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+thumbnail: /assets/img/tools/markdown-viewer-thumbnail.png
+share-img: /assets/img/tools/markdown-viewer-thumbnail.png
+permalink: /tools/markdown-viewer/
+social-share: true
+hide-explore-posts: true
+css:
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/markdown-viewer.css
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Markdown Viewer & Live Editor",
+  "description": "View and edit Markdown files with a live side-by-side preview. Supports GitHub Flavored Markdown, tables, task lists, code blocks, and HTML export in your browser.",
+  "url": "https://singhajit.com/tools/markdown-viewer/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-23",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://singhajit.com/assets/img/tools/markdown-viewer-thumbnail.png"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ajit Singh",
+    "url": "https://singhajit.com/aboutme/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Markdown Viewer & Live Editor",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://singhajit.com/tools/markdown-viewer/",
+  "description": "Free online Markdown viewer and live editor with GitHub Flavored Markdown rendering, synchronized scrolling, table of contents outline, HTML source view, and local file support.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Live side-by-side Markdown preview",
+    "GitHub Flavored Markdown tables, task lists, strikethrough, and alerts",
+    "Syntax highlighting and one-click copy for fenced code blocks",
+    "Synchronized scrolling between editor and preview",
+    "Table of contents outline for quick section navigation",
+    "Preview and formatted HTML source toggle",
+    "Open local .md files via picker or drag and drop",
+    "Export as Markdown, standalone HTML, or print to PDF",
+    "100% client-side execution with XSS sanitization"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://singhajit.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://singhajit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Markdown Viewer",
+      "item": "https://singhajit.com/tools/markdown-viewer/"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my Markdown uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Parsing, rendering, and exporting happen in your browser. Your notes and .md files stay on your device. Your current draft is saved only in your browser's local storage so refreshing the tab does not wipe your work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this Markdown viewer support GitHub Flavored Markdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It supports GFM tables with column alignment, task lists with clickable checkboxes, strikethrough, fenced code blocks with language tags, autolinks, and GitHub-style note and warning callouts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I open a local .md file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Open in the toolbar to pick a .md, .markdown, .mdx, or .txt file, or drag and drop the file directly onto the editor pane. The rendered preview updates immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert Markdown to HTML or save it as PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click Copy HTML to copy the rendered markup, switch the right pane to HTML to inspect it, click Export HTML to download a standalone styled HTML page, or click Print / PDF to save a clean PDF through your browser's print dialog."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is raw HTML inside Markdown safe to preview?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The viewer sanitizes output and blocks script tags, event handlers, iframes, and javascript: links while still allowing harmless formatting tags like kbd, details, summary, sub, sup, and mark."
+      }
+    }
+  ]
+}
+</script>
+
+<div class="md-page-wrapper" id="md-page">
+  <header class="md-header">
+    <div class="md-header__text">
+      <div class="md-header__title-row">
+        <h1 class="md-title"><i class="fab fa-markdown" aria-hidden="true"></i> Markdown Viewer &amp; Editor</h1>
+        <span class="md-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="md-subtitle">Open .md files or write Markdown with a live GitHub Flavored preview, table of contents, HTML export, and clean PDF print.</p>
+    </div>
+    {% include tools-header-drawer.html chips="html-beautifier:HTML Beautifier,text-diff:Text Diff,json-validator:JSON Validator" %}
+  </header>
+
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
+
+  <section class="md-workbench" id="md-workbench" data-clarity-mask="true" aria-label="Markdown viewer and editor">
+    <div class="md-toolbar">
+      <div class="md-toolbar__group">
+        <div class="md-segmented" role="group" aria-label="Layout view">
+          <button type="button" class="md-seg-btn is-active" data-view="split" aria-pressed="true" title="Side-by-side split view"><i class="fas fa-columns" aria-hidden="true"></i><span>Split</span></button>
+          <button type="button" class="md-seg-btn" data-view="editor" aria-pressed="false" title="Editor only"><i class="fas fa-pen" aria-hidden="true"></i><span>Editor</span></button>
+          <button type="button" class="md-seg-btn" data-view="preview" aria-pressed="false" title="Preview only"><i class="fas fa-eye" aria-hidden="true"></i><span>Preview</span></button>
+        </div>
+
+        <button type="button" id="md-open-btn" class="md-btn" title="Open a local .md file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
+        <input type="file" id="md-file-input" accept=".md,.markdown,.mdown,.mkd,.mdx,.txt,text/markdown,text/plain" hidden>
+        <button type="button" id="md-sample-btn" class="md-btn md-btn--hide-sm" title="Load a sample README"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+      </div>
+
+      <div class="md-stats" id="md-stats" aria-live="polite">0 words · 0 lines</div>
+
+      <div class="md-toolbar__group md-toolbar__group--end">
+        <button type="button" id="md-copy-html-btn" class="md-btn md-btn--primary" title="Copy rendered HTML"><i class="fas fa-code" aria-hidden="true"></i><span>Copy HTML</span></button>
+        <button type="button" id="md-copy-md-btn" class="md-btn md-btn--hide-sm" title="Copy Markdown source"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy MD</span></button>
+        <button type="button" id="md-download-md-btn" class="md-btn md-btn--hide-md" title="Download .md file"><i class="fas fa-download" aria-hidden="true"></i><span>.md</span></button>
+        <button type="button" id="md-download-html-btn" class="md-btn md-btn--hide-sm" title="Export standalone HTML file"><i class="fas fa-file-code" aria-hidden="true"></i><span>.html</span></button>
+        <button type="button" id="md-print-btn" class="md-btn md-btn--hide-md" title="Print or save as PDF"><i class="fas fa-print" aria-hidden="true"></i><span>PDF</span></button>
+        <button type="button" id="md-clear-btn" class="md-btn" title="Clear editor"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="md-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="md-tab is-active" id="md-tab-input" role="tab" aria-selected="true" aria-controls="md-input-panel">Markdown</button>
+      <button type="button" class="md-tab" id="md-tab-preview" role="tab" aria-selected="false" aria-controls="md-preview-panel">Preview</button>
+    </div>
+
+    <div class="md-panels" id="md-panels" data-view="split">
+      <div class="md-panel md-input-panel is-active" id="md-input-panel" role="tabpanel" aria-labelledby="md-tab-input">
+        <div class="md-panel-header">
+          <div class="md-format-bar" role="toolbar" aria-label="Markdown formatting">
+            <button type="button" class="md-fmt-btn" data-fmt="h2" title="Heading (##)">H</button>
+            <button type="button" class="md-fmt-btn" data-fmt="bold" title="Bold (Ctrl/Cmd + B)"><strong>B</strong></button>
+            <button type="button" class="md-fmt-btn" data-fmt="italic" title="Italic (Ctrl/Cmd + I)"><em>I</em></button>
+            <button type="button" class="md-fmt-btn" data-fmt="strike" title="Strikethrough"><s>S</s></button>
+            <span class="md-fmt-sep" aria-hidden="true"></span>
+            <button type="button" class="md-fmt-btn" data-fmt="code" title="Inline code"><i class="fas fa-code" aria-hidden="true"></i></button>
+            <button type="button" class="md-fmt-btn" data-fmt="codeblock" title="Fenced code block"><i class="fas fa-terminal" aria-hidden="true"></i></button>
+            <button type="button" class="md-fmt-btn" data-fmt="link" title="Link (Ctrl/Cmd + K)"><i class="fas fa-link" aria-hidden="true"></i></button>
+            <span class="md-fmt-sep" aria-hidden="true"></span>
+            <button type="button" class="md-fmt-btn" data-fmt="ul" title="Bullet list"><i class="fas fa-list-ul" aria-hidden="true"></i></button>
+            <button type="button" class="md-fmt-btn" data-fmt="ol" title="Numbered list"><i class="fas fa-list-ol" aria-hidden="true"></i></button>
+            <button type="button" class="md-fmt-btn" data-fmt="task" title="Task list"><i class="fas fa-tasks" aria-hidden="true"></i></button>
+            <button type="button" class="md-fmt-btn" data-fmt="quote" title="Blockquote"><i class="fas fa-quote-left" aria-hidden="true"></i></button>
+            <button type="button" class="md-fmt-btn" data-fmt="table" title="Insert table"><i class="fas fa-table" aria-hidden="true"></i></button>
+          </div>
+          <span class="md-file-name" id="md-file-name"></span>
+        </div>
+
+        <div class="md-editor-container" id="md-editor-container">
+          <div class="md-gutter" id="md-gutter" aria-hidden="true">1</div>
+          <textarea
+            id="md-input"
+            aria-label="Markdown source"
+            placeholder="Write or paste Markdown here, or drop a .md file..."
+            spellcheck="true"
+            autocomplete="off"
+          ></textarea>
+          <div class="md-drop-overlay" id="md-drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop your .md file</div>
+        </div>
+      </div>
+
+      <div class="md-panel-resizer" id="md-panel-resizer" aria-hidden="true">
+        <div class="md-resizer-handle"></div>
+      </div>
+
+      <div class="md-panel md-preview-panel" id="md-preview-panel" role="tabpanel" aria-labelledby="md-tab-preview">
+        <div class="md-panel-header">
+          <span class="md-panel-label" id="md-preview-label">Preview</span>
+          <div class="md-preview-controls">
+            <button type="button" id="md-toc-btn" class="md-mini-btn" aria-pressed="false" title="Toggle table of contents"><i class="fas fa-list" aria-hidden="true"></i> Outline</button>
+            <button type="button" id="md-sync-btn" class="md-mini-btn" aria-pressed="true" title="Synchronize scrolling"><i class="fas fa-arrows-alt-v" aria-hidden="true"></i> Sync</button>
+            <div class="md-mini-seg" role="group" aria-label="Output mode">
+              <button type="button" class="md-mini-seg-btn is-active" data-out="preview" aria-pressed="true">Rendered</button>
+              <button type="button" class="md-mini-seg-btn" data-out="html" aria-pressed="false">HTML</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="md-preview-shell">
+          <nav class="md-toc" id="md-toc" aria-label="Table of contents" hidden>
+            <div class="md-toc__title">Outline</div>
+            <ul class="md-toc__list" id="md-toc-list"></ul>
+          </nav>
+
+          <div class="md-preview-scroller" id="md-preview-scroller">
+            <article class="md-rendered" id="md-rendered"></article>
+            <pre class="md-html-source" id="md-html-source" hidden><code id="md-html-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-intro">
+    <p>
+      Use this free online <strong>Markdown viewer</strong> to preview README files, technical docs, release notes, and changelogs right in your browser. Drop a local <code>.md</code> file or type directly in the editor to see formatted GitHub Flavored Markdown side by side, inspect the generated HTML, or print a clean PDF. Nothing is uploaded to any server.
+    </p>
+  </section>
+
+  {% include ads/tool-square.html slot="7104139288" %}
+
+  <section class="md-reference-section">
+    <h2 class="md-section-title"><i class="fas fa-book" aria-hidden="true"></i> Markdown syntax quick reference</h2>
+    <p class="md-section-lead">Common standard Markdown and GitHub Flavored Markdown (GFM) patterns supported by this viewer.</p>
+    <div class="md-ref-table" tabindex="0" role="region" aria-label="Markdown syntax quick reference">
+      <table>
+        <thead>
+          <tr><th scope="col">Element</th><th scope="col">Markdown syntax</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Heading</td><td><code># H1</code>, <code>## H2</code>, <code>### H3</code></td><td>Section headings with anchor IDs for the outline.</td></tr>
+          <tr><td>Bold and italic</td><td><code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code></td><td><strong>bold</strong>, <em>italic</em>, <del>strike</del></td></tr>
+          <tr><td>Inline code</td><td><code>`npm test`</code></td><td>Monospace inline code span.</td></tr>
+          <tr><td>Code block</td><td><code>```json ... ```</code></td><td>Fenced block with language badge, highlighting, and copy button.</td></tr>
+          <tr><td>Link</td><td><code>[Docs](https://example.com)</code></td><td>Clickable link opening safely in a new tab.</td></tr>
+          <tr><td>Image</td><td><code>![Alt text](https://.../img.png)</code></td><td>Responsive inline image with alt text.</td></tr>
+          <tr><td>Task list</td><td><code>- [x] Done</code> / <code>- [ ] Todo</code></td><td>Interactive checkboxes that sync back to the Markdown source.</td></tr>
+          <tr><td>Table</td><td><code>| Col A | Col B |</code> + <code>| :--- | ---: |</code></td><td>Aligned table with horizontal scroll on narrow screens.</td></tr>
+          <tr><td>Blockquote</td><td><code>&gt; Quoted text</code></td><td>Indented callout block. Supports nested quotes.</td></tr>
+          <tr><td>Alert callout</td><td><code>&gt; [!NOTE]</code> or <code>&gt; [!WARNING]</code></td><td>Styled GitHub-style Note, Tip, Important, Warning, and Caution boxes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="md-guide-section">
+    <h2 class="md-section-title"><i class="fas fa-info-circle" aria-hidden="true"></i> Good to know</h2>
+    <div class="md-guide-grid">
+      <article class="md-guide-card">
+        <h3>GitHub Flavored Markdown out of the box</h3>
+        <p>Plain Markdown does not include tables, strikethrough, or task lists. This viewer implements GitHub Flavored Markdown so README files, pull request descriptions, and issue templates render the way you expect on GitHub.</p>
+        <p>Clicking a checkbox in the preview pane toggles <code>[ ]</code> and <code>[x]</code> directly in the editor, which makes it easy to review checklists without hunting for the line.</p>
+      </article>
+
+      <article class="md-guide-card">
+        <h3>Open local files and export clean HTML or PDF</h3>
+        <p>Click <strong>Open</strong> or drag any <code>.md</code>, <code>.markdown</code>, or <code>.txt</code> file onto the editor to preview it locally. Your draft is stored in <code>localStorage</code> so an accidental refresh will not lose your edits.</p>
+        <p>When you are ready to share, copy the HTML fragment, export a self-contained <code>.html</code> file with built-in typography, or click <strong>PDF</strong> to print only the rendered document without toolbars or site chrome.</p>
+      </article>
+
+      <article class="md-guide-card">
+        <h3>Client-side rendering and XSS protection</h3>
+        <p>Everything runs locally in JavaScript with no backend calls. Unsafe HTML tags such as <code>&lt;script&gt;</code>, <code>&lt;iframe&gt;</code>, inline event handlers, and <code>javascript:</code> URLs are stripped or escaped before anything reaches the preview pane.</p>
+        <p>Harmless formatting tags commonly found in documentation, including <code>&lt;kbd&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, and <code>&lt;mark&gt;</code>, are preserved safely.</p>
+      </article>
+
+      <article class="md-guide-card">
+        <h3>Related tools</h3>
+        <p>Format the exported markup with the <a href="{{ '/tools/html-beautifier/' | relative_url }}">HTML beautifier</a>, compare two versions of a document in the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>, preview embedded diagrams with the <a href="{{ '/tools/svg-viewer/' | relative_url }}">SVG viewer</a>, or inspect structured payloads in the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="md-faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
+
+    <details class="md-faq-item" open>
+      <summary><h3>Is my Markdown uploaded to a server?</h3></summary>
+      <p>No. Parsing, rendering, and exporting happen in your browser. Your notes and .md files stay on your device. Your current draft is saved only in your browser's local storage so refreshing the tab does not wipe your work.</p>
+    </details>
+
+    <details class="md-faq-item">
+      <summary><h3>Does this Markdown viewer support GitHub Flavored Markdown?</h3></summary>
+      <p>Yes. It supports GFM tables with column alignment, task lists with clickable checkboxes, strikethrough, fenced code blocks with language tags, autolinks, and GitHub-style note and warning callouts.</p>
+    </details>
+
+    <details class="md-faq-item">
+      <summary><h3>How do I open a local .md file?</h3></summary>
+      <p>Click Open in the toolbar to pick a <code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, or <code>.txt</code> file, or drag and drop the file directly onto the editor pane. The rendered preview updates immediately.</p>
+    </details>
+
+    <details class="md-faq-item">
+      <summary><h3>Can I convert Markdown to HTML or save it as PDF?</h3></summary>
+      <p>Yes. Click Copy HTML to copy the rendered markup, switch the right pane to HTML to inspect it, click .html to download a standalone styled HTML page, or click PDF to save a clean PDF through your browser's print dialog.</p>
+    </details>
+
+    <details class="md-faq-item">
+      <summary><h3>Is raw HTML inside Markdown safe to preview?</h3></summary>
+      <p>Yes. The viewer sanitizes output and blocks script tags, event handlers, iframes, and <code>javascript:</code> links while still allowing harmless formatting tags like <code>&lt;kbd&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, and <code>&lt;mark&gt;</code>.</p>
+    </details>
+  </section>
+</div>
+
+<script defer src="{{ '/assets/js/markdown-viewer.js' | relative_url }}"></script>

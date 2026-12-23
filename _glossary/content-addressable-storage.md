@@ -23,5 +23,6 @@ related_terms: ["data-deduplication", "delta-sync", "caching", "cdn"]
 related_posts:
   - "/dropbox-system-design/"
   - "/how-git-stores-data-internally/"
+  - "/why-git-skipped-to-2-98/"
   - "/how-amazon-s3-works/"
 ---

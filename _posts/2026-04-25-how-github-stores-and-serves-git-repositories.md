@@ -178,7 +178,7 @@ $ cat .git/refs/heads/main
 
 That is the entire implementation of a branch. `git push origin main` is, at heart, a request to update one such file on the server. This simplicity is a big part of why Git scales. Creating a branch is essentially free.
 
-When the number of refs grows into the hundreds of thousands (Android famously has [~866k refs](https://eclipse.googlesource.com/jgit/jgit/+/master/Documentation/technical/reftable.md){:target="_blank" rel="noopener"}), individual ref files and the `packed-refs` blob both become a bottleneck. We will see in a later section how the new [reftable](https://github.com/git/git/blob/master/Documentation/technical/reftable.adoc){:target="_blank" rel="noopener"} format fixes this.
+When the number of refs grows into the hundreds of thousands (Android famously has [~866k refs](https://eclipse.googlesource.com/jgit/jgit/+/master/Documentation/technical/reftable.md){:target="_blank" rel="noopener"}), individual ref files and the `packed-refs` blob both become a bottleneck. We will see in a later section how the new [reftable](/why-git-skipped-to-2-98/){:target="_blank" rel="noopener"} format fixes this.
 
 If you are new to Git internals, skim Pro Git's [Git Internals chapter](https://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain){:target="_blank" rel="noopener"} once. It is short, free, and pays for itself many times over.
 

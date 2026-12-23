@@ -79,7 +79,7 @@ Check your current configuration:
 git config --list
 ```
 
-Set your default branch name to main (instead of master):
+Set your default branch name to main (instead of master, which is what [Git 3.0 uses for new repositories](/why-git-skipped-to-2-98/){:target="_blank" rel="noopener"}):
 
 ```bash
 git config --global init.defaultBranch main

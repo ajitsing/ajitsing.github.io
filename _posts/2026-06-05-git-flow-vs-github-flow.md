@@ -85,7 +85,7 @@ Git Flow was published by [Vincent Driessen in 2010](https://nvie.com/posts/a-su
 
 Git Flow uses **two long-lived branches** that never get deleted:
 
-- `main` (sometimes still called `master`) holds the official release history. Every commit here is a real, tagged version that went to production.
+- `main` (sometimes still called `master`; [Git 3.0 defaults new repositories to main](/why-git-skipped-to-2-98/){:target="_blank" rel="noopener"}) holds the official release history. Every commit here is a real, tagged version that went to production.
 - `develop` is the integration branch. It collects all the finished work that is heading toward the next release.
 
 On top of those, it uses **three kinds of short-lived branches**:

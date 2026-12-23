@@ -22,6 +22,7 @@ real_world:
 related_terms: ["post-quantum-cryptography", "key-encapsulation-mechanism", "harvest-now-decrypt-later"]
 related_posts:
   - "/post-quantum-cryptography/"
+  - "/why-git-skipped-to-2-98/"
   - "/how-jwt-works/"
   - "/what-happens-when-you-type-url-in-browser/"
 ---

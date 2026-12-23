@@ -275,7 +275,7 @@ The `--wait` flag tells Git to wait until you close the editor before continuing
 
 ### Default Branch Name
 
-Set the default branch name for new repositories:
+Set the default branch name for new repositories ([Git 3.0 will do this by default](/why-git-skipped-to-2-98/){:target="_blank" rel="noopener"}):
 
 ```bash
 git config --global init.defaultBranch main

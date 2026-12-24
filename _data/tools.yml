@@ -180,6 +180,13 @@ md5-hash-generator:
   icon: "fas fa-hashtag"
   category: generators
   keywords: "md5 checksum hex base64 file hash"
+htpasswd-generator:
+  title: "htpasswd Generator"
+  description: "Generate and verify .htpasswd entries with bcrypt, APR1-MD5, and SHA-1 for Apache, Nginx, Traefik, and Caddy."
+  link: "/tools/htpasswd-generator/"
+  icon: "fas fa-lock"
+  category: generators
+  keywords: "htpasswd .htpasswd bcrypt apr1 sha1 apache nginx traefik caddy basic auth"
 sql-formatter:
   title: "SQL Formatter and Beautifier"
   description: "Format SQL for MySQL, PostgreSQL, SQL Server, and Oracle."

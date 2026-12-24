@@ -1,0 +1,719 @@
+---
+layout: default
+title: "htpasswd Generator | Free Online .htpasswd Bcrypt Tool"
+subtitle: "Generate and verify .htpasswd entries for Apache, Nginx, Traefik, and Caddy"
+seo: true
+description: "Free online htpasswd generator and verifier. Create .htpasswd files with bcrypt ($2y$), APR1-MD5 ($apr1$), and SHA-1 ({SHA}) for Apache, Nginx, Traefik, and Caddy. Multi-user support, ready-to-paste server configs, 100% client-side in your browser."
+keywords: "htpasswd generator, .htpasswd generator, online htpasswd generator, apache htpasswd generator, nginx htpasswd generator, bcrypt htpasswd generator, htpasswd bcrypt, apr1 md5 generator, traefik basic auth generator, caddy basic auth bcrypt, htpasswd verify, create htpasswd file online, http basic auth generator, htpasswd -B"
+last_modified_at: 2026-12-24
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+thumbnail: /assets/img/tools/htpasswd-generator-thumbnail.png
+share-img: /assets/img/tools/htpasswd-generator-thumbnail.png
+permalink: /tools/htpasswd-generator/
+social-share: true
+hide-explore-posts: true
+css:
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
+  - /assets/css/htpasswd-tool.css
+---
+<meta property="og:locale" content="en_US">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "htpasswd Generator",
+  "alternateName": ["Online htpasswd Generator", ".htpasswd Generator", "Apache htpasswd Generator", "Nginx htpasswd Generator", "Bcrypt htpasswd Generator", "Traefik Basic Auth Generator", "htpasswd Verifier"],
+  "description": "Free online htpasswd generator and verifier. Create .htpasswd entries with bcrypt ($2y$), APR1-MD5 ($apr1$), and SHA-1 ({SHA}) for Apache, Nginx, Traefik, and Caddy. Runs 100% in your browser.",
+  "url": "https://singhajit.com/tools/htpasswd-generator/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-24",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://singhajit.com/assets/img/tools/htpasswd-generator-thumbnail.png"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ajit Singh",
+    "url": "https://singhajit.com/aboutme/"
+  },
+  "featureList": [
+    "Generate bcrypt ($2y$) htpasswd entries with configurable cost factor 4 to 14",
+    "Generate Apache APR1-MD5 ($apr1$) and SHA-1 ({SHA}) legacy entries",
+    "Built-in strong random password generator using crypto.getRandomValues()",
+    "Ready-to-paste server config snippets for Apache .htaccess, Nginx, Traefik Docker Compose (with $$ escaping), and Caddy",
+    "Multi-user bulk .htpasswd file builder and download",
+    "Verify existing .htpasswd lines against a password (bcrypt, APR1-MD5, SHA-1, SSHA, and Traefik $$ format)",
+    "100% client-side with zero network requests"
+  ],
+  "screenshot": "https://singhajit.com/assets/img/tools/htpasswd-generator-thumbnail.png",
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "name": "htpasswd Reference",
+    "text": "An .htpasswd file stores username:hash pairs one per line for HTTP Basic Authentication in Apache, Nginx, Traefik, and other web servers. bcrypt ($2y$) at cost 10 to 12 is recommended for modern servers."
+  },
+  "keywords": "htpasswd generator, .htpasswd generator, apache htpasswd, nginx htpasswd, bcrypt htpasswd, apr1 md5, traefik basic auth, caddy basic auth"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Create an .htpasswd File Online",
+  "description": "Generate a secure .htpasswd entry with bcrypt and configure HTTP Basic Authentication in Apache, Nginx, Traefik, or Caddy.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Enter a username and password",
+      "text": "Type a username and password, or click Random to generate a strong 16-character password locally in your browser."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Pick the hash algorithm",
+      "text": "Keep bcrypt ($2y$) with cost factor 10 for modern Apache, Nginx, Traefik, and Caddy servers. Choose APR1-MD5 ($apr1$) or SHA-1 ({SHA}) only for older servers that do not support bcrypt."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Copy or download the .htpasswd file",
+      "text": "Copy the generated username:hash line or download the file, rename it to .htpasswd on your server outside the web root, and set permissions with chmod 640."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Add the server configuration snippet",
+      "text": "Copy the matching Apache .htaccess, Nginx auth_basic, Traefik Docker Compose, or Caddyfile snippet, then test and reload your web server."
+    }
+  ],
+  "tool": {
+    "@type": "HowToTool",
+    "name": "htpasswd Generator"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this htpasswd generator safe to use with real passwords?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Everything runs 100% in your browser using JavaScript and the Web Crypto API. No username, password, or hash is ever sent to a server. You can verify this in your browser DevTools Network tab or even use the page offline after loading."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which htpasswd hash algorithm should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use bcrypt ($2y$) with cost factor 10 to 12 unless your server cannot read it. bcrypt is salted and deliberately slow to brute-force. Use APR1-MD5 ($apr1$) only on legacy systems that lack bcrypt support, and avoid unsalted SHA-1 ({SHA}) and plaintext whenever possible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Nginx use the same .htpasswd file as Apache?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Nginx and Apache share the same username:hash line format. Nginx handles $apr1$, {SHA}, {SSHA}, and {PLAIN} directly and delegates bcrypt ($2y$) to the system crypt() library, which supports bcrypt on modern Linux distributions such as Debian 11+, Ubuntu 20.04+, RHEL 8+, and Alpine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Traefik in Docker Compose need double dollar signs ($$)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Docker Compose treats a single $ inside docker-compose.yml labels as an environment variable interpolation and strips it out. Doubling every $ to $$ (for example $$2y$$10$$...) passes a literal $ to Traefik. In a standalone Traefik YAML file provider, use single $ instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What bcrypt cost factor should I choose for HTTP Basic Auth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cost 10 to 12 is the practical sweet spot. Because browsers send Basic Auth credentials on every HTTP request (HTML, CSS, JS, images), your web server verifies the bcrypt hash on every request. Cost 10 is fast and strong; cost 13 or higher can noticeably slow down page loads under traffic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I store the .htpasswd file and what permissions should it have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Always store .htpasswd outside your public web root, such as /etc/nginx/.htpasswd or /etc/apache2/.htpasswd, so visitors cannot download your password hashes. Set ownership to root and the web server group (www-data or nginx) with chmod 640."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my browser save the file as htpasswd without the leading dot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browsers and operating systems strip or hide leading dots on downloaded filenames for safety. Upload the file to your server and rename it to .htpasswd, or point AuthUserFile / auth_basic_user_file to whatever filename you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does HTTP Basic Auth encrypt my password in transit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. HTTP Basic Authentication sends username:password encoded in Base64, which anyone on the network can decode instantly. Always serve protected routes over HTTPS (TLS)."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://singhajit.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://singhajit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "htpasswd Generator",
+      "item": "https://singhajit.com/tools/htpasswd-generator/"
+    }
+  ]
+}
+</script>
+
+<div class="tw-page ht-page" id="htpasswd-app">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fas fa-lock" aria-hidden="true"></i> htpasswd Generator</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="tw-subtitle">Generate and verify .htpasswd entries with bcrypt ($2y$), APR1-MD5, and SHA-1 for Apache, Nginx, Traefik, and Caddy.</p>
+    </div>
+    {% include tools-header-drawer.html chips="password-generator:Password,hash-generator:Hash,hmac-generator:HMAC,chmod-calculator:Chmod" %}
+  </header>
+
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
+
+  <section class="tw-workbench ht-workbench" data-clarity-mask="true" aria-label="htpasswd generator">
+    <div class="ht-workbench__bar">
+      <div class="ht-mode-tabs" role="tablist" aria-label="htpasswd mode">
+        <button class="mode-tab active" data-mode="single" type="button" role="tab">
+          <i class="fas fa-key" aria-hidden="true"></i>
+          Generate Entry
+        </button>
+        <button class="mode-tab" data-mode="bulk" type="button" role="tab">
+          <i class="fas fa-users" aria-hidden="true"></i>
+          Multi-User File
+          <span class="ht-count-badge" id="ht-file-count-badge" hidden>0</span>
+        </button>
+        <button class="mode-tab" data-mode="verify" type="button" role="tab">
+          <i class="fas fa-check-double" aria-hidden="true"></i>
+          Verify Entry
+        </button>
+      </div>
+      <span class="ht-bar-hint"><i class="fas fa-shield-alt" aria-hidden="true"></i> Passwords never leave your browser</span>
+    </div>
+
+    <!-- PANEL 1: Single Entry + Server Snippets (side-by-side) -->
+    <div id="panel-single" class="ht-split">
+      <div class="ht-pane ht-pane--left">
+        <div class="ht-pane-head">
+          <h2 class="ht-pane-title"><i class="fas fa-sliders-h" aria-hidden="true"></i> Credentials &amp; Hash Options</h2>
+        </div>
+
+        <div class="ht-cred-grid">
+          <div class="ht-field">
+            <label for="ht-username">Username</label>
+            <input
+              type="text"
+              id="ht-username"
+              placeholder="e.g. admin"
+              autocomplete="off"
+              spellcheck="false"
+              data-1p-ignore
+              data-lpignore="true"
+            >
+          </div>
+          <div class="ht-field">
+            <label for="ht-password">Password</label>
+            <div class="ht-input-row">
+              <input
+                type="text"
+                id="ht-password"
+                placeholder="Enter password or click Random"
+                autocomplete="off"
+                spellcheck="false"
+                data-1p-ignore
+                data-lpignore="true"
+              >
+              <button type="button" id="ht-toggle-pass" class="btn-icon" title="Show or hide password">
+                <i class="fas fa-eye-slash" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="ht-random-pass" class="btn-icon" title="Generate strong random password">
+                <i class="fas fa-dice" aria-hidden="true"></i> Random
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ht-algo-block">
+          <label>Hash Algorithm</label>
+          <div class="ht-algo-row">
+            <button type="button" class="ht-algo-btn active" data-algo="bcrypt">
+              <span>bcrypt</span>
+              <span class="ht-algo-sub">$2y$ / -B</span>
+            </button>
+            <button type="button" class="ht-algo-btn" data-algo="apr1">
+              <span>APR1-MD5</span>
+              <span class="ht-algo-sub">$apr1$ / -m</span>
+            </button>
+            <button type="button" class="ht-algo-btn" data-algo="sha1">
+              <span>SHA-1</span>
+              <span class="ht-algo-sub">{SHA} / -s</span>
+            </button>
+            <button type="button" class="ht-algo-btn" data-algo="plain">
+              <span>Plaintext</span>
+              <span class="ht-algo-sub">{PLAIN} / -p</span>
+            </button>
+          </div>
+          <p class="ht-algo-note" id="ht-algo-note"></p>
+        </div>
+
+        <div class="ht-sub-option" id="ht-cost-group">
+          <div class="ht-cost-row">
+            <label for="ht-cost-range">bcrypt Cost Factor:</label>
+            <input type="range" id="ht-cost-range" min="4" max="14" value="10">
+            <span class="ht-cost-val" id="ht-cost-val">10 (1,024 rounds)</span>
+          </div>
+          <p class="ht-cost-warn" id="ht-cost-warn" hidden></p>
+        </div>
+
+        <div class="ht-sub-option" id="ht-salt-group" hidden>
+          <div class="ht-field" style="margin-bottom: 0;">
+            <label for="ht-salt-input">Optional APR1 Salt (1 to 8 chars from ./0-9A-Za-z)</label>
+            <div class="ht-input-row">
+              <input type="text" id="ht-salt-input" maxlength="8" placeholder="Random 8-char salt" autocomplete="off" spellcheck="false">
+              <button type="button" id="ht-salt-rand" class="btn-icon">
+                <i class="fas fa-sync-alt" aria-hidden="true"></i> Randomize
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ht-warning-box" id="ht-warning-box" hidden>
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          <span id="ht-warning-text"></span>
+        </div>
+
+        <div class="ht-actions">
+          <button type="button" id="ht-generate-btn" class="btn-primary">
+            <i class="fas fa-key" aria-hidden="true"></i> Generate Entry
+          </button>
+          <button type="button" id="ht-add-to-file-btn" class="btn-secondary">
+            <i class="fas fa-plus" aria-hidden="true"></i> Add to Multi-User File
+          </button>
+        </div>
+      </div>
+
+      <div class="ht-pane ht-pane--right">
+        <div class="ht-output-block">
+          <div class="ht-pane-head">
+            <h2 class="ht-pane-title"><i class="fas fa-terminal" aria-hidden="true"></i> Generated .htpasswd Entry</h2>
+            <div class="ht-actions">
+              <button type="button" id="ht-copy-line-btn" class="btn-secondary">
+                <i class="fas fa-copy" aria-hidden="true"></i> Copy Line
+              </button>
+              <button type="button" id="ht-copy-hash-btn" class="btn-secondary">
+                <i class="fas fa-hashtag" aria-hidden="true"></i> Copy Hash
+              </button>
+              <button type="button" id="ht-download-btn" class="btn-secondary">
+                <i class="fas fa-download" aria-hidden="true"></i> Download
+              </button>
+            </div>
+          </div>
+          <pre class="ht-output-box placeholder" id="ht-output-line">Generating entry...</pre>
+          <div class="ht-output-meta" id="ht-output-meta"></div>
+          <p class="ht-download-hint">Browsers drop the leading dot on download (<code>htpasswd</code>). Rename it to <code>.htpasswd</code> on your server.</p>
+        </div>
+
+        <div>
+          <div class="ht-pane-head">
+            <h2 class="ht-pane-title"><i class="fas fa-server" aria-hidden="true"></i> Server Configuration Snippets</h2>
+            <button type="button" id="ht-copy-server-btn" class="btn-secondary">
+              <i class="fas fa-copy" aria-hidden="true"></i> Copy Config
+            </button>
+          </div>
+
+          <div class="ht-config-controls">
+            <div class="ht-field">
+              <label for="ht-config-path">Path to .htpasswd on server</label>
+              <input type="text" id="ht-config-path" value="/etc/nginx/.htpasswd" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="ht-field">
+              <label for="ht-config-realm">Auth Realm (prompt text)</label>
+              <input type="text" id="ht-config-realm" value="Restricted Area" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="ht-server-tabs">
+            <button type="button" class="ht-server-tab active" data-server="apache">Apache (.htaccess)</button>
+            <button type="button" class="ht-server-tab" data-server="nginx">Nginx</button>
+            <button type="button" class="ht-server-tab" data-server="traefik">Traefik (Compose)</button>
+            <button type="button" class="ht-server-tab" data-server="caddy">Caddy</button>
+            <button type="button" class="ht-server-tab" data-server="cli">CLI</button>
+          </div>
+
+          <pre class="ht-code-block" id="ht-server-code"></pre>
+          <p class="ht-server-note" id="ht-server-note"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Multi-User Bulk Builder (side-by-side) -->
+    <div id="panel-bulk" class="ht-split" hidden>
+      <div class="ht-pane ht-pane--left">
+        <div class="ht-pane-head">
+          <h2 class="ht-pane-title"><i class="fas fa-users" aria-hidden="true"></i> Bulk User List</h2>
+        </div>
+
+        <div class="ht-field">
+          <label for="ht-bulk-input">One <code>username:password</code> pair per line (lines starting with # are ignored)</label>
+          <textarea
+            id="ht-bulk-input"
+            rows="7"
+            placeholder="admin:MyStrongPass1!&#10;deploy:AnotherPass2@&#10;staging:ThirdSecret3#"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+        </div>
+
+        <div class="ht-bulk-options">
+          <div class="ht-inline-opt">
+            <label for="ht-bulk-algo">Algorithm:</label>
+            <select id="ht-bulk-algo">
+              <option value="bcrypt" selected>bcrypt ($2y$) - Recommended</option>
+              <option value="apr1">APR1-MD5 ($apr1$)</option>
+              <option value="sha1">SHA-1 ({SHA})</option>
+              <option value="plain">Plaintext ({PLAIN})</option>
+            </select>
+          </div>
+          <div class="ht-inline-opt" id="ht-bulk-cost-wrap">
+            <label for="ht-bulk-cost">bcrypt Cost:</label>
+            <select id="ht-bulk-cost">
+              <option value="8">8 (fast)</option>
+              <option value="10" selected>10 (default)</option>
+              <option value="11">11</option>
+              <option value="12">12 (strong)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ht-actions">
+          <button type="button" id="ht-bulk-generate-btn" class="btn-primary">
+            <i class="fas fa-layer-group" aria-hidden="true"></i> Generate .htpasswd File
+          </button>
+          <button type="button" id="ht-bulk-sample-btn" class="btn-secondary">
+            <i class="fas fa-flask" aria-hidden="true"></i> Sample Users
+          </button>
+          <button type="button" id="ht-bulk-clear-btn" class="btn-secondary">
+            <i class="fas fa-trash-alt" aria-hidden="true"></i> Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="ht-pane ht-pane--right">
+        <div class="ht-pane-head">
+          <h2 class="ht-pane-title"><i class="fas fa-file-alt" aria-hidden="true"></i> Combined .htpasswd Output</h2>
+          <div class="ht-actions">
+            <span class="ht-bulk-count" id="ht-bulk-count">0 users</span>
+            <button type="button" id="ht-bulk-copy-btn" class="btn-secondary">
+              <i class="fas fa-copy" aria-hidden="true"></i> Copy File
+            </button>
+            <button type="button" id="ht-bulk-download-btn" class="btn-secondary">
+              <i class="fas fa-download" aria-hidden="true"></i> Download
+            </button>
+          </div>
+        </div>
+        <pre class="ht-output-box placeholder" id="ht-bulk-output">Generated .htpasswd lines will appear here...</pre>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Verify Entry (side-by-side) -->
+    <div id="panel-verify" class="ht-split" hidden>
+      <div class="ht-pane ht-pane--left">
+        <div class="ht-pane-head">
+          <h2 class="ht-pane-title"><i class="fas fa-check-double" aria-hidden="true"></i> Check .htpasswd Lines</h2>
+        </div>
+
+        <div class="ht-field">
+          <label for="ht-verify-lines">Paste one or more <code>username:hash</code> lines (or bare hash; Traefik <code>$$</code> handled automatically)</label>
+          <textarea
+            id="ht-verify-lines"
+            rows="5"
+            placeholder="admin:$2y$10$...&#10;deploy:$apr1$...&#10;legacy:{SHA}..."
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+        </div>
+
+        <div class="ht-field">
+          <label for="ht-verify-pass">Candidate Password</label>
+          <div class="ht-input-row">
+            <input
+              type="password"
+              id="ht-verify-pass"
+              placeholder="Enter password to test against the line(s) above"
+              autocomplete="off"
+              spellcheck="false"
+              data-1p-ignore
+              data-lpignore="true"
+            >
+            <button type="button" id="ht-verify-toggle" class="btn-icon" title="Show or hide password">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="ht-actions">
+          <button type="button" id="ht-verify-btn" class="btn-primary">
+            <i class="fas fa-check-double" aria-hidden="true"></i> Verify Password
+          </button>
+          <button type="button" id="ht-verify-load-btn" class="btn-secondary">
+            <i class="fas fa-arrow-down" aria-hidden="true"></i> Load Current Entry
+          </button>
+          <button type="button" id="ht-verify-clear-btn" class="btn-secondary">
+            <i class="fas fa-trash-alt" aria-hidden="true"></i> Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="ht-pane ht-pane--right">
+        <div class="ht-pane-head">
+          <h2 class="ht-pane-title"><i class="fas fa-clipboard-check" aria-hidden="true"></i> Verification Results</h2>
+        </div>
+        <div id="ht-verify-results">
+          <div class="ht-verify-empty">Paste an .htpasswd line and candidate password on the left, then click Verify Password.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tw-intro">
+    <p>
+      Use this free <strong>htpasswd generator</strong> to create <code>.htpasswd</code> entries with <strong>bcrypt ($2y$)</strong>, <strong>APR1-MD5 ($apr1$)</strong>, or <strong>SHA-1 ({SHA})</strong> for HTTP Basic Authentication. Build multi-user password files, verify existing hashes (including Traefik <code>$$</code>-escaped Docker Compose labels), and copy ready-to-paste server configs for Apache, Nginx, Traefik, and Caddy. Everything runs locally in your browser with zero network requests.
+    </p>
+  </section>
+
+  {% include ads/tool-square.html slot="7104139288" %}
+
+  <!-- Reference Tables -->
+  <section class="reference-section">
+    <h2 class="tw-section-title"><i class="fas fa-table" aria-hidden="true"></i> Algorithm &amp; Server Compatibility Matrix</h2>
+    <p class="tw-section-lead">Pick bcrypt ($2y$) at cost 10 to 12 unless your web server cannot read it. Use this matrix to check support across Apache, Nginx, Traefik, and Caddy.</p>
+    <div class="ht-ref-table-wrap" tabindex="0" role="region" aria-label="htpasswd algorithm compatibility matrix">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Algorithm</th>
+            <th scope="col">Prefix</th>
+            <th scope="col">CLI Flag</th>
+            <th scope="col">Security</th>
+            <th scope="col">Apache 2.4</th>
+            <th scope="col">Nginx (Linux)</th>
+            <th scope="col">Traefik</th>
+            <th scope="col">Caddy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>bcrypt</strong></td>
+            <td><code>$2y$</code></td>
+            <td><code>-B</code></td>
+            <td>Strong (Recommended)</td>
+            <td>Yes</td>
+            <td>Yes (via crypt)</td>
+            <td>Yes</td>
+            <td>Yes (bcrypt only)</td>
+          </tr>
+          <tr>
+            <td><strong>APR1-MD5</strong></td>
+            <td><code>$apr1$</code></td>
+            <td><code>-m</code></td>
+            <td>Legacy / Weak</td>
+            <td>Yes</td>
+            <td>Yes (built-in)</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td><strong>SHA-1</strong></td>
+            <td><code>{SHA}</code></td>
+            <td><code>-s</code></td>
+            <td>Weak (unsalted)</td>
+            <td>Yes</td>
+            <td>Yes (built-in)</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td><strong>Plaintext</strong></td>
+            <td><code>{PLAIN}</code></td>
+            <td><code>-p</code></td>
+            <td>Insecure</td>
+            <td>Windows only</td>
+            <td>Yes ({PLAIN})</td>
+            <td>No</td>
+            <td>No</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ht-ref-table-wrap" tabindex="0" role="region" aria-label="Common htpasswd CLI flags">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Command</th>
+            <th scope="col">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>htpasswd -c -B /etc/nginx/.htpasswd admin</code></td>
+            <td>Create a new file with bcrypt (-c overwrites an existing file)</td>
+          </tr>
+          <tr>
+            <td><code>htpasswd -B /etc/nginx/.htpasswd deploy</code></td>
+            <td>Add or update a user in an existing file (omit -c)</td>
+          </tr>
+          <tr>
+            <td><code>htpasswd -nbB -C 10 admin 'pass'</code></td>
+            <td>Print username:hash to stdout without touching a file</td>
+          </tr>
+          <tr>
+            <td><code>htpasswd -v /etc/nginx/.htpasswd admin</code></td>
+            <td>Verify a user password against an existing file</td>
+          </tr>
+          <tr>
+            <td><code>htpasswd -D /etc/nginx/.htpasswd admin</code></td>
+            <td>Delete a user from an existing file</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-book-open" aria-hidden="true"></i> htpasswd &amp; HTTP Basic Auth Guide</h2>
+    <div class="syntax-guide-content">
+
+      <article class="guide-article">
+        <h3>What is an .htpasswd file?</h3>
+        <p>An <strong>.htpasswd</strong> file is a plain text file that stores <code>username:password_hash</code> pairs, one user per line. Web servers like <strong>Apache</strong>, <strong>Nginx</strong>, <strong>Traefik</strong>, and <strong>Docker Registry</strong> read this file to enforce HTTP Basic Authentication on staging sites, admin dashboards, metrics endpoints, and private directories.</p>
+        <p>When a visitor requests a protected URL without credentials, the server responds with <code>401 Unauthorized</code> and a <code>WWW-Authenticate: Basic</code> header. The browser prompts for a username and password, sends them in the <code>Authorization</code> header, and the server hashes the submitted password using the salt stored in <code>.htpasswd</code> to verify the match.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Choosing the right hash algorithm</h3>
+        <ul>
+          <li><strong>bcrypt ($2y$, htpasswd -B):</strong> The recommended default. It uses a random 128-bit salt and a configurable cost factor (2^cost rounds) that resists GPU brute-forcing. Supported by Apache 2.4.4+, Nginx on modern Linux (libxcrypt / musl), Traefik, Caddy, and Docker Registry. Note that bcrypt only uses the first 72 bytes of a password.</li>
+          <li><strong>APR1-MD5 ($apr1$, htpasswd -m):</strong> Apache's salted MD5 variant using 1,000 rounds. Use it only when running older Nginx builds or Windows Nginx where the system <code>crypt()</code> lacks bcrypt support.</li>
+          <li><strong>SHA-1 ({SHA}, htpasswd -s):</strong> A single unsalted SHA-1 digest encoded in Base64. Identical passwords produce identical hashes. Avoid it unless an older system or Envoy proxy requires it.</li>
+          <li><strong>Plaintext ({PLAIN}, htpasswd -p):</strong> Stores the raw password. Only for local testing; never deploy to production.</li>
+        </ul>
+      </article>
+
+      <article class="guide-article">
+        <h3>Setting up Apache, Nginx, Traefik, and Caddy</h3>
+        <p>For <strong>Apache</strong>, place the <code>AuthType Basic</code> block inside <code>.htaccess</code> (with <code>AllowOverride AuthConfig</code> enabled in your VirtualHost) or directly inside a <code>&lt;Directory&gt;</code> block, then run <code>apachectl configtest</code> and reload.</p>
+        <p>For <strong>Nginx</strong>, add <code>auth_basic</code> and <code>auth_basic_user_file</code> inside a <code>server</code> or <code>location</code> block, test with <code>nginx -t</code>, and reload. Avoid placing a bare <code>return</code> directive in the same block because rewrite-phase directives run before the access phase.</p>
+        <p>For <strong>Traefik in Docker Compose</strong>, every <code>$</code> in the hash must be doubled to <code>$$</code> so Compose does not treat <code>$2y</code> as an environment variable. For <strong>Caddy</strong>, paste the username and bcrypt hash separated by a space inside a <code>basic_auth</code> block in your <code>Caddyfile</code>.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Security best practices for .htpasswd</h3>
+        <ul>
+          <li><strong>Always use HTTPS:</strong> HTTP Basic Auth sends credentials Base64-encoded on every request. Base64 is encoding, not encryption.</li>
+          <li><strong>Store outside the web root:</strong> Keep the file at a path like <code>/etc/nginx/.htpasswd</code> or <code>/etc/apache2/.htpasswd</code> so it can never be served publicly.</li>
+          <li><strong>Lock down file permissions:</strong> Run <code>chown root:www-data /etc/nginx/.htpasswd</code> (or <code>root:nginx</code>) and <code>chmod 640</code> so only root and the web server can read it. Need to calculate permissions? Use the <a href="{{ '/tools/chmod-calculator/' | relative_url }}">Chmod Calculator</a>.</li>
+          <li><strong>Use strong unique passwords:</strong> Generate high-entropy passwords here or with our <a href="{{ '/tools/password-generator/' | relative_url }}">Password Generator</a>. For general checksums or keyed API signatures, see the <a href="{{ '/tools/hash-generator/' | relative_url }}">Hash Generator</a> and <a href="{{ '/tools/hmac-generator/' | relative_url }}">HMAC Generator</a>.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  {% include ads/tool-dokira.html %}
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> htpasswd Generator FAQ</h2>
+
+    <details class="faq-item" open>
+      <summary><h3>Is this htpasswd generator safe to use with real passwords?</h3></summary>
+      <p>Yes. Everything runs 100% in your browser using JavaScript and the Web Crypto API. No username, password, or hash is ever sent to a server. You can verify this in your browser DevTools Network tab or even use the page offline after loading.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Which htpasswd hash algorithm should I use?</h3></summary>
+      <p>Use <strong>bcrypt ($2y$)</strong> with cost factor 10 to 12 unless your server cannot read it. bcrypt is salted and deliberately slow to brute-force. Use <strong>APR1-MD5 ($apr1$)</strong> only on legacy systems that lack bcrypt support, and avoid unsalted SHA-1 (<code>{SHA}</code>) and plaintext whenever possible.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can Nginx use the same .htpasswd file as Apache?</h3></summary>
+      <p>Yes. Nginx and Apache share the same <code>username:hash</code> line format. Nginx handles <code>$apr1$</code>, <code>{SHA}</code>, <code>{SSHA}</code>, and <code>{PLAIN}</code> directly and delegates bcrypt (<code>$2y$</code>) to the system <code>crypt()</code> library, which supports bcrypt on modern Linux distributions such as Debian 11+, Ubuntu 20.04+, RHEL 8+, and Alpine.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Why does Traefik in Docker Compose need double dollar signs ($$)?</h3></summary>
+      <p>Docker Compose treats a single <code>$</code> inside <code>docker-compose.yml</code> labels as an environment variable interpolation and strips it out. Doubling every <code>$</code> to <code>$$</code> (for example <code>$$2y$$10$$...</code>) passes a literal <code>$</code> to Traefik. In a standalone Traefik YAML file provider, use single <code>$</code> instead.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What bcrypt cost factor should I choose for HTTP Basic Auth?</h3></summary>
+      <p>Cost 10 to 12 is the practical sweet spot. Because browsers send Basic Auth credentials on every HTTP request (HTML, CSS, JS, images), your web server verifies the bcrypt hash on every request. Cost 10 is fast and strong; cost 13 or higher can noticeably slow down page loads under traffic.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Where should I store the .htpasswd file and what permissions should it have?</h3></summary>
+      <p>Always store <code>.htpasswd</code> outside your public web root, such as <code>/etc/nginx/.htpasswd</code> or <code>/etc/apache2/.htpasswd</code>, so visitors cannot download your password hashes. Set ownership to root and the web server group (<code>www-data</code> or <code>nginx</code>) with <code>chmod 640</code>.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Why did my browser save the file as htpasswd without the leading dot?</h3></summary>
+      <p>Browsers and operating systems strip or hide leading dots on downloaded filenames for safety. Upload the file to your server and rename it to <code>.htpasswd</code>, or point <code>AuthUserFile</code> / <code>auth_basic_user_file</code> to whatever filename you choose.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does HTTP Basic Auth encrypt my password in transit?</h3></summary>
+      <p>No. HTTP Basic Authentication sends <code>username:password</code> encoded in Base64, which anyone on the network can decode instantly (you can see how Base64 works with the <a href="{{ '/tools/base64-encoder/' | relative_url }}">Base64 Encoder</a>). Always serve protected routes over HTTPS (TLS).</p>
+    </details>
+  </section>
+
+  <script src="{{ '/assets/js/vendor/bcryptjs-2.4.3.min.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/htpasswd-tool.js' | relative_url }}" defer></script>
+</div>

@@ -576,7 +576,7 @@ css:
 
       <div class="faq-item">
         <h3>What chmod should web files have?</h3>
-        <p>Web files should be <strong>644</strong> (<code>rw-r--r--</code>) and web directories should be <strong>755</strong> (<code>rwxr-xr-x</code>). The web server needs read access to serve files and execute access to traverse directories. Only the owner should have write access.</p>
+        <p>Web files should be <strong>644</strong> (<code>rw-r--r--</code>) and web directories should be <strong>755</strong> (<code>rwxr-xr-x</code>). The web server needs read access to serve files and execute access to traverse directories. Only the owner should have write access. For HTTP basic auth files created with our <a href="{{ '/tools/htpasswd-generator/' | relative_url }}">htpasswd Generator</a>, use <strong>640</strong> so only root and the web server group can read them.</p>
       </div>
 
       <div class="faq-item">

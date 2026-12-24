@@ -1,0 +1,176 @@
+/* JavaScript Minifier & Unminifier — tool-specific styles on top of tool-workbench.css */
+
+/* Output line-wrap mode (enabled by default for minified JS) */
+#js-output.is-wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+/* JavaScript syntax highlighting tokens (dark charcoal output panel #292524) */
+#js-output .jm-kw {
+  color: #fdba74;
+}
+
+#js-output .jm-fn {
+  color: #7dd3fc;
+}
+
+#js-output .jm-str {
+  color: #86efac;
+}
+
+#js-output .jm-num {
+  color: #fca5a5;
+}
+
+#js-output .jm-regex {
+  color: #fde68a;
+}
+
+#js-output .jm-comment {
+  color: #a8a29e;
+  font-style: italic;
+}
+
+#js-output .jm-punct {
+  color: #d6d3d1;
+}
+
+#js-output .jm-ident {
+  color: #faf8f5;
+}
+
+/* Savings & compression metrics strip inside the workbench */
+.js-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 8px 14px;
+  background: #f5f0e8;
+  border-top: 1px solid #e7e0d5;
+  font-size: 0.78rem;
+  color: #57534e;
+}
+
+.js-stats[hidden] {
+  display: none;
+}
+
+.js-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.js-stat__label {
+  color: #78716c;
+  font-weight: 600;
+}
+
+.js-stat__value {
+  font-family: var(--tw-mono);
+  font-weight: 700;
+  color: #292524;
+}
+
+.js-stat--saved .js-stat__value {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #14532d;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.js-stat--grew .js-stat__value {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #78350f;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+}
+
+/* Reference table (Before -> After transformations) */
+.js-ref-table-wrap {
+  overflow-x: auto;
+  background: #fffdf9;
+  border: 1px solid #e7e0d5;
+  border-radius: 10px;
+}
+
+.js-ref-table-wrap table {
+  display: table;
+  width: 100%;
+  min-width: 680px;
+  margin: 0;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.js-ref-table-wrap tr {
+  background: transparent;
+  border: none;
+}
+
+.js-ref-table-wrap th,
+.js-ref-table-wrap td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  color: #44403c;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f0e9de;
+}
+
+.js-ref-table-wrap th {
+  font-weight: 700;
+  color: #57534e;
+}
+
+.js-ref-table-wrap tr:last-child td {
+  border-bottom: none;
+}
+
+.js-ref-table-wrap code {
+  padding: 2px 6px;
+  font-family: var(--tw-mono);
+  font-size: 0.8rem;
+  color: #fef3c7;
+  background: #292524;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Active mode button emphasis */
+.tw-btn.is-mode-active {
+  color: #faf8f5;
+  background: #292524;
+  border-color: #292524;
+}
+
+.tw-btn.is-mode-active i {
+  color: #fef3c7;
+}
+
+.tw-btn.is-mode-active:hover {
+  background: #44403c;
+  border-color: #44403c;
+}
+
+@media (max-width: 767px) {
+  .js-stats {
+    gap: 6px 12px;
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+
+  #copy-btn span,
+  #clear-btn span {
+    display: none;
+  }
+}

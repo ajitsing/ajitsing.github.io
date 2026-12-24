@@ -1,0 +1,306 @@
+---
+layout: default
+title: "JavaScript Minifier - Minify, Compress & Unminify JS"
+subtitle: "Minify, compress, and unminify JavaScript instantly in your browser"
+seo: true
+description: "Minify and compress JavaScript online, or unminify JS into clean indented code. Handles ES6+, template literals, regexes, and large files in your browser."
+last_modified_at: 2026-12-24
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+thumbnail: /assets/img/tools/javascript-minifier-thumbnail.png
+share-img: /assets/img/tools/javascript-minifier-thumbnail.png
+permalink: /tools/javascript-minifier/
+social-share: true
+hide-explore-posts: true
+css:
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
+  - /assets/css/javascript-minifier.css
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "JavaScript Minifier & Unminifier",
+  "description": "Minify and compress JavaScript online, or unminify JS into clean indented code. Handles ES6+, template literals, regexes, and large files in your browser.",
+  "url": "https://singhajit.com/tools/javascript-minifier/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-24",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://singhajit.com/assets/img/tools/javascript-minifier-thumbnail.png"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ajit Singh",
+    "url": "https://singhajit.com/aboutme/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "JavaScript Minifier & Unminifier",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://singhajit.com/tools/javascript-minifier/",
+  "description": "Free online JavaScript minifier, compressor, and unminifier. Strip comments and whitespace safely with ES6+ regex and template literal support, check live gzip savings, and download .min.js files.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Fast single-pass JavaScript minification for small and multi-megabyte files",
+    "JS unminify and beautify with 2 or 4 space indentation",
+    "Safe handling of ES6+ template literals, regex literals, division, and ASI boundaries",
+    "Optional preservation of /*! and @license comments",
+    "Optional removal of standalone console.* and debugger statements",
+    "Live byte savings and browser-computed gzip size comparison",
+    "Open local .js, .mjs, or .cjs files via picker or drag and drop",
+    "One-click copy and .min.js download",
+    "100% client-side execution with no server uploads"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://singhajit.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://singhajit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JavaScript Minifier & Unminifier",
+      "item": "https://singhajit.com/tools/javascript-minifier/"
+    }
+  ]
+}
+</script>
+
+<div class="tw-page js-page" id="js-page">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fab fa-js-square" aria-hidden="true"></i> JavaScript Minifier &amp; Unminifier</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="tw-subtitle">Minify and compress JavaScript for production, or unminify a compressed bundle so you can read and debug it. Handles large files in your browser.</p>
+    </div>
+    {% include tools-header-drawer.html chips="css-minifier:CSS,html-beautifier:HTML,json-validator:JSON" %}
+  </header>
+
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
+
+  <section class="tw-workbench" id="js-workbench" data-clarity-mask="true" aria-label="JavaScript minifier">
+    <div class="tw-toolbar">
+      <div class="tw-toolbar__group">
+        <button type="button" id="minify-btn" class="tw-btn tw-btn--primary is-mode-active" title="Minify JavaScript (Ctrl or Cmd + Enter)"><i class="fas fa-compress-alt" aria-hidden="true"></i><span>Minify</span></button>
+        <button type="button" id="unminify-btn" class="tw-btn" title="Unminify and indent JavaScript"><i class="fas fa-indent" aria-hidden="true"></i><span>Unminify</span></button>
+        <label class="tw-select">
+          <span class="sr-only">Indentation for unminify</span>
+          <select id="indent-select" aria-label="Indentation for unminify">
+            <option value="2" selected>2 spaces</option>
+            <option value="4">4 spaces</option>
+          </select>
+        </label>
+        <label class="tw-toolbar-option tw-btn--hide-sm" for="keep-license-toggle" title="Keep /*! and @license comments in minified output">
+          <span class="tw-toolbar-option__text">Keep /*!</span>
+          <span class="toggle-switch">
+            <input type="checkbox" id="keep-license-toggle" checked>
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+        <label class="tw-toolbar-option tw-btn--hide-sm" for="drop-console-toggle" title="Remove standalone console.log/debug/info/warn and debugger statements">
+          <span class="tw-toolbar-option__text">Drop console</span>
+          <span class="toggle-switch">
+            <input type="checkbox" id="drop-console-toggle">
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste JavaScript or open a .js file</button>
+
+      <div class="tw-toolbar__group tw-toolbar__group--end">
+        <button type="button" id="open-btn" class="tw-btn tw-btn--hide-sm" title="Open a .js file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
+        <input type="file" id="file-input" accept=".js,.mjs,.cjs,.txt,application/javascript,text/javascript,text/plain" hidden>
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="download-btn" class="tw-btn tw-btn--hide-sm" title="Download JS file" disabled><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
+        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="tw-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="tw-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Input JS</button>
+      <button type="button" class="tw-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Output JS</button>
+    </div>
+
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="js-input" id="input-label">Input JavaScript</label>
+          <div class="panel-header__meta">
+            <span id="input-meta" class="char-count"></span>
+          </div>
+        </div>
+        <div class="editor-container" id="editor-container">
+          <div class="line-numbers" id="input-line-numbers" aria-hidden="true"></div>
+          <textarea
+            id="js-input"
+            placeholder="Paste JavaScript here, drop a .js file, or click Sample."
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+          ></textarea>
+          <div class="drop-overlay" id="drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop your .js file</div>
+          <button type="button" class="input-error-banner" id="input-error-banner" hidden></button>
+        </div>
+      </div>
+
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label" id="output-label">Minified JavaScript</span>
+          <div class="output-controls">
+            <span id="char-count" class="char-count"></span>
+            <button type="button" id="wrap-btn" class="btn-mini" title="Wrap long lines" aria-pressed="true"><i class="fas fa-align-left" aria-hidden="true"></i> Wrap</button>
+            <button type="button" id="swap-btn" class="btn-mini" title="Use output as input" disabled><i class="fas fa-exchange-alt" aria-hidden="true"></i> Swap</button>
+          </div>
+        </div>
+        <div class="output-container" id="output-container">
+          <p class="output-placeholder" id="output-placeholder">Minified JavaScript will appear here</p>
+          <pre id="js-output" class="is-wrapped" hidden></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="js-stats" id="js-stats" hidden aria-live="polite">
+      <span class="js-stat">
+        <span class="js-stat__label">Original</span>
+        <span class="js-stat__value" id="stat-original">0 B</span>
+      </span>
+      <span class="js-stat">
+        <span class="js-stat__label">Output</span>
+        <span class="js-stat__value" id="stat-output">0 B</span>
+      </span>
+      <span class="js-stat" id="stat-saved-wrap">
+        <span class="js-stat__label">Change</span>
+        <span class="js-stat__value" id="stat-saved">0 B</span>
+      </span>
+      <span class="js-stat" id="stat-gzip-wrap" hidden>
+        <span class="js-stat__label">Gzip</span>
+        <span class="js-stat__value" id="stat-gzip"></span>
+      </span>
+      <span class="js-stat">
+        <span class="js-stat__label">Summary</span>
+        <span class="js-stat__value" id="stat-summary"></span>
+      </span>
+    </div>
+  </section>
+
+  <section class="tw-intro">
+    <p>
+      Paste code or drop a <code>.js</code> file to <strong>minimize JS</strong> right away. This <strong>JavaScript minifier</strong> strips comments, indentation, and redundant whitespace while keeping ES6+ template literals, regular expressions, division operators, and Automatic Semicolon Insertion (ASI) boundaries safe. Need to read a compressed production script? Click <strong>Unminify</strong> to expand it back into clean, indented JavaScript.
+    </p>
+  </section>
+
+  {% include ads/tool-square.html slot="7104139288" %}
+
+  <section class="reference-section">
+    <h2 class="tw-section-title"><i class="fas fa-compress-alt" aria-hidden="true"></i> What JavaScript minification changes (and keeps safe)</h2>
+    <p class="tw-section-lead">Token-level JS minification shrinks scripts without changing runtime behavior or breaking modern syntax.</p>
+    <div class="js-ref-table-wrap" tabindex="0" role="region" aria-label="JavaScript minification transformations">
+      <table>
+        <thead>
+          <tr><th scope="col">Before</th><th scope="col">After</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>// helper\nconst x = a + b;</code></td><td><code>const x=a+b;</code></td><td>Strips line and block comments plus spaces around operators and punctuation.</td></tr>
+          <tr><td><code>const r = /\/+$/g; const n = 100 / 4 / 5;</code></td><td><code>const r=/\/+$/g;const n=100/4/5;</code></td><td>Distinguishes regex literals from division so neither is corrupted.</td></tr>
+          <tr><td><code>const s = `hi ${name}`;</code></td><td><code>const s=`hi ${name}`;</code></td><td>Preserves spaces and newlines inside template strings while minifying <code>${...}</code> expressions.</td></tr>
+          <tr><td><code>const sum = a + +b;</code></td><td><code>const sum=a+ +b;</code></td><td>Keeps the required space so <code>+ +</code> never turns into <code>++</code>.</td></tr>
+          <tr><td><code>return\n  value</code></td><td><code>return\nvalue</code></td><td>Respects Automatic Semicolon Insertion (ASI) so code without semicolons keeps the same meaning.</td></tr>
+          <tr><td><code>/*! App v1.4 | MIT */</code></td><td><code>/*! App v1.4 | MIT */</code></td><td>Preserves license and <code>@license</code> / <code>@preserve</code> headers when <strong>Keep /*!</strong> is on.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-info-circle" aria-hidden="true"></i> Good to know</h2>
+    <div class="syntax-guide-content">
+      <article class="guide-article">
+        <h3>Token-based minification vs. build-time bundlers</h3>
+        <p>This online <strong>JS minifier</strong> strips comments, whitespace, and optional standalone <code>console.*</code> or <code>debugger</code> statements without renaming your variables or functions. That keeps stack traces readable and avoids breaking dynamic property lookups or <code>Function.name</code>.</p>
+        <p>For full dead-code elimination, tree shaking, and identifier mangling across an entire app, pair your build pipeline with esbuild, Terser, or SWC.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Why JS minification still helps with gzip and Brotli</h3>
+        <p>Even when your CDN serves files with gzip or Brotli, minifying JavaScript removes comments and whitespace that compression still has to encode, and reduces the raw characters the JavaScript engine has to lex and parse on the main thread.</p>
+        <p>Use the <strong>Gzip</strong> figure in the stats bar to check the real over-the-wire savings for your script.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Working with large JavaScript files</h3>
+        <p>The lexer runs in a single linear pass, so multi-megabyte bundles process in milliseconds. For files over 5,000 lines or 60 KB of output, line-number gutters and heavy token highlighting automatically switch off to keep scrolling and editing smooth. Use <strong>Open</strong> or drag and drop the file instead of pasting huge bundles.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Related tools</h3>
+        <p>Compress stylesheets with the <a href="{{ '/tools/css-minifier/' | relative_url }}">CSS minifier</a>, format markup with the <a href="{{ '/tools/html-beautifier/' | relative_url }}">HTML beautifier</a>, validate payloads with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON validator</a>, test patterns in the <a href="{{ '/tools/regex-tester/' | relative_url }}">regex tester</a>, or compare two scripts in the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
+
+    <details class="faq-item" open>
+      <summary><h3>Is my JavaScript code uploaded anywhere?</h3></summary>
+      <p>No. Minification, unminification, syntax balance checks, and gzip size estimates all run locally in your browser. Your code is never sent to a server. The page loads standard ads and analytics, and the editor panels are masked in session recordings.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does this JavaScript compressor rename variables or mangle names?</h3></summary>
+      <p>No. It removes comments, whitespace, and optional standalone <code>console.*</code> calls while keeping your original variable and function names intact. That makes it safe for snippets, inline scripts, and libraries that rely on exported names.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Will it break code written without semicolons?</h3></summary>
+      <p>No. The minifier checks JavaScript Automatic Semicolon Insertion (ASI) rules and keeps a newline wherever removing it would change how the statement parses, such as after <code>return</code> or between two semicolon-free statements.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Does it support ES6+, arrow functions, and template literals?</h3></summary>
+      <p>Yes. Arrow functions, <code>const</code>/<code>let</code>, classes, async/await, optional chaining (<code>?.</code>), nullish coalescing (<code>??</code>), BigInt literals, private fields, regex literals, and nested template literals (<code>`${...}`</code>) are all supported.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can I unminify a .min.js file back to readable JavaScript?</h3></summary>
+      <p>Yes. Paste the minified script or drop a <code>.min.js</code> file into the editor and click <strong>Unminify</strong>. You can choose 2 or 4 spaces for indentation, inspect the formatted code, and download it as a <code>.js</code> file.</p>
+    </details>
+  </section>
+</div>
+
+<script defer src="{{ '/assets/js/javascript-minifier.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/tool-wrap-gutter.js' | relative_url }}"></script>

@@ -201,6 +201,13 @@ css-minifier:
   icon: "fab fa-css3-alt"
   category: formatters
   keywords: "css minifier minimize css minimise css compress css unminify css beautifier"
+javascript-minifier:
+  title: "JavaScript Minifier and Unminifier"
+  description: "Minify and compress JavaScript online, or unminify JS bundles into clean indented code."
+  link: "/tools/javascript-minifier/"
+  icon: "fab fa-js-square"
+  category: formatters
+  keywords: "javascript minifier javascript minification js minification js minifier minimize js javascript compressor unminify js"
 svg-viewer:
   title: "SVG Viewer"
   description: "Preview SVG markup or a local .svg file. Inspect viewBox, copy a data URI, download."

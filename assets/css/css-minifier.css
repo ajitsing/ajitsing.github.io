@@ -1,0 +1,185 @@
+/* CSS Minifier & Unminifier — tool-specific styles on top of tool-workbench.css */
+
+/* Output line-wrap mode (enabled by default for single-line minified CSS) */
+#css-output.is-wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+/* CSS syntax highlighting tokens (dark charcoal output panel #292524) */
+#css-output .cm-atrule {
+  color: #fdba74;
+}
+
+#css-output .cm-selector {
+  color: #7dd3fc;
+}
+
+#css-output .cm-prop {
+  color: #fde68a;
+}
+
+#css-output .cm-val {
+  color: #e7e5e4;
+}
+
+#css-output .cm-num {
+  color: #fca5a5;
+}
+
+#css-output .cm-color {
+  color: #86efac;
+}
+
+#css-output .cm-string {
+  color: #86efac;
+}
+
+#css-output .cm-important {
+  color: #f87171;
+  font-weight: 700;
+}
+
+#css-output .cm-comment {
+  color: #a8a29e;
+  font-style: italic;
+}
+
+#css-output .cm-punct {
+  color: #a8a29e;
+}
+
+/* Savings & compression metrics strip inside the workbench */
+.css-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 8px 14px;
+  background: #f5f0e8;
+  border-top: 1px solid #e7e0d5;
+  font-size: 0.78rem;
+  color: #57534e;
+}
+
+.css-stats[hidden] {
+  display: none;
+}
+
+.css-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.css-stat__label {
+  color: #78716c;
+  font-weight: 600;
+}
+
+.css-stat__value {
+  font-family: var(--tw-mono);
+  font-weight: 700;
+  color: #292524;
+}
+
+.css-stat--saved .css-stat__value {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #14532d;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.css-stat--grew .css-stat__value {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #78350f;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+}
+
+/* Reference table (Before -> After optimizations) */
+.css-ref-table-wrap {
+  overflow-x: auto;
+  background: #fffdf9;
+  border: 1px solid #e7e0d5;
+  border-radius: 10px;
+}
+
+.css-ref-table-wrap table {
+  display: table;
+  width: 100%;
+  min-width: 680px;
+  margin: 0;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+.css-ref-table-wrap tr {
+  background: transparent;
+  border: none;
+}
+
+.css-ref-table-wrap th,
+.css-ref-table-wrap td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  color: #44403c;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f0e9de;
+}
+
+.css-ref-table-wrap th {
+  font-weight: 700;
+  color: #57534e;
+}
+
+.css-ref-table-wrap tr:last-child td {
+  border-bottom: none;
+}
+
+.css-ref-table-wrap code {
+  padding: 2px 6px;
+  font-family: var(--tw-mono);
+  font-size: 0.8rem;
+  color: #fef3c7;
+  background: #292524;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Active mode button emphasis */
+.tw-btn.is-mode-active {
+  color: #faf8f5;
+  background: #292524;
+  border-color: #292524;
+}
+
+.tw-btn.is-mode-active i {
+  color: #fef3c7;
+}
+
+.tw-btn.is-mode-active:hover {
+  background: #44403c;
+  border-color: #44403c;
+}
+
+@media (max-width: 767px) {
+  .css-stats {
+    gap: 6px 12px;
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+
+  #copy-btn span,
+  #clear-btn span {
+    display: none;
+  }
+}

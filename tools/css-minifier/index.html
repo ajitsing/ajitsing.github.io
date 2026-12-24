@@ -1,0 +1,307 @@
+---
+layout: default
+title: "CSS Minifier - Minimize, Compress & Unminify CSS"
+subtitle: "Minify, compress, and unminify CSS instantly in your browser"
+seo: true
+description: "Minimize and compress CSS online to reduce stylesheet size, or unminify CSS into clean indented rules. Preserves calc(), media queries, and license comments. 100% client-side."
+last_modified_at: 2026-12-24
+robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+thumbnail: /assets/img/tools/css-minifier-thumbnail.png
+share-img: /assets/img/tools/css-minifier-thumbnail.png
+permalink: /tools/css-minifier/
+social-share: true
+hide-explore-posts: true
+css:
+  - /assets/css/tools-header-drawer.css
+  - /assets/css/tool-workbench.css
+  - /assets/css/css-minifier.css
+---
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "CSS Minifier & Unminifier",
+  "description": "Minimize and compress CSS online to reduce stylesheet size, or unminify CSS into clean indented rules. Preserves calc(), media queries, and license comments in your browser.",
+  "url": "https://singhajit.com/tools/css-minifier/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-24",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://singhajit.com/assets/img/tools/css-minifier-thumbnail.png"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Ajit Singh",
+    "url": "https://singhajit.com/aboutme/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CSS Minifier & Unminifier",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "url": "https://singhajit.com/tools/css-minifier/",
+  "description": "Free online CSS minifier, compressor, and unminifier. Strip whitespace and comments, shorten hex colors and zero units safely, check live gzip savings, and download .min.css files.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Instant CSS minification and compression",
+    "CSS unminify and beautify with 2 or 4 space indentation",
+    "Safe handling of calc(), custom properties, data URIs, and media queries",
+    "Optional preservation of /*! license comments",
+    "Hex color shortening, zero-unit removal, and shorthand collapsing",
+    "Live byte savings and browser-computed gzip size comparison",
+    "Open local .css files via picker or drag and drop",
+    "One-click copy and .min.css download",
+    "100% client-side execution with no server uploads"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://singhajit.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://singhajit.com/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CSS Minifier & Unminifier",
+      "item": "https://singhajit.com/tools/css-minifier/"
+    }
+  ]
+}
+</script>
+
+<div class="tw-page css-page" id="css-page">
+  <header class="tw-header">
+    <div class="tw-header__text">
+      <div class="tw-header__title-row">
+        <h1 class="tw-title"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS Minifier &amp; Unminifier</h1>
+        <span class="tw-badge"><i class="fas fa-lock" aria-hidden="true"></i> 100% client-side</span>
+      </div>
+      <p class="tw-subtitle">Minimize and compress CSS for production, or unminify a single-line stylesheet so you can read and debug it. Runs in your browser.</p>
+    </div>
+    {% include tools-header-drawer.html chips="html-beautifier:HTML,rgb-to-hex:RGB to Hex,svg-viewer:SVG" %}
+  </header>
+
+  {% include ads/tool-slim-banner.html slot="3853510598" %}
+
+  <section class="tw-workbench" id="css-workbench" data-clarity-mask="true" aria-label="CSS minifier">
+    <div class="tw-toolbar">
+      <div class="tw-toolbar__group">
+        <button type="button" id="minify-btn" class="tw-btn tw-btn--primary is-mode-active" title="Minify CSS (Ctrl or Cmd + Enter)"><i class="fas fa-compress-alt" aria-hidden="true"></i><span>Minify</span></button>
+        <button type="button" id="unminify-btn" class="tw-btn" title="Unminify and indent CSS"><i class="fas fa-indent" aria-hidden="true"></i><span>Unminify</span></button>
+        <label class="tw-select">
+          <span class="sr-only">Indentation for unminify</span>
+          <select id="indent-select" aria-label="Indentation for unminify">
+            <option value="2" selected>2 spaces</option>
+            <option value="4">4 spaces</option>
+          </select>
+        </label>
+        <label class="tw-toolbar-option tw-btn--hide-sm" for="optimize-toggle" title="Shorten hex colors, strip zero units, and collapse box shorthands">
+          <span class="tw-toolbar-option__text">Optimize</span>
+          <span class="toggle-switch">
+            <input type="checkbox" id="optimize-toggle" checked>
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+        <label class="tw-toolbar-option tw-btn--hide-sm" for="keep-license-toggle" title="Keep /*! license comments in minified output">
+          <span class="tw-toolbar-option__text">Keep /*!</span>
+          <span class="toggle-switch">
+            <input type="checkbox" id="keep-license-toggle" checked>
+            <span class="toggle-slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste CSS or open a .css file</button>
+
+      <div class="tw-toolbar__group tw-toolbar__group--end">
+        <button type="button" id="open-btn" class="tw-btn tw-btn--hide-sm" title="Open a .css file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
+        <input type="file" id="file-input" accept=".css,.txt,text/css,text/plain" hidden>
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="download-btn" class="tw-btn tw-btn--hide-sm" title="Download CSS file" disabled><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
+        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+      </div>
+    </div>
+
+    <div class="tw-tabs" role="tablist" aria-label="Editor view">
+      <button type="button" class="tw-tab is-active" id="tab-input" role="tab" aria-selected="true" aria-controls="input-panel">Input CSS</button>
+      <button type="button" class="tw-tab" id="tab-output" role="tab" aria-selected="false" aria-controls="output-panel">Output CSS</button>
+    </div>
+
+    <div class="editor-panels" id="editor-panels">
+      <div class="panel input-panel is-active" id="input-panel" role="tabpanel" aria-labelledby="tab-input">
+        <div class="panel-header">
+          <label for="css-input" id="input-label">Input CSS</label>
+          <div class="panel-header__meta">
+            <span id="input-meta" class="char-count"></span>
+          </div>
+        </div>
+        <div class="editor-container" id="editor-container">
+          <div class="line-numbers" id="input-line-numbers" aria-hidden="true"></div>
+          <textarea
+            id="css-input"
+            placeholder="Paste CSS here, drop a .css file, or click Sample."
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+          ></textarea>
+          <div class="drop-overlay" id="drop-overlay" hidden><i class="fas fa-file-import" aria-hidden="true"></i> Drop your .css file</div>
+          <button type="button" class="input-error-banner" id="input-error-banner" hidden></button>
+        </div>
+      </div>
+
+      <div class="panel-resizer" id="panel-resizer" aria-hidden="true">
+        <div class="resizer-handle"></div>
+      </div>
+
+      <div class="panel output-panel" id="output-panel" role="tabpanel" aria-labelledby="tab-output">
+        <div class="panel-header">
+          <span class="panel-header__label" id="output-label">Minified CSS</span>
+          <div class="output-controls">
+            <span id="char-count" class="char-count"></span>
+            <button type="button" id="wrap-btn" class="btn-mini" title="Wrap long lines" aria-pressed="true"><i class="fas fa-align-left" aria-hidden="true"></i> Wrap</button>
+            <button type="button" id="swap-btn" class="btn-mini" title="Use output as input" disabled><i class="fas fa-exchange-alt" aria-hidden="true"></i> Swap</button>
+          </div>
+        </div>
+        <div class="output-container" id="output-container">
+          <p class="output-placeholder" id="output-placeholder">Minified CSS will appear here</p>
+          <pre id="css-output" class="is-wrapped" hidden></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="css-stats" id="css-stats" hidden aria-live="polite">
+      <span class="css-stat">
+        <span class="css-stat__label">Original</span>
+        <span class="css-stat__value" id="stat-original">0 B</span>
+      </span>
+      <span class="css-stat">
+        <span class="css-stat__label">Output</span>
+        <span class="css-stat__value" id="stat-output">0 B</span>
+      </span>
+      <span class="css-stat" id="stat-saved-wrap">
+        <span class="css-stat__label">Change</span>
+        <span class="css-stat__value" id="stat-saved">0 B</span>
+      </span>
+      <span class="css-stat" id="stat-gzip-wrap" hidden>
+        <span class="css-stat__label">Gzip</span>
+        <span class="css-stat__value" id="stat-gzip"></span>
+      </span>
+      <span class="css-stat">
+        <span class="css-stat__label">Summary</span>
+        <span class="css-stat__value" id="stat-rules"></span>
+      </span>
+    </div>
+  </section>
+
+  <section class="tw-intro">
+    <p>
+      Paste a stylesheet or drop a <code>.css</code> file to <strong>minimize CSS</strong> right away. This <strong>CSS minifier</strong> strips comments, redundant whitespace, empty rulesets, and trailing semicolons, and safely shortens hex colors, zero lengths, and box shorthands. Need to inspect a compressed production bundle? Click <strong>Unminify</strong> to expand it back into clean, indented CSS.
+    </p>
+  </section>
+
+  {% include ads/tool-square.html slot="7104139288" %}
+
+  <section class="reference-section">
+    <h2 class="tw-section-title"><i class="fas fa-compress-alt" aria-hidden="true"></i> What gets compressed (and what stays untouched)</h2>
+    <p class="tw-section-lead">Safe transformations shorten your stylesheet without changing how browsers parse or render it.</p>
+    <div class="css-ref-table-wrap" tabindex="0" role="region" aria-label="CSS minification transformations">
+      <table>
+        <thead>
+          <tr><th scope="col">Before</th><th scope="col">After</th><th scope="col">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>/* layout */ body { color: #ffffff; }</code></td><td><code>body{color:#fff}</code></td><td>Removes comments, spaces around braces and colons, trailing semicolon, and shortens 6-digit hex.</td></tr>
+          <tr><td><code>margin: 10px 10px 10px 10px;</code></td><td><code>margin:10px</code></td><td>Collapses repeated 4-value, 3-value, and 2-value box shorthands.</td></tr>
+          <tr><td><code>padding: 0px 0.5rem;</code></td><td><code>padding:0 .5rem</code></td><td>Strips units on zero lengths and leading zeros on decimals.</td></tr>
+          <tr><td><code>--gap: 0px;</code></td><td><code>--gap:0px</code></td><td>Keeps units in custom properties so <code>calc(var(--gap) + 8px)</code> stays valid.</td></tr>
+          <tr><td><code>width: calc(100% - 32px);</code></td><td><code>width:calc(100% - 32px)</code></td><td>Preserves required spaces around <code>+</code> and <code>-</code> inside math functions.</td></tr>
+          <tr><td><code>.card :hover { color: red; }</code></td><td><code>.card :hover{color:red}</code></td><td>Keeps descendant space before pseudo-classes so selector meaning does not change.</td></tr>
+          <tr><td><code>/*! Theme v2 | MIT */</code></td><td><code>/*! Theme v2 | MIT */</code></td><td>License comments stay when <strong>Keep /*!</strong> is enabled.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="syntax-guide-section">
+    <h2 class="tw-section-title"><i class="fas fa-info-circle" aria-hidden="true"></i> Good to know</h2>
+    <div class="syntax-guide-content">
+      <article class="guide-article">
+        <h3>Why naive regex minifiers break CSS</h3>
+        <p>Simple find-and-replace minifiers often strip spaces inside <code>calc(100% - 16px)</code>, turn <code>--offset: 0px</code> into <code>0</code>, or mangle <code>data:image/svg+xml</code> URLs. In CSS, <code>calc(100%-16px)</code> is a syntax error and <code>0</code> without a unit fails inside <code>calc()</code>.</p>
+        <p>This tool tokenizes strings, <code>url()</code> values, comments, and math functions before optimizing, so valid stylesheets stay valid.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Minifying CSS alongside gzip and Brotli</h3>
+        <p>Web servers and CDNs usually compress CSS with gzip or Brotli in transit. Even so, minifying CSS still helps: it removes comments and tokens that compression still has to encode, cuts the raw bytes the browser has to decode into the CSSOM, and trims inline <code>&lt;style&gt;</code> blocks in HTML.</p>
+        <p>Check the <strong>Gzip</strong> figure in the stats bar to see the real over-the-wire difference before and after minifying.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Unminifying CSS for debugging</h3>
+        <p>When you copy a single-line stylesheet from DevTools or a CDN, click <strong>Unminify</strong> to expand every selector, nested <code>@media</code> block, and declaration onto its own indented line. Use <strong>Swap</strong> to feed the result back into the input if you want to edit and re-minify it.</p>
+      </article>
+
+      <article class="guide-article">
+        <h3>Related tools</h3>
+        <p>Format or compress markup with the <a href="{{ '/tools/html-beautifier/' | relative_url }}">HTML beautifier</a>, convert color values with the <a href="{{ '/tools/rgb-to-hex/' | relative_url }}">RGB to Hex</a> and <a href="{{ '/tools/hex-to-rgb/' | relative_url }}">Hex to RGB</a> converters, inspect inline icons in the <a href="{{ '/tools/svg-viewer/' | relative_url }}">SVG viewer</a>, or compare two stylesheets in the <a href="{{ '/tools/text-diff/' | relative_url }}">text diff checker</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
+
+    <details class="faq-item" open>
+      <summary><h3>Is my CSS uploaded to a server?</h3></summary>
+      <p>No. Everything runs locally in your browser, including the live gzip size estimate. Your stylesheets never leave your machine. The page loads standard ads and analytics, and the editor panels are masked in session recordings.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>What is the difference between minify, minimize, and compress CSS?</h3></summary>
+      <p>In day-to-day web development, minify CSS, minimize (or minimise) CSS, and compress CSS all refer to stripping unnecessary characters from a stylesheet to shrink its file size without changing how the page renders. Server-side compression like gzip or Brotli is a separate transport step applied on top.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Will minifying break calc(), CSS variables, or media queries?</h3></summary>
+      <p>No. Spaces around <code>+</code> and <code>-</code> inside <code>calc()</code>, <code>min()</code>, <code>max()</code>, and <code>clamp()</code> are kept, units on custom properties like <code>--gap: 0px</code> are preserved, and spaces after <code>and</code> or <code>not</code> in <code>@media</code> queries remain intact. If you want whitespace-only minification without value changes, turn off the <strong>Optimize</strong> toggle.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>How do I keep copyright or license comments?</h3></summary>
+      <p>Start the comment with <code>/*!</code> instead of <code>/*</code>, and leave the <strong>Keep /*!</strong> toggle enabled. Standard <code>/* ... */</code> comments are removed, while <code>/*! ... */</code> comments stay in the output.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary><h3>Can I unminify a .min.css file back to readable CSS?</h3></summary>
+      <p>Yes. Paste the minified stylesheet or drop the <code>.min.css</code> file into the editor and click <strong>Unminify</strong>. You can choose 2 or 4 spaces for indentation and download the formatted result as a <code>.css</code> file.</p>
+    </details>
+  </section>
+</div>
+
+<script defer src="{{ '/assets/js/css-minifier.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/tool-wrap-gutter.js' | relative_url }}"></script>

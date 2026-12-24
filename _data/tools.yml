@@ -194,6 +194,13 @@ html-beautifier:
   icon: "fas fa-code"
   category: formatters
   keywords: "html pretty print minify formatter"
+css-minifier:
+  title: "CSS Minifier and Unminifier"
+  description: "Minimize and compress CSS online, or unminify stylesheets into clean indented rules."
+  link: "/tools/css-minifier/"
+  icon: "fab fa-css3-alt"
+  category: formatters
+  keywords: "css minifier minimize css minimise css compress css unminify css beautifier"
 svg-viewer:
   title: "SVG Viewer"
   description: "Preview SVG markup or a local .svg file. Inspect viewBox, copy a data URI, download."

@@ -266,6 +266,62 @@ body:has(.json-page-wrapper) .intro-header {
   display: none;
 }
 
+/* Editor + right ad rail */
+
+.jv-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.jv-stage__main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.json-page-wrapper .tool-slim-ad__card {
+  max-width: 970px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1200px) {
+  .json-page-wrapper {
+    max-width: none;
+    padding: 16px 16px 112px;
+  }
+
+  .jv-stage {
+    gap: 16px;
+  }
+
+  .json-page-wrapper .editor-panels {
+    height: clamp(400px, calc(100vh - 420px), 1100px);
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .jv-stage:has(.tool-rail-ad) .jv-toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .jv-stage:has(.tool-rail-ad) .jv-toolbar__group {
+    flex-shrink: 0;
+  }
+
+  .jv-stage:has(.tool-rail-ad) .jv-toolbar__group--end .jv-btn {
+    padding: 0 10px;
+  }
+
+  .jv-stage:has(.tool-rail-ad) .jv-toolbar__group--end .jv-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 /* Panels */
 
 .editor-panels {
@@ -1202,6 +1258,11 @@ body.resizing * {
 
   .panel-resizer {
     display: none;
+  }
+
+  .json-page-wrapper .tool-slim-ad__card,
+  .json-page-wrapper .tool-slim-ad__unit {
+    height: 100px;
   }
 
   .guide-article {

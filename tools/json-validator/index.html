@@ -75,6 +75,8 @@ css:
     {% include tools-header-drawer.html chips="yaml-validator:YAML,toml-validator:TOML,csv-to-json:CSV to JSON" %}
   </header>
 
+  <div class="jv-stage">
+  <div class="jv-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="jv-workbench" id="jv-workbench" data-clarity-mask="true" aria-label="JSON validator">
@@ -97,10 +99,10 @@ css:
       <div class="jv-toolbar__group jv-toolbar__group--end">
         <button type="button" id="open-btn" class="jv-btn" title="Open a .json file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
         <input type="file" id="file-input" accept=".json,.txt,.geojson,application/json,text/plain" hidden>
-        <button type="button" id="sample-btn" class="jv-btn jv-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
-        <button type="button" id="copy-btn" class="jv-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="sample-btn" class="jv-btn jv-btn--hide-sm" title="Load sample JSON"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="jv-btn" title="Copy"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
         <button type="button" id="download-btn" class="jv-btn jv-btn--hide-sm" title="Download .json"><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
-        <button type="button" id="clear-btn" class="jv-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+        <button type="button" id="clear-btn" class="jv-btn" title="Clear"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
       </div>
     </div>
 
@@ -163,8 +165,6 @@ css:
     </p>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
-
   <section class="reference-section">
     <h2 class="jv-section-title"><i class="fas fa-bug" aria-hidden="true"></i> Common JSON errors and how to fix them</h2>
     <p class="jv-section-lead">Each row shows a broken snippet, what this validator reports, and the start of the message you would see from <code>JSON.parse</code> in Chrome or Node.js.</p>
@@ -221,6 +221,8 @@ css:
     </div>
   </section>
 
+  {% include ads/tool-square.html dokira=true %}
+
   <section class="faq-section">
     <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
@@ -244,6 +246,10 @@ css:
       <p>Both check the syntax first and show the indented result when the JSON is valid. Pasting JSON or pressing Ctrl + Enter (Cmd + Enter on Mac) runs Format. Minify writes the result on one line.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 </div>
 
 <script defer src="{{ '/assets/js/vendor/codemirror-json.min.js' | relative_url }}"></script>

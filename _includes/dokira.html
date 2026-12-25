@@ -1,3 +1,11 @@
 {% if site.dokira_site_id %}
-<script async src="https://cdn.dokira.com/sites/{{ site.dokira_site_id }}.js"></script>
+<script>
+  (function () {
+    if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://cdn.dokira.com/sites/{{ site.dokira_site_id }}.js';
+    document.head.appendChild(s);
+  })();
+</script>
 {% endif %}

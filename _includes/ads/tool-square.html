@@ -56,10 +56,15 @@
 </style>
 <aside class="tool-square-ad" aria-label="Sponsored placement">
   <div class="tool-square-ad__card">
+    {% if include.dokira %}
+    <div class="tool-square-ad__unit" data-placement-id="dokira-u-3a0fayaw"></div>
+    {% else %}
     <ins class="adsbygoogle tool-square-ad__unit"
          data-ad-client="ca-pub-2886086145980317"
          data-ad-slot="{{ sq_slot }}"></ins>
+    {% endif %}
   </div>
+  {% unless include.dokira %}
   <script>
     (function () {
       var wrap = document.currentScript.closest('.tool-square-ad');
@@ -91,5 +96,6 @@
       }
     })();
   </script>
+  {% endunless %}
 </aside>
 {% endif %}

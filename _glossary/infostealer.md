@@ -19,8 +19,9 @@ real_world:
   - "In December 2026, the LeaderboardCoup campaign on skills.sh used malicious agent skills to deliver a Windows infostealer aimed at browser passwords, cookies, wallet extensions, and Steam and Roblox sessions."
   - "JFrog tied that stealer's Ethereum contract to an earlier campaign that used fake game cheat pages on Hugging Face Spaces."
   - "Enterprise detections often key on the child process and the upload, because the on disk hash changes when the dropper appends per machine padding."
-related_terms: ["agent-skills", "least-privilege", "agentic-coding", "botnet"]
+related_terms: ["agent-skills", "least-privilege", "agentic-coding", "botnet", "certificate-transparency"]
 related_posts:
+  - "/harden-staging-environments-ai-attacks/"
   - "/leaderboardcoup-skills-sh/"
   - "/prompt-injection-explained/"
   - "/openai-hugging-face-incident/"

@@ -19,8 +19,9 @@ real_world:
   - "Cloudflare, Stripe, and GitHub all expose rate limits with X-RateLimit headers on their APIs."
   - "NGINX and Envoy ship built-in rate limiting at the proxy layer."
   - "Redis is the standard backing store for distributed limiters because INCR and EXPIRE are atomic and fast."
-related_terms: ["thundering-herd", "circuit-breaker", "caching", "message-queue", "ddos-attack", "botnet", "least-privilege", "web-crawler", "robots-txt"]
+related_terms: ["thundering-herd", "circuit-breaker", "caching", "message-queue", "ddos-attack", "botnet", "least-privilege", "web-crawler", "robots-txt", "zero-trust", "broken-object-level-authorization"]
 related_posts:
+  - "/harden-staging-environments-ai-attacks/"
   - "/dynamic-rate-limiter-system-design/"
   - "/web-crawler-system-design/"
   - "/ddos-attack-and-protection/"

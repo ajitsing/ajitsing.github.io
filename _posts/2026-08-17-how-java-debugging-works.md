@@ -271,7 +271,7 @@ Everything that makes debugging powerful also makes it dangerous. A debugger con
 
 Follow a few rules and you stay safe:
 
-- **Never enable JDWP in production.** Keep it to development and staging.
+- **Never enable JDWP in production.** Keep it to development and staging, and only where [staging is not open to the internet](/harden-staging-environments-ai-attacks/){:target="_blank" rel="noopener"}.
 - **Bind to localhost, not the world.** Prefer `address=localhost:5005` over `address=*:5005`, which listens on every interface.
 - **Tunnel instead of exposing.** To debug a remote box, bind JDWP to localhost there and forward the port over SSH: `ssh -L 5005:localhost:5005 user@host`. Your IDE connects to `localhost:5005` and the traffic rides the encrypted tunnel.
 - **Treat it like a shell.** If leaving JDWP open feels as risky as leaving an unauthenticated root shell open, you have the right instinct, because it is roughly the same thing.

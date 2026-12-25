@@ -326,7 +326,7 @@ flowchart TB
 
 **One identity per run.** A credential shared by every sandbox is a broadcast channel and a privilege escalator. Mint a short lived identity for that run, scope it to the packages or buckets that run needs, and throw it away when the run ends. Identity and access management is the control. A long lived robot user named `ci-agent` is how you get a message board.
 
-**Default deny, with no clever helper.** If the agent needs a package, vendor it or proxy it through a service that can fetch an allowlisted host and nothing else. Log the URL. Alert when the host is new. Zero trust here means the sandbox and the proxy do not trust each other just because they sit in the same VPC. A single compromised helper must not equal internet.
+**Default deny, with no clever helper.** If the agent needs a package, vendor it or proxy it through a service that can fetch an allowlisted host and nothing else. Log the URL. Alert when the host is new. [Zero trust](/harden-staging-environments-ai-attacks/){:target="_blank" rel="noopener"} here means the sandbox and the proxy do not trust each other just because they sit in the same VPC. A single compromised helper must not equal internet.
 
 **Parsers are production.** Dataset viewers, notebook runners, model loaders, and "preview this file" workers should run as a nobody user in a fresh sandbox, with no cloud role and no Kubernetes service account. Instance metadata should be blocked. If you cannot block it, the worker should not be allowed to call it. This is the Kubernetes security version of the same rule: the pod that processes uploads is not a cluster admin, and it is not on the host network.
 

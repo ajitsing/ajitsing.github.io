@@ -359,7 +359,7 @@ You now have the foundation to automate your development workflow. Start small:
 
 1. Create a basic CI workflow for your current project
 2. Add automated testing
-3. Set up deployment for a staging environment
+3. Set up deployment for a staging environment, and [keep it behind a login](/harden-staging-environments-ai-attacks/){:target="_blank" rel="noopener"}
 4. Gradually add more sophisticated automation
 
 GitHub Actions can do much more than we covered - from managing releases to automating issue responses. But these basics will handle 90% of what most developers need.

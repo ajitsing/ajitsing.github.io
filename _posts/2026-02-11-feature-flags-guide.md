@@ -166,7 +166,7 @@ This is the biggest win. You can deploy code to production multiple times per da
 
 ### 2. Test in Production with Real Users
 
-Staging environments are never the same as production. The data volumes are different, user behavior is different, and network conditions are different. Feature flags let you test with real production traffic while limiting risk.
+[Staging environments](/harden-staging-environments-ai-attacks/){:target="_blank" rel="noopener"} are never the same as production. The data volumes are different, user behavior is different, and network conditions are different. Feature flags let you test with real production traffic while limiting risk.
 
 You enable the feature for 1% of users. Monitor error rates, response times, and business metrics. If everything looks good, increase to 5%, then 25%, then 100%.
 

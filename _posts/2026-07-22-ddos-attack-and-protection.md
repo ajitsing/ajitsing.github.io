@@ -240,7 +240,7 @@ For network and protocol attacks, providers route traffic through **scrubbing ce
 
 ### Filter with a web application firewall
 
-For Layer 7 attacks, you need to inspect the actual HTTP request, not just the packet. A **web application firewall (WAF)** sits at the edge and applies rules: block known bad user agents, challenge suspicious clients with a JavaScript or CAPTCHA test, and match request patterns against attack signatures. A WAF is also your defense against non-DDoS threats like SQL injection and cross-site scripting, which is why it is a staple of any serious cloud security setup.
+For Layer 7 attacks, you need to inspect the actual HTTP request, not just the packet. A **web application firewall (WAF)** sits at the edge and applies rules: block known bad user agents, challenge suspicious clients with a JavaScript or CAPTCHA test, and match request patterns against attack signatures. A WAF is also your defense against non-DDoS threats like SQL injection and cross-site scripting, which is why it is a staple of any serious cloud security setup. Put it in front of [staging and test hostnames](/harden-staging-environments-ai-attacks/){:target="_blank" rel="noopener"} too, not only production.
 
 ### Throttle with rate limiting
 

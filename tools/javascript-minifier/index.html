@@ -104,6 +104,8 @@ css:
     {% include tools-header-drawer.html chips="css-minifier:CSS,html-beautifier:HTML,json-validator:JSON" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="tw-workbench" id="js-workbench" data-clarity-mask="true" aria-label="JavaScript minifier">
@@ -139,10 +141,10 @@ css:
       <div class="tw-toolbar__group tw-toolbar__group--end">
         <button type="button" id="open-btn" class="tw-btn tw-btn--hide-sm" title="Open a .js file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
         <input type="file" id="file-input" accept=".js,.mjs,.cjs,.txt,application/javascript,text/javascript,text/plain" hidden>
-        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
-        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm" title="Load sample JavaScript"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn" title="Copy"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
         <button type="button" id="download-btn" class="tw-btn tw-btn--hide-sm" title="Download JS file" disabled><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
-        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+        <button type="button" id="clear-btn" class="tw-btn" title="Clear"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
       </div>
     </div>
 
@@ -223,8 +225,6 @@ css:
     </p>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
-
   <section class="reference-section">
     <h2 class="tw-section-title"><i class="fas fa-compress-alt" aria-hidden="true"></i> What JavaScript minification changes (and keeps safe)</h2>
     <p class="tw-section-lead">Token-level JS minification shrinks scripts without changing runtime behavior or breaking modern syntax.</p>
@@ -272,6 +272,8 @@ css:
     </div>
   </section>
 
+  {% include ads/tool-square.html dokira=true %}
+
   <section class="faq-section">
     <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
@@ -300,6 +302,10 @@ css:
       <p>Yes. Paste the minified script or drop a <code>.min.js</code> file into the editor and click <strong>Unminify</strong>. You can choose 2 or 4 spaces for indentation, inspect the formatted code, and download it as a <code>.js</code> file.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 </div>
 
 <script defer src="{{ '/assets/js/javascript-minifier.js' | relative_url }}"></script>

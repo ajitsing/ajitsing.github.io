@@ -76,6 +76,8 @@ css:
     {% include tools-header-drawer.html chips="json-validator:JSON,yaml-validator:YAML,text-diff:Text Diff" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="tw-workbench" id="csv-workbench" data-clarity-mask="true" aria-label="CSV to JSON converter">
@@ -106,10 +108,10 @@ css:
       <div class="tw-toolbar__group tw-toolbar__group--end">
         <button type="button" id="open-btn" class="tw-btn" title="Open a .csv file"><i class="fas fa-folder-open" aria-hidden="true"></i><span>Open</span></button>
         <input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden>
-        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
-        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm" title="Load sample CSV"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn" title="Copy JSON"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
         <button type="button" id="download-btn" class="tw-btn tw-btn--hide-sm" title="Download .json"><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
-        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+        <button type="button" id="clear-btn" class="tw-btn" title="Clear"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
       </div>
     </div>
 
@@ -160,8 +162,6 @@ Alan Turing,alan@example.com,Researcher"
   <section class="tw-intro">
     <p>The JSON updates as you type. The first row becomes the keys, and each row after it becomes an object. Commas, tabs, semicolons, and pipes are detected for you. Your data stays in your browser, so you can use it with customer or internal exports.</p>
   </section>
-
-  {% include ads/tool-square.html slot="7104139288" %}
 
   <section class="reference-section">
     <h2 class="tw-section-title"><i class="fas fa-book" aria-hidden="true"></i> CSV quick reference</h2>
@@ -219,6 +219,8 @@ Alan Turing,alan@example.com,Researcher"
     </div>
   </section>
 
+  {% include ads/tool-square.html dokira=true %}
+
   <section class="faq-section">
     <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
@@ -247,6 +249,10 @@ Alan Turing,alan@example.com,Researcher"
       <p>A value starts with a double quote but never ends with one. The error shows where that value starts. Add the closing quote, or double any quote that is part of the text.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 </div>
 
 <script defer src="{{ '/assets/js/csv-to-json.js' | relative_url }}"></script>

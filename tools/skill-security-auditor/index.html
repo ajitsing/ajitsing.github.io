@@ -188,6 +188,8 @@ css:
     {% include tools-header-drawer.html chips="llm-token-counter:Token Counter,json-validator:JSON,text-diff:Text Diff" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="sa-workbench" id="sa-workbench" aria-label="Agent skill security auditor">
@@ -282,8 +284,6 @@ Choose a sample from the toolbar to see how findings look."
     </p>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
-
   <section class="reference-section">
     <h2 class="sa-section-title"><i class="fas fa-book" aria-hidden="true"></i> Audit Rules Quick Reference</h2>
     <div class="reference-grid">
@@ -349,6 +349,8 @@ Choose a sample from the toolbar to see how findings look."
     </div>
   </section>
 
+  {% include ads/tool-square.html dokira=true %}
+
   <section class="faq-section">
     <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Skill Security Auditor FAQ</h2>
 
@@ -382,6 +384,10 @@ Choose a sample from the toolbar to see how findings look."
       <p>Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and other tools following the Agent Skills format load <code>SKILL.md</code> files. Many also automatically load root repository files such as <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursorrules</code>, and <code>.windsurfrules</code> when opening a project.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 </div>
 
 <script defer src="{{ '/assets/js/vendor/codemirror-json.min.js' | relative_url }}"></script>

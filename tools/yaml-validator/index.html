@@ -76,6 +76,8 @@ css:
     {% include tools-header-drawer.html chips="json-validator:JSON,toml-validator:TOML,csv-to-json:CSV to JSON" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="tw-workbench" id="yaml-workbench" data-clarity-mask="true" aria-label="YAML validator">
@@ -89,9 +91,9 @@ css:
       <button type="button" id="result-status" class="tw-status tw-status--idle" aria-live="polite">Paste YAML or click Sample</button>
 
       <div class="tw-toolbar__group tw-toolbar__group--end">
-        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
-        <button type="button" id="copy-btn" class="tw-btn"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
-        <button type="button" id="clear-btn" class="tw-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+        <button type="button" id="sample-btn" class="tw-btn tw-btn--hide-sm" title="Load sample YAML"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="copy-btn" class="tw-btn" title="Copy"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+        <button type="button" id="clear-btn" class="tw-btn" title="Clear"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
       </div>
     </div>
 
@@ -156,8 +158,6 @@ spec:
     <p>Paste a Kubernetes manifest, Docker Compose file, GitHub Actions workflow, or any other YAML and click <strong>Validate</strong>. If parsing fails, you see the line, the column, and the reason. Files with several documents separated by <code>---</code> work too. Your YAML stays in your browser.</p>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
-
   <section class="reference-section">
     <h2 class="tw-section-title"><i class="fas fa-book" aria-hidden="true"></i> YAML quick reference</h2>
     <div class="reference-grid">
@@ -215,6 +215,8 @@ spec:
     </div>
   </section>
 
+  {% include ads/tool-square.html dokira=true %}
+
   <section class="faq-section">
     <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Questions</h2>
 
@@ -243,6 +245,10 @@ spec:
       <p>In practice, yes. YAML 1.2 was designed so that JSON documents are also valid YAML. The reverse is not true, because JSON has no comments, anchors, or indentation-based structure.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" integrity="sha512-CSBhVREyzHAjAFfBlIBakjoRUKp5h7VSweP0InR/pAJyptH7peuhCsqAI/snV+TwZmXZqoUklpXp6R6wMnYf5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script defer src="{{ '/assets/js/yaml-validator.js' | relative_url }}"></script>

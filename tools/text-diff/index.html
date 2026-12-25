@@ -205,6 +205,8 @@ css:
     {% include tools-header-drawer.html chips="json-validator:JSON,yaml-validator:YAML,regex-tester:Regex" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="td-workbench" aria-label="Text diff">
@@ -219,10 +221,10 @@ css:
       <p id="result-status" class="td-status td-status--idle" aria-live="polite">Paste text on both sides, then Compare</p>
 
       <div class="td-toolbar__group">
-        <button type="button" id="sample-btn" class="td-btn td-btn--hide-sm"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
+        <button type="button" id="sample-btn" class="td-btn td-btn--hide-sm" title="Load sample text"><i class="fas fa-magic" aria-hidden="true"></i><span>Sample</span></button>
         <button type="button" id="copy-btn" class="td-btn" title="Copy a unified diff"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy</span></button>
         <button type="button" id="download-btn" class="td-btn td-btn--hide-sm" title="Download a .patch file"><i class="fas fa-download" aria-hidden="true"></i><span>Download</span></button>
-        <button type="button" id="clear-btn" class="td-btn"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
+        <button type="button" id="clear-btn" class="td-btn" title="Clear"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>Clear</span></button>
       </div>
     </div>
 
@@ -265,8 +267,6 @@ css:
     </div>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
-
   <h2 class="td-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Text Diff Guide</h2>
   <div class="syntax-guide-content">
     <article class="guide-article">
@@ -299,6 +299,8 @@ css:
       <p>For JSON, format both sides the same way first with the <a href="{{ '/tools/json-validator/' | relative_url }}">JSON Validator</a> so the diff shows real changes instead of spacing.</p>
     </article>
   </div>
+
+  {% include ads/tool-square.html dokira=true %}
 
   <section class="faq-section">
     <h2><i class="fas fa-question-circle" aria-hidden="true"></i> Text Diff FAQ</h2>
@@ -336,6 +338,10 @@ css:
       <p>When a line was edited rather than added or removed as a whole, the tool compares the old and new line character by character. The characters that differ are drawn in a darker shade, so you can see the exact edit.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 </div>
 
 <script defer src="{{ '/assets/js/vendor/codemirror-json.min.js' | relative_url }}"></script>

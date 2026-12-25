@@ -215,6 +215,8 @@ css:
     {% include tools-header-drawer.html chips="password-generator:Password,hash-generator:Hash,hmac-generator:HMAC,chmod-calculator:Chmod" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="tw-workbench ht-workbench" data-clarity-mask="true" aria-label="htpasswd generator">
@@ -527,8 +529,6 @@ css:
     </p>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
-
   <!-- Reference Tables -->
   <section class="reference-section">
     <h2 class="tw-section-title"><i class="fas fa-table" aria-hidden="true"></i> Algorithm &amp; Server Compatibility Matrix</h2>
@@ -667,7 +667,7 @@ css:
     </div>
   </section>
 
-  {% include ads/tool-dokira.html %}
+  {% include ads/tool-square.html dokira=true %}
 
   <!-- FAQ -->
   <section class="faq-section">
@@ -713,6 +713,10 @@ css:
       <p>No. HTTP Basic Authentication sends <code>username:password</code> encoded in Base64, which anyone on the network can decode instantly (you can see how Base64 works with the <a href="{{ '/tools/base64-encoder/' | relative_url }}">Base64 Encoder</a>). Always serve protected routes over HTTPS (TLS).</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 
   <script src="{{ '/assets/js/vendor/bcryptjs-2.4.3.min.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/htpasswd-tool.js' | relative_url }}" defer></script>

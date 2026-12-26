@@ -76,6 +76,8 @@ css:
     {% include tools-header-drawer.html chips="sql-formatter:SQL,json-validator:JSON,xpath-tester:XPath" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="tw-workbench" id="hb-workbench" data-clarity-mask="true" aria-label="HTML beautifier">
@@ -159,7 +161,7 @@ css:
     <p>Paste markup, or open an <code>.html</code> file, and click <strong>Beautify</strong>. You can indent with 2 or 4 spaces and put long attribute lists on separate lines. Click <strong>Minify</strong> to remove the extra whitespace again.</p>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
+  {% include ads/tool-square.html dokira=true %}
 
   <section class="syntax-guide-section">
     <h2 class="tw-section-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> What the beautifier changes</h2>
@@ -214,6 +216,10 @@ css:
       <p>No. It is a formatter, not a validator. Use the <a href="https://validator.w3.org/" rel="noopener" target="_blank">W3C validator</a> to find unclosed tags and invalid nesting.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 </div>
 
 <script defer src="{{ '/assets/js/html-beautifier.js' | relative_url }}"></script>

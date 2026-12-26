@@ -195,6 +195,10 @@
   .tool-ad-sidebar {
     display: block;
   }
+
+  .tools-layout > .tool-rail-ad {
+    flex: 0 0 300px;
+  }
 }
 
 @media (min-width: 1400px) {

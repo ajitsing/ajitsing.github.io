@@ -76,6 +76,8 @@ css:
     {% include tools-header-drawer.html chips="html-beautifier:HTML,json-validator:JSON,text-diff:Text Diff" %}
   </header>
 
+  <div class="tw-stage">
+  <div class="tw-stage__main">
   {% include ads/tool-slim-banner.html slot="3853510598" %}
 
   <section class="tw-workbench" id="sql-workbench" data-clarity-mask="true" aria-label="SQL formatter">
@@ -153,7 +155,7 @@ css:
     <p>Paste a query and click <strong>Format</strong>. Each clause goes on its own line, columns and conditions are indented, and subqueries are nested one level deeper. Choose 2 or 4 spaces and turn uppercase keywords on or off. Your SQL stays in your browser, so you can use it with internal queries.</p>
   </section>
 
-  {% include ads/tool-square.html slot="7104139288" %}
+  {% include ads/tool-square.html dokira=true %}
 
   <section class="reference-section examples-table-section">
     <h2 class="tw-section-title"><i class="fas fa-lightbulb" aria-hidden="true"></i> SQL query examples</h2>
@@ -302,6 +304,10 @@ css:
       <p>Yes. Turn off <strong>Uppercase keywords</strong> and keywords stay as you typed them. Table and column names are not changed.</p>
     </details>
   </section>
+  </div>
+
+  {% include ads/tool-rail.html %}
+  </div>
 </div>
 
 <script defer src="{{ '/assets/js/sql-formatter.js' | relative_url }}"></script>
